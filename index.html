@@ -212,7 +212,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
-  <div class="sync" id="ver">גרסה 11 · 4.12</div>
+  <div class="sync" id="ver">גרסה 12 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -479,7 +479,7 @@ function openLevel(first){
   $('lvGo').textContent=first?'יוצאים לגן החיות!':'שמירה';renderLv();show('lvl');$('lvl').scrollTop=0;
 }
 function renderLv(){
-  $('lvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}" aria-pressed="${lvPick===i+1}"><span><b>${l.n}</b><br><span class="gr">${l.g}</span></span><span class="ex">${l.ex}</span></button>`).join('');
+  $('lvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}" aria-pressed="${lvPick===i+1}"><b>${l.n}</b><span class="ex">${l.ex}</span></button>`).join('');
   $('opsB').innerHTML=OPS.map(([o,n])=>`<button data-o="${o}" aria-pressed="${opPick.includes(o)}"><span>${o}</span>${n}</button>`).join('');
   $('lvGo').disabled=!(lvPick&&opPick.length);$('lvErr').textContent=!opPick.length?'בוחרים לפחות סוג תרגיל אחד':!lvPick?'בוחרים רמה':'';
 }
