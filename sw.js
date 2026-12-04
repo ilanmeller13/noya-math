@@ -1,4 +1,4 @@
-const V='noya-c364c1eb';
+const V='noya-55f968ce';
 const CORE=['./', 'index.html', 'manifest.webmanifest', 'img/a0.webp', 'img/a1.webp', 'img/a10.webp', 'img/a11.webp', 'img/a2.webp', 'img/a3.webp', 'img/a4.webp', 'img/a5.webp', 'img/a6.webp', 'img/a7.webp', 'img/a8.webp', 'img/a9.webp', 'img/map1.webp', 'img/map2.webp', 'img/map3.webp', 'img/map4.webp', 'img/p_bunny.webp', 'img/p_capy.webp', 'img/p_cat.webp', 'img/p_dog.webp', 'img/p_fox.webp', 'img/p_koala.webp', 'img/p_panda.webp', 'img/p_penguin.webp', 'img/p_tiger.webp', 'img/p_uni.webp', 'img/st1.webp', 'img/st2.webp', 'img/st3.webp', 'img/st4.webp', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
