@@ -24,6 +24,10 @@
 :root{color-scheme:light;--ink:#3b2470;--pink:#ff4fa3;--gold:#ffc83d;--mint:#20b26b;--card:#ffffffee}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.credit{font-size:12px;color:#6b6a86;margin-top:16px;text-align:center}
+.madeby{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px}
+.madeby svg{display:block;border-radius:5px}
+.madeby b{color:#14213D;font-weight:800}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html{background:#2d3a24}
 body{position:fixed;inset:0;width:100%;margin:0;overscroll-behavior:none;background:#2d3a24;color:var(--ink);font:17px/1.5 "Varela Round",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -98,6 +102,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="avs" id="avs" role="group" aria-label="בחירת דמות"></div>
   <button class="big-btn" id="go" disabled>יוצאים לגן החיות!</button>
   <div class="err" id="err"></div>
+  <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
 </div></section>
 
 <section class="screen" id="lvl"><div class="in">
@@ -289,7 +294,8 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
-  <div class="sync" id="ver">גרסה 15 · 4.12</div>
+    <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
+  <div class="sync" id="ver">גרסה 16 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -569,6 +575,7 @@ $('lvGo').addEventListener('click',()=>{if(!lvPick||!opPick.length)return;const 
 function note(){
   const n=$('mapnote');
   if(st.level>LEVELS){n.innerHTML=`🏆 ${esc(st.name)}, ${g('סיימת את כל הטיול! אתה אלוף','סיימת את כל הטיול! את אלופה')}`;return}
+  if(st.bearsP){n.innerHTML=`<span>הדובים מחכים בשביל!</span><button id="playBtn">בורחים!</button>`;$('playBtn').onclick=()=>startRun(st.diff||1,'station','bears');return}
   if(st.chase){n.innerHTML=`<span>הארנב מחכה ביער הבוצי!</span><button id="playBtn">רודפים!</button>`;$('playBtn').onclick=()=>startRun(st.diff||1,'station');return}
   n.innerHTML=`<span>תחנה ${st.level} מחכה לך</span><button id="playBtn">משחקים!</button>`;$('playBtn').onclick=startLevel;
 }
@@ -580,6 +587,7 @@ function zoomMap(inward,cb){
 }
 function openMap(from){
   if(st.level>2&&!st.memSeen&&!from){st.mem=true;st.memSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showMemPrize()},1400)}
+  else if(st.level>10&&!st.bearsP&&st.runSeen&&!st.escSeen&&!from){st.escape=true;st.escSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showEscPrize()},1400)}
   else if(st.level>4&&!st.chase&&!st.runSeen&&!from){st.runner=true;st.runSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showRunPrize()},1400)}
   const fromPlay=screen==='play';
   layout();show('mapui');mode='map';note();
@@ -611,7 +619,7 @@ function animal(pi,slot,big,jump){
   el.animate(kf,{duration:big?1800:1300}).onfinish=()=>el.classList.add('idle');
 }
 function startLevel(){
-  if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;if(st.chase){startRun(st.diff||1,'station');return}typed='';tries=0;busy=false;
+  if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;if(st.bearsP){startRun(st.diff||1,'station','bears');return}if(st.chase){startRun(st.diff||1,'station');return}typed='';tries=0;busy=false;
   const z=zoneOf(st.level);$('stbg').style.backgroundImage=`url(${IMG('st'+(z+1))})`;$('scene').innerHTML='';
   for(let i=0;i<st.lv;i++)animal((st.ok-st.lv+i)%PRIZES.length,i,false,false);
   const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();placeScene();
@@ -652,11 +660,12 @@ const bigFor=L=>{const b=(L/2-1)%PRIZES.length;return b===1?6:b===6?1:b};
 function levelDone(){
   const L=st.level,n=st.ft>=5?3:st.ft>=3?2:1;st.stars[L]=n;let bigTxt='',hero=(st.ok-1)%PRIZES.length;
   $('dots').innerHTML=Array.from({length:PER},()=>'<i class="ok"></i>').join('');
-  let chaseNow=false;
+  let chaseNow=false,bearsNow=false;
   if(L===4&&!st.runner){hero=6;chaseNow=true;st.chase=1;tone([523,659,784])}
   else if(L%2===0){const bk=bigFor(L);hero=bk;st.coll[bk][1]++;st.big++;animal(bk,0,true,true);
     party(`חיה גדולה!<br>${esc(st.name)}, ${g('אתה אלוף','את אלופה')}`);tone([523,659,784,1047,1319]);bigTxt=`זכית בחיה גדולה: ${PRIZES[bk][1]}! 🎉`}
   else tone([523,659,784]);
+  if(L===10&&!st.escape){bearsNow=true;st.bearsP=1}
   let memWon=false;if(L===2&&!st.mem){st.mem=true;st.memSeen=true;memWon=true}
   doneFrom=L;st.level=L+1;st.lv=0;st.ft=0;save();badge();
   setTimeout(()=>{
@@ -664,13 +673,15 @@ function levelDone(){
     $('doneT').textContent=L===LEVELS?`${g('סיימת את כל הטיול! אתה אלוף','סיימת את כל הטיול! את אלופה')} 🏆`:`תחנה ${L} הושלמה!`;
     $('doneS').textContent='★'.repeat(n)+'☆'.repeat(3-n);
     $('doneP').textContent=bigTxt||`${st.name}, ${g('אתה בדרך הנכונה','את בדרך הנכונה')}! עוד תחנה אחת וזוכים בחיה גדולה.`;
-    $('doneB').hidden=memWon||chaseNow;$('doneMem').hidden=!memWon;$('doneRun').hidden=!chaseNow;memCtx='station';
+    $('doneB').hidden=memWon||chaseNow||bearsNow;$('doneMem').hidden=!memWon;$('doneRun').hidden=!(chaseNow||bearsNow);memCtx='station';
+    $('runGo').textContent=bearsNow?'בורחים מהדובים!':'רודפים אחרי הארנב!';$('runGo').dataset.kind=bearsNow?'bears':'bunny';
+    if(bearsNow)$('doneP').textContent=`${bigTxt} אבל... דובים יצאו לשביל ומנסים לתפוס אותך! ${g('ברח','ברחי')} מהם אל המקומות הפנויים כדי להמשיך לתחנה 11.`;
     if(chaseNow)$('doneP').textContent=`זכית בחיה הגדולה: ארנב! אבל... ברגע האחרון הארנב ברח ליער הבוצי! ${g('קפוץ','קפצי')} בין הסלעים ו${g('תפוס','תפסי')} אותו כדי לקבל אותו ולהמשיך לתחנה 5.`;
     if(memWon)$('doneP').textContent=`${bigTxt} וזכית גם בפרס מיוחד: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"!`;
     $('doneOv').classList.add('on');busy=false;
   },chaseNow?1100:L%2===0?3200:900);
 }
-$('runGo').addEventListener('click',()=>{$('doneOv').classList.remove('on');startRun(st.diff||1,'station')});
+$('runGo').addEventListener('click',()=>{$('doneOv').classList.remove('on');startRun(st.diff||1,'station',$('runGo').dataset.kind||'bunny')});
 $('doneB').addEventListener('click',()=>{$('doneOv').classList.remove('on');openMap(doneFrom)});
 /* ---------- memory game (prize from station 2) ---------- */
 let memCtx='station',MG=null;
@@ -680,15 +691,18 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i
 function showMemPrize(){memCtx='late';$('doneI').src=PIMG(1);$('doneT').textContent='פרס מיוחד!';$('doneS').textContent='';
   $('doneP').textContent=`${st.name}, על תחנה 2 ${g('זכית','זכית')} בפרס: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
   $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
+function showEscPrize(){memCtx='esclate';$('doneI').src=IMG('bear2');$('doneT').textContent='פרס חדש!';$('doneS').textContent='';
+  $('doneP').textContent=`${st.name}, על תחנה 10 ${g('קיבלת','קיבלת')} עוד פרס: בריחה מהדובים בשבילי הספארי! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
+  $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
 function showRunPrize(){memCtx='runlate';$('doneI').src=IMG('run_bunny');$('doneT').textContent='פרס חדש!';$('doneS').textContent='';
   $('doneP').textContent=`${st.name}, על תחנה 4 ${g('קיבלת','קיבלת')} עוד פרס: מרדף אחרי הארנב ביער הבוצי! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
   $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
-$('memYes').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='runlate'){startRun(st.diff||1,'free');return}const back=memCtx==='station'?(f=>()=>openMap(f))(doneFrom):()=>openMap();startMem(st.diff||1,back)});
+$('memYes').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='runlate'){startRun(st.diff||1,'free');return}if(memCtx==='esclate'){startRun(st.diff||1,'free','bears');return}const back=memCtx==='station'?(f=>()=>openMap(f))(doneFrom):()=>openMap();startMem(st.diff||1,back)});
 $('memNo').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='station')openMap(doneFrom)});
 let lvGame='mem';
-function openMemLevel(kind='mem'){lvGame=kind;$('memLvOv').querySelector('h2').textContent=kind==='run'?'מרדף אחרי הארנב':'משחק הזיכרון';
-  $('memLvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}"><b>${l.n}</b>${kind==='mem'&&st.memBest&&st.memBest[i+1]?`<span class="ex">שיא: ${st.memBest[i+1]} צעדים</span>`:kind==='run'&&st.runWins&&st.runWins[i+1]?`<span class="ex">נתפס ${st.runWins[i+1]} פעמים</span>`:''}</button>`).join('');$('memLvOv').classList.add('on')}
-$('memLvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('memLvOv').classList.remove('on');if(lvGame==='run')startRun(+b.dataset.i,'free');else startMem(+b.dataset.i,()=>openMap())});
+function openMemLevel(kind='mem'){lvGame=kind;$('memLvOv').querySelector('h2').textContent=kind==='bear'?'בריחה מהדובים':kind==='run'?'מרדף אחרי הארנב':'משחק הזיכרון';
+  $('memLvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}"><b>${l.n}</b>${kind==='mem'&&st.memBest&&st.memBest[i+1]?`<span class="ex">שיא: ${st.memBest[i+1]} צעדים</span>`:kind==='run'&&st.runWins&&st.runWins[i+1]?`<span class="ex">נתפס ${st.runWins[i+1]} פעמים</span>`:kind==='bear'&&st.escWins&&st.escWins[i+1]?`<span class="ex">ברחת ${st.escWins[i+1]} פעמים</span>`:''}</button>`).join('');$('memLvOv').classList.add('on')}
+$('memLvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('memLvOv').classList.remove('on');if(lvGame==='bear')startRun(+b.dataset.i,'free','bears');else if(lvGame==='run')startRun(+b.dataset.i,'free');else startMem(+b.dataset.i,()=>openMap())});
 $('memLvClose').addEventListener('click',()=>$('memLvOv').classList.remove('on'));
 function startMem(lvl,after){
   const n=MSZ[lvl-1],cells=n*n,pairs=Math.floor(cells/2),pick=shuf(MEMIMG.slice()).slice(0,pairs),deck=shuf(pick.concat(pick));
@@ -729,42 +743,48 @@ addEventListener('resize',()=>{if(screen==='mem')layoutMem()});
 /* ---------- bunny chase (prize of station 4): hop between rocks in the mud, 3 lanes ---------- */
 const RUNL=[{dt:540,ch:.72,n:40,ln:3,ex:.35},{dt:470,ch:.78,n:55,ln:4,ex:.2},{dt:410,ch:.84,n:70,ln:5,ex:.08},{dt:360,ch:.9,n:90,ln:6,ex:0}];
 const rc=$('runc'),rx=rc.getContext('2d'),RIM={};let RG=null,rdpr=1;
-function runImgs(){if(RIM.bg)return;for(const k of ['bg','rock','bunny']){RIM[k]=new Image();RIM[k].src=IMG('run_'+k)}}
+function runImgs(){if(RIM.bg)return;for(const [k,f] of [['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
 function runSize(){rdpr=Math.min(devicePixelRatio||1,2);rc.width=Math.round(innerWidth*rdpr);rc.height=Math.round(innerHeight*rdpr);
   const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px';$('hearts').style.top=(t+30)+'px'}
 function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>♥</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>♥</i>`).join('')}
 addEventListener('resize',()=>{if(screen==='run')runSize()});
-function startRun(lvl,ctx){
+function startRun(lvl,ctx,kind='bunny'){
   runImgs();const L=RUNL[lvl-1],N=L.n,ln=L.ln,c0=Math.floor((ln-1)/2),P=[c0];
   for(let k=1;k<=N+8;k++){let p=P[k-1];const edge=p===0||p===ln-1;if(k<=N&&k>2&&Math.random()<(edge?.5:L.ch))p=p===0?1:p===ln-1?ln-2:p+(Math.random()<.5?-1:1);P.push(p)}
   const rows=P.map((p,k)=>{const r=new Set([p]);if(P[k+1]!==undefined&&P[k+1]!==p)r.add(P[k+1]);
     if(k<2)for(let l=0;l<ln;l++)r.add(l);
     else if(p>0&&p<ln-1&&Math.random()<L.ex){const q=p+(Math.random()<.5?-1:1);r.add(q)}   // extra rock always next to the path, so there is a way back
     return r});
-  rc.dataset.path=P.join('');rc.dataset.row='0';RG={lvl,ctx,N,P,rows,ln,dt:L.dt,lane:c0,lx:c0,row:0,hearts:3,state:'count',cd:3,t0:performance.now(),endT:0,sx:null,fired:false};runHearts();
+  // bears (levels 3-4): near the end some bears slide aside a few rows ahead, moving the free gap back onto the path
+  const mov={};if(kind==='bears'&&lvl>=3)for(let k=Math.floor(N*.65);k<N-1;k++)if(P[k-1]===P[k]&&P[k+1]===P[k]&&rows[k].size===1&&Math.random()<(lvl===3?.3:.5)){
+    const q=P[k]+(P[k]===0?1:P[k]===ln-1?-1:(Math.random()<.5?-1:1));mov[k]={path:P[k],q};k++}
+  $('runT').textContent=kind==='bears'?'בריחה מהדובים':'מרדף אחרי הארנב';
+  rc.dataset.path=P.join('');rc.dataset.row='0';RG={kind,mov,lvl,ctx,N,P,rows,ln,dt:L.dt,lane:c0,lx:c0,row:0,hearts:3,state:'count',cd:3,t0:performance.now(),endT:0,sx:null,fired:false};runHearts();
   $('runOv').classList.remove('on');$('rprog').style.width='0';mode='off';show('run');runSize();
-  $('rmsg').innerHTML=`3<small>${g('החלק','החליקי')} ימינה ושמאלה כדי לקפוץ בין הסלעים</small>`;tone([440]);
+  $('rmsg').innerHTML=`3<small>${g('החלק','החליקי')} ימינה ושמאלה ${kind==='bears'?'אל המקום שאין בו דובים':'כדי לקפוץ בין הסלעים'}</small>`;tone([440]);
   requestAnimationFrame(runFrame);
 }
 function runMove(d){if(!RG||RG.state!=='run')return;const n=RG.lane+d;if(n<0||n>RG.ln-1)return;RG.lane=n;tone([620]);
   if(!RG.rows[RG.row].has(n))runFall()}
-function runFall(){const G=RG;G.state='fall';G.endT=performance.now();G.hearts--;runHearts(true);tone([300,200]);
+function runFall(){const G=RG;G.state='fall';G.endT=performance.now();G.hearts--;runHearts(true);tone([300,200]);if(G.kind==='bears')$('rmsg').innerHTML='הדוב תפס אותך!';
   if(G.hearts>0){setTimeout(()=>{if(RG!==G||screen!=='run')return;G.lane=G.lx=G.P[G.row];G.state='count';G.cd=2;G.t0=performance.now();
-      $('rmsg').innerHTML=`2<small>${G.hearts===1?'נשאר לב אחד!':'נשארו 2 לבבות'} ממשיכים מאותו סלע</small>`;tone([440])},1300)}
+      $('rmsg').innerHTML=`2<small>${G.hearts===1?'נשאר לב אחד!':'נשארו 2 לבבות'} ממשיכים ${G.kind==='bears'?'מאותה נקודה':'מאותו סלע'}</small>`;tone([440])},1300)}
   else setTimeout(()=>runEnd(false),1300)}
 function runWin(){RG.state='win';RG.endT=performance.now();tone([523,659,784,1047,1319]);setTimeout(()=>runEnd(true),1500)}
-function runEnd(won){if(!RG||screen!=='run')return;const station=RG.ctx==='station';
-  $('runI').src=won?PIMG(6):IMG('run_bunny');
-  if(won){st.runWins=st.runWins||{};st.runWins[RG.lvl]=(st.runWins[RG.lvl]||0)+1;
-    if(station){st.chase=0;st.runner=true;st.runSeen=true;st.coll[6][1]++;st.big++}
-    save();badge();party(`${g('תפסת','תפסת')} את הארנב!`);
-    $('runOT').textContent=`${g('תפסת','תפסת')} את הארנב!`;
-    $('runOP').textContent=station?`${st.name}, הארנב הגדול עבר לאוסף שלך! עכשיו אפשר להמשיך לתחנה 5. ואת המרדף אפשר לשחק שוב מתי שרוצים מתוך האוסף.`:`${st.name}, ${g('אתה אלוף','את אלופה')} של היער הבוצי!`;
-    $('runA').textContent=station?'ממשיכים לתחנה 5':'עוד פעם!';$('runB').textContent='סיימתי';$('runB').hidden=station;
-  }else{$('runOT').textContent='נגמרו הלבבות...';$('runOP').textContent=`נפלת לבוץ שלוש פעמים והארנב ברח. המרדף מתחיל מההתחלה. ${g('אתה','את')} יכול${g('','ה')} לתפוס אותו!`;
+function runEnd(won){if(!RG||screen!=='run')return;const station=RG.ctx==='station',B=RG.kind==='bears';
+  $('runI').src=B?(won?AIMG(st.av):IMG('bear2')):won?PIMG(6):IMG('run_bunny');
+  if(won){const wk=B?'escWins':'runWins';st[wk]=st[wk]||{};st[wk][RG.lvl]=(st[wk][RG.lvl]||0)+1;
+    if(station&&!B){st.chase=0;st.runner=true;st.runSeen=true;st.coll[6][1]++;st.big++}
+    if(station&&B){st.bearsP=0;st.escape=true;st.escSeen=true}
+    save();badge();
+    const T=B?`${g('ברחת','ברחת')} מהדובים!`:`${g('תפסת','תפסת')} את הארנב!`;party(T);$('runOT').textContent=T;
+    $('runOP').textContent=B?(station?`${st.name}, הדובים נשארו מאחור! עכשיו אפשר להמשיך לתחנה 11. ואת מסלול הבריחה אפשר לשחק שוב מתי שרוצים מתוך האוסף.`:`${st.name}, ${g('אתה','את')} ${g('הכי מהיר','הכי מהירה')} בספארי!`)
+      :(station?`${st.name}, הארנב הגדול עבר לאוסף שלך! עכשיו אפשר להמשיך לתחנה 5. ואת המרדף אפשר לשחק שוב מתי שרוצים מתוך האוסף.`:`${st.name}, ${g('אתה אלוף','את אלופה')} של היער הבוצי!`);
+    $('runA').textContent=station?(B?'ממשיכים לתחנה 11':'ממשיכים לתחנה 5'):'עוד פעם!';$('runB').textContent='סיימתי';$('runB').hidden=station;
+  }else{$('runOT').textContent='נגמרו הלבבות...';$('runOP').textContent=B?`הדובים תפסו אותך שלוש פעמים. מסלול הבריחה מתחיל מההתחלה. ${g('אתה','את')} יכול${g('','ה')} לברוח מהם!`:`נפלת לבוץ שלוש פעמים והארנב ברח. המרדף מתחיל מההתחלה. ${g('אתה','את')} יכול${g('','ה')} לתפוס אותו!`;
     $('runA').textContent='מתחילים מההתחלה!';$('runB').textContent=station?'אחר כך':'סיימתי';$('runB').hidden=false}
   RG.won=won;$('runOv').classList.add('on')}
-$('runA').addEventListener('click',()=>{$('runOv').classList.remove('on');if(RG.won&&RG.ctx==='station'){RG=null;openMap(4)}else startRun(RG.lvl,RG.ctx)});
+$('runA').addEventListener('click',()=>{$('runOv').classList.remove('on');if(RG.won&&RG.ctx==='station'){const f=RG.kind==='bears'?10:4;RG=null;openMap(f)}else startRun(RG.lvl,RG.ctx,RG.kind)});
 $('runB').addEventListener('click',()=>{$('runOv').classList.remove('on');RG=null;openMap()});
 $('runBack').addEventListener('click',()=>{RG=null;$('runOv').classList.remove('on');openMap()});
 $('run').addEventListener('pointerdown',e=>{if(!RG)return;RG.sx=e.clientX;RG.fired=false});
@@ -787,7 +807,7 @@ function runFrame(now){
   G.lx+=(G.lane-G.lx)*.35;
   // scene
   rx.setTransform(rdpr,0,0,rdpr,0,0);rx.clearRect(0,0,W,H);
-  const bg=RIM.bg;if(bg&&bg.naturalWidth){const s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;rx.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh)}
+  const bg=G.kind==='bears'?RIM.bbg:RIM.bg;if(bg&&bg.naturalWidth){const s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;rx.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh)}
   else{rx.fillStyle='#4a6b2a';rx.fillRect(0,0,W,H*.35);rx.fillStyle='#5b3d22';rx.fillRect(0,H*.35,W,H)}
   const hy=H*.30,y0=H*.80,lw=Math.min(W*.93/G.ln,170),sc=z=>1/(1+z*.42),Y=z=>hy+(y0-hy)*sc(z),X=(l,z)=>W/2+(l-(G.ln-1)/2)*lw*sc(z);
   const rock=RIM.rock,rr=rock&&rock.naturalWidth?rock.naturalHeight/rock.naturalWidth:.7;
@@ -795,22 +815,29 @@ function runFrame(now){
   G.blx=G.blx==null?bl:G.blx+(bl-G.blx)*.12;
   const drawBunny=()=>{const im=RIM.bunny;if(!im||!im.naturalWidth)return;const s=sc(bz),w=Math.max(lw*1.05,W*.24)*s,h=w*im.naturalHeight/im.naturalWidth,hop=Math.abs(Math.sin(now/170))*26*s;
     rx.fillStyle='rgba(0,0,0,.25)';rx.beginPath();rx.ellipse(X(G.blx,bz),Y(bz),w*.32,w*.08,0,0,7);rx.fill();rx.drawImage(im,X(G.blx,bz)-w/2,Y(bz)-h-hop,w,h)};
-  let bunnyDone=false;
+  let bunnyDone=G.kind==='bears';
+  const drawBear=(l,z,k,lx)=>{const im=(k+l)%3?RIM.b1:RIM.b2;if(!im||!im.naturalWidth)return;const s=sc(z),w=lw*1.02*s,h=w*im.naturalHeight/im.naturalWidth,bob=Math.abs(Math.sin(now/150+l*1.7+k))*7*s;
+    rx.fillStyle='rgba(0,0,0,.22)';rx.beginPath();rx.ellipse(X(lx,z),Y(z),w*.36,w*.09,0,0,7);rx.fill();rx.drawImage(im,X(lx,z)-w/2,Y(z)-h*.96-bob,w,h)};
   for(let k=base+8;k>=base-1;k--){const z=k-ff;if(z<-1.2)continue;if(!bunnyDone&&z<bz){drawBunny();bunnyDone=true}
-    const row=G.rows[k];if(!row)continue;const s=sc(z),w=lw*.92*s,h=w*rr;
+    const row=G.rows[k];if(!row)continue;
+    if(G.kind==='bears'){if(k<2||k>G.N)continue;rx.globalAlpha=Math.max(0,Math.min(1,(8-z)/2));const m=G.mov[k],u=m?Math.max(0,Math.min(1,(5.2-z)/1.1)):0;
+      for(let l=0;l<G.ln;l++){if(m){if(l===m.q)continue;if(l===m.path){drawBear(l,z,k,m.path+(m.q-m.path)*(u<.5?2*u*u:1-((-2*u+2)**2)/2));continue}}else if(row.has(l))continue;drawBear(l,z,k,l)}
+      rx.globalAlpha=1;continue}const s=sc(z),w=lw*.92*s,h=w*rr;
     rx.globalAlpha=Math.max(0,Math.min(1,(8-z)/2));
     for(const l of row){if(rock&&rock.naturalWidth)rx.drawImage(rock,X(l,z)-w/2,Y(z)-h*.62,w,h);else{rx.fillStyle='#8a8a92';rx.beginPath();rx.ellipse(X(l,z),Y(z),w/2,w/5,0,0,7);rx.fill()}}
     rx.globalAlpha=1}
   if(!bunnyDone)drawBunny();
   // player
-  const px=W/2+(G.lx-(G.ln-1)/2)*lw,R=Math.min(36,lw*.4);let py=y0-R-10-(G.state==='run'?Math.abs(Math.sin(frac*Math.PI))*34:0);
-  if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);py=y0-R-10+k*(R*1.6);
+  const shake=G.state==='fall'&&G.kind==='bears'?Math.sin(now/28)*9*Math.max(0,1-(now-G.endT)/900):0,px=W/2+(G.lx-(G.ln-1)/2)*lw+shake,R=Math.min(36,lw*.4);let py=y0-R-10-(G.state==='run'?Math.abs(Math.sin(frac*Math.PI))*34:0);
+  if(G.state==='fall'&&G.kind==='bears'){}
+  else if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);py=y0-R-10+k*(R*1.6);
     rx.fillStyle='#5a3a1e';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,d=k*R*1.9;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.35-Math.sin(k*Math.PI)*22,R*.22*(1-k*.4),0,7);rx.fill()}}
-  rx.save();if(G.state==='fall'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
+  rx.save();if(G.state==='fall'&&G.kind!=='bears'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
   rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0-6,R*.9,R*.28,0,0,7);rx.fill()}
   rx.fillStyle='#ff4fa3';rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
   rx.save();rx.beginPath();rx.arc(px,py,R-4,0,7);rx.clip();rx.fillStyle='#fff';rx.fill();if(AV.naturalWidth)rx.drawImage(AV,px-R+4,py-R+4,2*R-8,2*R-8);rx.restore();rx.restore();
-  if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);rx.fillStyle='rgba(70,45,20,.85)';rx.beginPath();rx.ellipse(px,y0-2,R*1.3*(.6+k*.6),R*.35,0,0,7);rx.fill()}
+  if(G.state==='fall'&&G.kind==='bears'){const k=(now-G.endT)/900;if(k<1){rx.fillStyle=`rgba(255,40,40,${.28*(1-k)})`;rx.fillRect(0,0,W,H)}}
+  else if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);rx.fillStyle='rgba(70,45,20,.85)';rx.beginPath();rx.ellipse(px,y0-2,R*1.3*(.6+k*.6),R*.35,0,0,7);rx.fill()}
 }
 function key(k){
   if(screen!=='play'||busy||$('doneOv').classList.contains('on'))return;
@@ -827,11 +854,12 @@ function openColl(){
   $('cName').textContent=st.name;$('cSum').textContent=`${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:'');
   $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
   $('cMem').innerHTML=(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
-    +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`);
+    +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
+    +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`);
   $('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
-$('cMem').addEventListener('click',e=>{const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB');if(!m&&!r)return;$('collOv').classList.remove('on');openMemLevel(r?'run':'mem')});
+$('cMem').addEventListener('click',e=>{const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB');if(!m&&!r&&!b)return;$('collOv').classList.remove('on');openMemLevel(b?'bear':r?'run':'mem')});
 $('cLvl').addEventListener('click',()=>{$('collOv').classList.remove('on');openLevel(false)});
 $('cClose').addEventListener('click',()=>$('collOv').classList.remove('on'));
 $('collOv').addEventListener('click',e=>{if(e.target===$('collOv'))$('collOv').classList.remove('on')});
@@ -839,20 +867,20 @@ $('cEdit').addEventListener('click',()=>{$('collOv').classList.remove('on');open
 let armed=false;
 $('cReset').addEventListener('click',()=>{
   if(!armed){armed=true;$('cReset').textContent='בטוח? לחיצה נוספת מוחקת הכול';setTimeout(()=>{armed=false;$('cReset').textContent='משחק חדש'},3000);return}
-  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;const mm=st.mem,mb=st.memBest,rn=st.runner,rw=st.runWins;st=fresh();st.runner=rn;st.runSeen=rn;st.runWins=rw;st.name=n;st.av=a;st.male=m;st.mem=mm;st.memSeen=mm;st.memBest=mb;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
+  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;const mm=st.mem,mb=st.memBest,rn=st.runner,rw=st.runWins,es=st.escape,ew=st.escWins;st=fresh();st.runner=rn;st.runSeen=rn;st.runWins=rw;st.escape=es;st.escSeen=es;st.escWins=ew;st.name=n;st.av=a;st.male=m;st.mem=mm;st.memSeen=mm;st.memBest=mb;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
 });
 
 /* transfer code: move progress between devices / versions */
 const b64e=t=>{const u=new TextEncoder().encode(t);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
 function exportCode(){const s=[];for(let i=1;i<st.level&&i<=LEVELS;i++)s.push(st.stars[i]||1);
-  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join(''),x:st.mem?1:0,r:st.runner?1:0,h:st.chase?1:0}))}
+  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join(''),x:st.mem?1:0,r:st.runner?1:0,h:st.chase?1:0,e:st.escape?1:0,j:st.bearsP?1:0}))}
 function importCode(code){try{const d=JSON.parse(b64d(String(code).replace(/\s+/g,'').replace(/^NOYA-/i,'')));
   if(typeof d.n!=='string'||!(d.l>=1&&d.l<=LEVELS+1))return false;const n=fresh();
   n.name=d.n.slice(0,14);n.av=Math.max(0,Math.min(11,d.a|0));n.male=!!d.m;n.level=d.l|0;n.lv=Math.max(0,Math.min(PER-1,d.lv|0));n.ft=d.ft|0;
   String(d.s||'').split('').forEach((c,i)=>{n.stars[i+1]=Math.min(3,Math.max(1,+c||1))});n.ok=d.ok|0;n.big=d.b|0;
   if(Array.isArray(d.c))n.coll=PRIZES.map((_,i)=>[d.c[i*2]|0,d.c[i*2+1]|0]);
-  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}n.mem=!!d.x||n.level>2;n.memSeen=!!d.x;n.runner=!!d.r;n.runSeen=!!d.r;n.chase=d.h?1:0;st=n;save();return true}catch(e){return false}}
+  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}n.mem=!!d.x||n.level>2;n.memSeen=!!d.x;n.runner=!!d.r;n.runSeen=!!d.r;n.chase=d.h?1:0;n.escape=!!d.e;n.escSeen=!!d.e;n.bearsP=d.j?1:0;st=n;save();return true}catch(e){return false}}
 let xArmed=false;
 $('cXfer').addEventListener('click',()=>{$('collOv').classList.remove('on');$('xCode').value=exportCode();$('xIn').value='';$('xMsg').textContent='';xArmed=false;$('xLoad').textContent='טעינת הקוד';$('xferOv').classList.add('on')});
 $('xCopy').addEventListener('click',async()=>{const t=$('xCode');try{await navigator.clipboard.writeText(t.value);$('xMsg').textContent='הקוד הועתק ✓'}catch(e){t.focus();t.select();$('xMsg').textContent='מסמנים את הקוד ומעתיקים'}});
