@@ -39,16 +39,10 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 #bg{position:fixed;inset:-8%;background:#3d5a2e center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.85);transition:background-image .8s;z-index:0}
 #mapview{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));overflow:hidden;z-index:1;touch-action:none;cursor:grab}
 #mapview.drag{cursor:grabbing}
-#cam{position:absolute;overflow:hidden;will-change:transform}
-#world{position:absolute;will-change:transform}
+#cam{position:absolute;inset:0;transform-origin:50% 62%}
+#mapc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .mk{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.tile{position:absolute;left:0;width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
-.tile.up{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 5%);mask-image:linear-gradient(to top,transparent 0,#000 5%)}
-.tile.top{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 5%,#000 96%,transparent);mask-image:linear-gradient(to top,transparent 0,#000 5%,#000 96%,transparent)}
-.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#0a1a0a38,#0a1a0a00);pointer-events:none;animation:drift 38s linear infinite}
-@keyframes drift{from{transform:translateX(-60%)}to{transform:translateX(160%)}}
-.shd{position:absolute;width:46px;height:16px;margin:-8px 0 0 -23px;border-radius:50%;background:#0006;filter:blur(2px);pointer-events:none}
 .st .sg{position:absolute;bottom:0;left:-24px;width:48px;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .st .disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 21px Fredoka,sans-serif;background:#ffffffd0;color:#8d8699;border:4px solid #fff;box-shadow:0 5px 0 #0003,0 8px 14px #0004}
 .st .stem{width:6px;height:12px;background:#fff;border-radius:0 0 3px 3px;box-shadow:0 3px 4px #0003}
@@ -66,7 +60,7 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 .vig{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 55%,#0007)}
 </style>
 <div id="bg"></div>
-<div id="mapview" aria-label="מפת גן החיות"><div id="cam"><div id="world"></div></div><div id="marks"></div></div>
+<div id="mapview" aria-label="מפת גן החיות"><div id="cam"><canvas id="mapc"></canvas><div id="marks"></div></div></div>
 <div class="vig"></div>
 <canvas id="fx"></canvas>
 
@@ -234,7 +228,7 @@ const IMG=n=>`img/${n}.webp`;
 
 const PRIZES=[['capy','קפיברה'],['uni','חד קרן'],['dog','כלבלב'],['cat','חתלתול'],['tiger','נמר'],['panda','פנדה'],['bunny','ארנב'],['penguin','פינגווין'],['fox','שועל'],['koala','קואלה']];
 const PIMG=i=>IMG('p_'+PRIZES[i][0]);
-const AVN=['חתול עם משקפיים','כלב עם לשון','פנדה עם כתר','שועל קורץ','ארנב עם פפיון','דובון עם אוזניות','חזרזיר עם שפם','קוף מחייך','צפרדע עם משקפי שמש','אריה עם כובע שף','קואלה עם מסטיק','פינגווין עם כובע מסיבה'];
+const AVN=['חתול עם משקפיים','כלב עם לשון','פנדה עם כתר','שועל קורץ','ארנב עם פפיון','דובון עם אוזניות','חזרזיר עם שפם','עופר עם זר פרחים','צפרדע עם משקפי שמש','אריה עם כובע שף','קואלה עם מסטיק','פינגווין עם כובע מסיבה'];
 const AIMG=i=>IMG('a'+(i>=0&&i<12?i:0));
 const ZONES=["שער גן החיות","ספארי הסוואנה","ג'ונגל הקופים","הקוטב הקפוא"];
 
@@ -297,46 +291,39 @@ function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<
 /* =========================================================
    3D MAP: CSS perspective tilt, gliding camera, parallax
    ========================================================= */
-const world=$('world'),cam=$('cam'),mv=$('mapview');
-let W=0,vh=innerHeight;
-world.innerHTML=[0,1,2,3].map(k=>`<img class="tile ${k===3?'top':k?'up':''}" data-k="${k}" src="${IMG('map'+(k+1))}" alt="" draggable="false" decoding="async" style="z-index:${k}">`).join('')
-  +[0,1,2,3,4,5].map(i=>`<div class="cloud" style="z-index:5;animation-delay:-${i*7}s;animation-duration:${34+i*5}s"></div>`).join('')
-  +`<div id="shds" style="position:absolute;inset:0;z-index:6"></div>`;
-const marks=$('marks'),shds=$('shds');let MK=[],meX=0,meY=0,PX=0,PT=0,VW=innerWidth;
+const cam=$('cam'),mv=$('mapview'),mc=$('mapc'),mx=mc.getContext('2d');
+let W=0,vh=innerHeight,VW=innerWidth,mdpr=1;
+const MAPS=[0,1,2,3].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
+const marks=$('marks');let MK=[],meX=0,meY=0;
+const S3=1.13,D3=1100,TILT=26;
 function layout(){
   VW=mv.clientWidth||innerWidth;vh=mv.clientHeight||innerHeight;W=Math.round(Math.min(VW*1.06,820));
-  PX=Math.round(VW*.45);PT=Math.round(vh*.6);const PB=Math.round(vh*.2);
-  Object.assign(cam.style,{left:-PX+'px',top:-PT+'px',width:VW+2*PX+'px',height:vh+PT+PB+'px',transformOrigin:`${PX+VW/2}px ${PT+vh*.62}px`});
-  world.style.width=W+'px';world.style.height=TOTH*W+'px';world.style.left=(PX+VW/2-W/2)+'px';world.style.top=PT+'px';
-  for(const t of world.querySelectorAll('.tile')){const k=+t.dataset.k;t.style.top=tileTop(k)*W+'px';t.style.height=AR*W+'px'}
-  [...world.querySelectorAll('.cloud')].forEach((c,i)=>{c.style.width=W*1.1+'px';c.style.height=W*.8+'px';c.style.left=-W*.6+'px';c.style.top=(i/6*TOTH*W+W*.2)+'px'});
+  mdpr=Math.min(devicePixelRatio||1,2);mc.width=Math.round(VW*mdpr);mc.height=Math.round(vh*mdpr);
   drawMarks();
 }
 const px=p=>({x:p.x*W,y:p.y*W});
 let pinPos={x:0,y:0},hopY=0;
 function drawMarks(){
-  if(!W)return;let h='',sh='';
+  if(!W)return;let h='';
   for(let i=1;i<=LEVELS;i++){const p=px(STN[i-1]),done=i<st.level,cur=i===st.level;
     const s=done?(st.stars[i]||1):0;
-    sh+=`<div class="shd" style="left:${p.x}px;top:${p.y}px"></div>`;
-    h+=`<div class="mk st ${done?'done':cur?'cur':''}" data-x="${p.x}" data-y="${p.y}"><div class="sg">${done?`<span class="stars">${'★'.repeat(s)}</span>`:''}<div class="disc" ${cur?'role="button" tabindex="0" aria-label="משחקים בתחנה '+i+'"':''}>${i}</div><div class="stem"></div></div></div>`;
+    h+=`<div class="mk st ${done?'done':cur?'cur':''}" data-x="${p.x}" data-y="${p.y}" data-s="20"><div class="sg">${done?`<span class="stars">${'★'.repeat(s)}</span>`:''}<div class="disc" ${cur?'role="button" tabindex="0" aria-label="משחקים בתחנה '+i+'"':''}>${i}</div><div class="stem"></div></div></div>`;
     if(done&&i%2===0){const bk=(i/2-1)%PRIZES.length,side=STN[i-1].x<.5?1:-1,bx=p.x+side*W*.15,sz=W*.19;
-      sh+=`<div class="shd" style="left:${bx}px;top:${p.y+4}px;width:${sz*.6}px;margin-left:${-sz*.3}px"></div>`;
-      h+=`<div class="mk bigmap" data-x="${bx}" data-y="${p.y+6}"><img src="${PIMG(bk)}" alt="" style="width:${sz}px;animation-delay:-${i*.37}s"></div>`}
+      h+=`<div class="mk bigmap" data-x="${bx}" data-y="${p.y+6}" data-s="${sz*.3}"><img src="${PIMG(bk)}" alt="" style="width:${sz}px;animation-delay:-${i*.37}s"></div>`}
   }
-  sh+=`<div class="shd" id="meShd"></div>`;
-  h+=`<div class="mk" id="me" data-me="1"><div class="pin" role="button" aria-label="משחקים"><img src="${AIMG(st.av)}" alt=""></div></div>`;
-  shds.innerHTML=sh;marks.innerHTML=h;
-  MK=[...marks.children].map(el=>({el,x:+el.dataset.x||0,y:+el.dataset.y||0,me:!!el.dataset.me}));
+  h+=`<div class="mk" id="me" data-me="1" data-s="22"><div class="pin" role="button" aria-label="משחקים"><img src="${AIMG(st.av)}" alt=""></div></div>`;
+  marks.innerHTML=h;
+  MK=[...marks.children].map(el=>({el,x:+el.dataset.x||0,y:+el.dataset.y||0,s:+el.dataset.s||20,me:!!el.dataset.me}));
   placeMe();
 }
 function setPin(i){pinPos=px(STN[Math.min(Math.max(i,1),LEVELS)-1])}
-function placeMe(){const m=$('me'),s=$('meShd');if(!m)return;meX=pinPos.x+36;meY=pinPos.y-10;
-  m.firstChild.style.transform=`translateY(${-hopY}px)`;s.style.left=meX+'px';s.style.top=meY+'px'}
+function placeMe(){const m=$('me');if(!m)return;meX=pinPos.x+36;meY=pinPos.y-10;
+  m.firstChild.style.transform=`translateY(${-hopY}px)`}
 
 // camera
 let mode='off',camY=0,camT=0,vel=0,tilt=26,tiltT=26,ry=0,ryT=0,walk=null,lastZone=-1;
-const clampC=y=>Math.max(-vh*.2,Math.min(TOTH*W-vh*.7,y));
+const rowY=(Yr,tD=TILT)=>{const T=tD*Math.PI/180;return Yr/(S3*(Math.cos(T)+Yr*Math.sin(T)/D3))};   // screen row (relative to origin) -> world offset
+const clampC=y=>{const oy=vh*.62,lo=-oy-rowY(-oy)-vh*.12,hi=TOTH*W-oy-rowY(vh-oy);return Math.max(lo,Math.min(hi,y))};
 const camFor=y=>clampC(y-vh*.62);
 let drag=null;
 mv.addEventListener('pointerdown',e=>{if(mode!=='map')return;drag={y:e.clientY,ly:e.clientY,x:e.clientX,m:0,t:performance.now(),el:e.target};vel=0;mv.classList.add('drag')});
@@ -351,14 +338,31 @@ addEventListener('pointercancel',()=>{drag=null;mv.classList.remove('drag')});
 mv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();camT=clampC(camT+e.deltaY*.9)},{passive:false});
 mv.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.st.cur'))startLevel()});
 
-// stations and the player stand upright: project their ground point through the same transform as #cam
-function project(tD,aD,bD){
-  const T=tD*Math.PI/180,A=aD*Math.PI/180,B=bD*Math.PI/180,S=1.13,D=1100,cT=Math.cos(T),sT=Math.sin(T),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B),ox=VW/2,oy=vh*.62;
-  for(const m of MK){const wx=m.me?meX:m.x,wy=m.me?meY:m.y,xc=(wx-W/2)*S,yc=(wy-camY-oy)*S;
-    if(yc<-vh*2.4||yc>vh*.9){if(m.v!==0){m.el.style.visibility='hidden';m.v=0}continue}
+// map drawn on a canvas in thin strips with perspective (iPhone-safe); stations stand upright at projected points
+function project(tD){
+  const T=tD*Math.PI/180,cT=Math.cos(T),sT=Math.sin(T),ox=VW/2,oy=vh*.62;
+  for(const m of MK){const wx=m.me?meX:m.x,wy=m.me?meY:m.y,xc=(wx-W/2)*S3,yc=(wy-camY-oy)*S3,w=1-yc*sT/D3;
+    const X=ox+xc/w,Y=oy+yc*cT/w;
+    if(w<=.2||Y<-140||Y>vh+60){if(m.v!==0){m.el.style.visibility='hidden';m.v=0}continue}
     if(m.v!==1){m.el.style.visibility='';m.v=1}
-    const x2=xc*cA-yc*sA,y2=xc*sA+yc*cA,x3=x2*cB,z3=-x2*sB,y4=y2*cT-z3*sT,z4=y2*sT+z3*cT,w=1-z4/D,k=Math.max(.55,Math.min(1.25,1/w)),Y=oy+y4/w;
-    m.el.style.transform=`translate3d(${(ox+x3/w).toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${k.toFixed(3)})`;m.el.style.zIndex=m.me?9999:Math.round(Y+3000)}
+    const k=Math.max(.55,Math.min(1.25,1/w));m.X=X;m.Y=Y;m.k=k;
+    m.el.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${k.toFixed(3)})`;m.el.style.zIndex=m.me?9999:Math.round(Y+3000)}
+}
+function drawMap(tD){
+  const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
+  mx.setTransform(mdpr,0,0,mdpr,0,0);mx.clearRect(0,0,VW,vh);
+  for(let Y=0;Y<vh;Y+=step){
+    const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05)continue;
+    const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;if(wy1<=0||wy0>=TW)continue;
+    const k=S3/(1-S3*((y0+y1)/2)*sn/D3),dw=W*k,dx=ox-dw/2;
+    for(let q=0;q<4;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
+      const im=MAPS[q];if(!im.naturalWidth)continue;
+      const vm=(v0+v1)/2;let a=1;if(q>0&&vm>.95)a=(1-vm)/.05;if(q===3&&vm<.04)a=vm/.04;if(a<=0)continue;
+      const a0=Math.max(0,v0),a1=Math.min(1,v1),ih=im.naturalHeight,f0=(a0-v0)/(v1-v0),f1=(a1-v0)/(v1-v0);
+      mx.globalAlpha=Math.min(1,a);mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
+  }
+  mx.globalAlpha=1;mx.fillStyle='rgba(0,0,0,.32)';
+  for(const m of MK){if(m.v!==1||m.X==null)continue;const r=m.s*m.k;mx.beginPath();mx.ellipse(m.X,m.Y-2,r,r*.34,0,0,7);mx.fill()}
 }
 function frame(now){
   requestAnimationFrame(frame);
@@ -372,9 +376,8 @@ function frame(now){
     const prev=camY;camY+= (camT-camY)*(RM?1:.075);if(!drag&&!vel)fxShift(prev-camY);
     tilt+=(tiltT-tilt)*.05;ry+=(ryT-ry)*.05;
     const sway=RM?0:Math.sin(t*.23)*.5,breath=RM?0:Math.sin(t*.31)*.8;
-    cam.style.transform=`perspective(1100px) rotateX(${(tilt+breath).toFixed(2)}deg) rotateY(${(ry*.4).toFixed(2)}deg) rotateZ(${(sway+ry*.15).toFixed(2)}deg) scale(1.13)`;
-    world.style.transform=`translate3d(0,${(-camY).toFixed(1)}px,0)`;
-    placeMe();project(tilt+breath,sway+ry*.15,ry*.4);
+    cam.style.transform=`translateX(${(ry*1.5).toFixed(1)}px) rotate(${(sway+ry*.12).toFixed(2)}deg) scale(1.03)`;
+    placeMe();project(tilt+breath);drawMap(tilt+breath);
     const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<4;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
     if(z!==lastZone){lastZone=z;$('zoneName').textContent=ZONES[z];$('bg').style.backgroundImage=`url(${IMG('map'+(z+1))})`;fxZone(z)}
   }
