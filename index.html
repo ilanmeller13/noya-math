@@ -39,28 +39,12 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 #bg{position:absolute;inset:-8%;background:#3d5a2e center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.85);transition:background-image .8s;z-index:0}
 #mapview{position:fixed;inset:0;overflow:hidden;overflow:clip;z-index:1;touch-action:none;cursor:grab}
 #mapview.drag{cursor:grabbing}
-#cam{position:absolute;inset:0;transform-origin:50% 62%}
-#mapc{position:absolute;inset:0;width:100%;height:100%;display:block}
-#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
-.mk{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.st .sg{position:absolute;bottom:0;left:-24px;width:48px;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
-.st .disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 21px Fredoka,sans-serif;background:#ffffffd0;color:#8d8699;border:4px solid #fff;box-shadow:0 5px 0 #0003,0 8px 14px #0004}
-.st .stem{width:6px;height:12px;background:#fff;border-radius:0 0 3px 3px;box-shadow:0 3px 4px #0003}
-.st.done .disc{background:var(--mint);color:#fff}
-.st .stars{position:absolute;top:-17px;font-size:15px;letter-spacing:-1px;color:var(--gold);text-shadow:0 1px 0 #7a5200,0 0 4px #000a;white-space:nowrap}
-.st.cur .disc{background:var(--pink);color:#fff;width:56px;height:56px;font-size:25px;cursor:pointer;animation:beat 1.2s ease-in-out infinite}
-.st.cur .disc::after{content:"";position:absolute;width:56px;height:56px;border-radius:50%;border:4px solid #fff;animation:ring 1.6s ease-out infinite}
-@keyframes beat{50%{transform:scale(1.1)}}
-@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
-.bigmap img{position:absolute;bottom:0;transform:translateX(-50%);filter:drop-shadow(0 6px 6px #0006);pointer-events:none;animation:idle 3s ease-in-out infinite}
-#me .pin{position:absolute;bottom:0;left:-34px;width:68px;height:84px;pointer-events:auto;cursor:pointer}
-#me .pin img{width:68px;height:68px;border-radius:50%;border:5px solid var(--pink);background:#fff;object-fit:cover;display:block;box-shadow:0 6px 14px #0006}
-#me .pin::after{content:"";position:absolute;left:24px;top:62px;border:10px solid transparent;border-top:16px solid var(--pink)}
+#mapc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;outline:none}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 55%,#0007)}
 </style>
 <div id="bgw" style="position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none"><div id="bg"></div></div>
-<div id="mapview" aria-label="מפת גן החיות"><div id="cam"><canvas id="mapc"></canvas><div id="marks"></div></div></div>
+<div id="mapview" aria-label="מפת גן החיות"><canvas id="mapc" tabindex="0" aria-label="מפת התחנות. Enter כדי לשחק"></canvas></div>
 <div class="vig"></div>
 <canvas id="fx"></canvas>
 
@@ -204,6 +188,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
+  <div class="sync" id="ver">גרסה 9 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -291,34 +276,28 @@ function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<
 /* =========================================================
    3D MAP: CSS perspective tilt, gliding camera, parallax
    ========================================================= */
-const cam=$('cam'),mv=$('mapview'),mc=$('mapc'),mx=mc.getContext('2d');
-let W=0,vh=innerHeight,VW=innerWidth,mdpr=1;
+const mv=$('mapview'),mc=$('mapc'),mx=mc.getContext('2d');
+let W=0,vh=innerHeight,VW=innerWidth,mdpr=1,lastDims='';
 const MAPS=[0,1,2,3].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
-const marks=$('marks');let MK=[],meX=0,meY=0;
+const PIM=PRIZES.map((_,i)=>{const im=new Image();im.src=PIMG(i);return im});
+let AV=new Image(),avFor=-2,meX=0,meY=0,MK=[],ME={};
 const S3=1.13,D3=1100,TILT=26;
 function layout(){
-  VW=mv.clientWidth||innerWidth;vh=mv.clientHeight||innerHeight;W=Math.round(Math.min(VW*1.06,820));
+  VW=mv.clientWidth||innerWidth;vh=mv.clientHeight||innerHeight;W=Math.round(Math.min(VW*1.06,820));lastDims=VW+'x'+vh;
   mdpr=Math.min(devicePixelRatio||1,2);mc.width=Math.round(VW*mdpr);mc.height=Math.round(vh*mdpr);
   drawMarks();
 }
 const px=p=>({x:p.x*W,y:p.y*W});
 let pinPos={x:0,y:0},hopY=0;
 function drawMarks(){
-  if(!W)return;let h='';
-  for(let i=1;i<=LEVELS;i++){const p=px(STN[i-1]),done=i<st.level,cur=i===st.level;
-    const s=done?(st.stars[i]||1):0;
-    h+=`<div class="mk st ${done?'done':cur?'cur':''}" data-x="${p.x}" data-y="${p.y}" data-s="20"><div class="sg">${done?`<span class="stars">${'★'.repeat(s)}</span>`:''}<div class="disc" ${cur?'role="button" tabindex="0" aria-label="משחקים בתחנה '+i+'"':''}>${i}</div><div class="stem"></div></div></div>`;
-    if(done&&i%2===0){const bk=(i/2-1)%PRIZES.length,side=STN[i-1].x<.5?1:-1,bx=p.x+side*W*.15,sz=W*.19;
-      h+=`<div class="mk bigmap" data-x="${bx}" data-y="${p.y+6}" data-s="${sz*.3}"><img src="${PIMG(bk)}" alt="" style="width:${sz}px;animation-delay:-${i*.37}s"></div>`}
-  }
-  h+=`<div class="mk" id="me" data-me="1" data-s="22"><div class="pin" role="button" aria-label="משחקים"><img src="${AIMG(st.av)}" alt=""></div></div>`;
-  marks.innerHTML=h;
-  MK=[...marks.children].map(el=>({el,x:+el.dataset.x||0,y:+el.dataset.y||0,s:+el.dataset.s||20,me:!!el.dataset.me}));
+  if(!W)return;MK=[];
+  for(let i=1;i<=LEVELS;i++){const p=px(STN[i-1]);MK.push({t:'st',i,x:p.x,y:p.y,s:20});
+    if(i<st.level&&i%2===0){const bk=(i/2-1)%PRIZES.length,side=STN[i-1].x<.5?1:-1;MK.push({t:'big',i,bk,x:p.x+side*W*.15,y:p.y+6,sz:W*.19,s:W*.057})}}
+  if(avFor!==st.av){avFor=st.av;AV=new Image();AV.src=AIMG(st.av)}
   placeMe();
 }
 function setPin(i){pinPos=px(STN[Math.min(Math.max(i,1),LEVELS)-1])}
-function placeMe(){const m=$('me');if(!m)return;meX=pinPos.x+36;meY=pinPos.y-10;
-  m.firstChild.style.transform=`translateY(${-hopY}px)`}
+function placeMe(){meX=pinPos.x+36;meY=pinPos.y-10}
 
 // camera
 let mode='off',camY=0,camT=0,vel=0,tilt=26,tiltT=26,ry=0,ryT=0,walk=null,lastZone=-1;
@@ -326,43 +305,69 @@ const rowY=(Yr,tD=TILT)=>{const T=tD*Math.PI/180;return Yr/(S3*(Math.cos(T)+Yr*M
 const clampC=y=>{const oy=vh*.62,lo=-oy-rowY(-oy)-vh*.12,hi=TOTH*W-oy-rowY(vh-oy);return Math.max(lo,Math.min(hi,y))};
 const camFor=y=>clampC(y-vh*.62);
 let drag=null;
-mv.addEventListener('pointerdown',e=>{if(mode!=='map')return;drag={y:e.clientY,ly:e.clientY,x:e.clientX,m:0,t:performance.now(),el:e.target};vel=0;mv.classList.add('drag')});
+function hitPlay(cx,cy){const r=mv.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;
+  for(const h of [ME.hit,MK.find(m=>m.t==='st'&&m.i===st.level)?.hit])if(h&&Math.hypot(x-h[0],y-h[1])<h[2]+12)return true;return false}
+mv.addEventListener('pointerdown',e=>{if(mode!=='map')return;drag={y:e.clientY,ly:e.clientY,x:e.clientX,m:0};vel=0;mv.classList.add('drag')});
 addEventListener('pointermove',e=>{
   if(mode==='map'){ryT=(e.clientX/innerWidth-.5)*7}
   if(mode==='play'&&!RM){$('stwrap').style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-10}px)`}
   if(!drag)return;const dy=e.clientY-drag.ly;drag.ly=e.clientY;drag.m+=Math.abs(dy)+Math.abs(e.clientX-drag.x)*.02;
   camT=clampC(camT-dy*1.25);camY=clampC(camY-dy*1.25);vel=-dy*1.25;fxShift(dy*1.25)});
-addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<9,el=drag.el;drag=null;mv.classList.remove('drag');
-  if(tap){vel=0;if(el&&el.closest&&(el.closest('.st.cur')||el.closest('#me')))startLevel()}});
+addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<9,x=drag.x,y=drag.y;drag=null;mv.classList.remove('drag');
+  if(tap){vel=0;if(hitPlay(x,y))startLevel()}});
 addEventListener('pointercancel',()=>{drag=null;mv.classList.remove('drag')});
 mv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();camT=clampC(camT+e.deltaY*.9)},{passive:false});
-mv.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.st.cur'))startLevel()});
+mc.addEventListener('keydown',e=>{if(mode!=='map')return;if(e.key==='Enter'||e.key===' ')startLevel();if(e.key==='ArrowUp')camT=clampC(camT-120);if(e.key==='ArrowDown')camT=clampC(camT+120)});
 
-// map drawn on a canvas in thin strips with perspective (iPhone-safe); stations stand upright at projected points
-function project(tD){
-  const T=tD*Math.PI/180,cT=Math.cos(T),sT=Math.sin(T),ox=VW/2,oy=vh*.62;
-  for(const m of MK){const wx=m.me?meX:m.x,wy=m.me?meY:m.y,xc=(wx-W/2)*S3,yc=(wy-camY-oy)*S3,w=1-yc*sT/D3;
-    const X=ox+xc/w,Y=oy+yc*cT/w;
-    if(w<=.2||Y<-140||Y>vh+60){if(m.v!==0){m.el.style.visibility='hidden';m.v=0}continue}
-    if(m.v!==1){m.el.style.visibility='';m.v=1}
-    const k=Math.max(.55,Math.min(1.25,1/w));m.X=X;m.Y=Y;m.k=k;
-    m.el.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${k.toFixed(3)})`;m.el.style.zIndex=m.me?9999:Math.round(Y+3000)}
+// everything on the map is drawn on ONE screen-sized canvas: the map in thin perspective strips, then stations, animals and the player
+const COLS={done:'#20b26b',cur:'#ff4fa3',lock:'rgba(255,255,255,.84)'};
+function proj(wx,wy,T){const cT=Math.cos(T),sT=Math.sin(T),xc=(wx-W/2)*S3,yc=(wy-camY-vh*.62)*S3,w=1-yc*sT/D3;
+  return w<=.2?null:{X:VW/2+xc/w,Y:vh*.62+yc*cT/w,k:Math.max(.55,Math.min(1.25,1/w))}}
+function rr(x,y,w,h,r){mx.beginPath();mx.moveTo(x+r,y);mx.arcTo(x+w,y,x+w,y+h,r);mx.arcTo(x+w,y+h,x,y+h,r);mx.arcTo(x,y+h,x,y,r);mx.arcTo(x,y,x+w,y,r);mx.closePath()}
+function drawStation(m,now){
+  const {X,Y,k}=m.p,done=m.i<st.level,cur=m.i===st.level,pulse=cur&&!RM?1+.08*Math.sin(now/190):1,r=(cur?28:24)*k*pulse,cy=Y-12*k-r;
+  mx.fillStyle='#fff';mx.fillRect(X-3*k,Y-14*k,6*k,14*k);
+  mx.shadowColor='rgba(0,0,0,.35)';mx.shadowBlur=10*k;mx.shadowOffsetY=4*k;
+  mx.beginPath();mx.arc(X,cy,r,0,7);mx.fillStyle=done?COLS.done:cur?COLS.cur:COLS.lock;mx.fill();
+  mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
+  mx.lineWidth=4*k;mx.strokeStyle='#fff';mx.stroke();
+  if(cur&&!RM){const ph=(now%1600)/1600;mx.globalAlpha=.9*(1-ph);mx.beginPath();mx.arc(X,cy,r*(1+ph*.9),0,7);mx.stroke();mx.globalAlpha=1}
+  mx.fillStyle=done||cur?'#fff':'#8d8699';mx.font=`700 ${Math.round((cur?25:21)*k)}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';mx.fillText(String(m.i),X,cy+1*k);
+  if(done){const n=st.stars[m.i]||1;mx.font=`${Math.round(15*k)}px sans-serif`;mx.lineWidth=3*k;mx.strokeStyle='#7a5200';const t='★'.repeat(n);mx.strokeText(t,X,cy-r-7*k);mx.fillStyle='#ffc83d';mx.fillText(t,X,cy-r-7*k)}
+  m.hit=[X,cy,r];if(cur){const v=Math.round(X)+','+Math.round(cy);if(mc.dataset.cur!==v)mc.dataset.cur=v}
 }
-function drawMap(tD){
+function drawBig(m,now){const im=PIM[m.bk];if(!im.naturalWidth)return;const {X,Y,k}=m.p,w=m.sz*k,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.max(0,Math.sin(now/480+m.i))*4*k;
+  mx.drawImage(im,X-w/2,Y-h-b,w,h)}
+function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-16-R;
+  mx.fillStyle='#ff4fa3';mx.beginPath();mx.moveTo(X-10,cy+R-4);mx.lineTo(X,Y-hopY-2);mx.lineTo(X+10,cy+R-4);mx.fill();
+  mx.shadowColor='rgba(0,0,0,.4)';mx.shadowBlur=14;mx.shadowOffsetY=6;mx.beginPath();mx.arc(X,cy,R,0,7);mx.fill();mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
+  mx.save();mx.beginPath();mx.arc(X,cy,R-5,0,7);mx.clip();mx.fillStyle='#fff';mx.fill();if(AV.naturalWidth)mx.drawImage(AV,X-R+5,cy-R+5,2*R-10,2*R-10);mx.restore();
+  ME.hit=[X,cy,R]}
+function drawMap(tD,sway,now){
   const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
-  mx.setTransform(mdpr,0,0,mdpr,0,0);mx.clearRect(0,0,VW,vh);
-  for(let Y=0;Y<vh;Y+=step){
+  mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);
+  // gentle camera sway around the focus point, drawn into the canvas (no CSS transform on the layer)
+  const a=sway*Math.PI/180;mx.setTransform(mdpr*Math.cos(a),mdpr*Math.sin(a),-mdpr*Math.sin(a),mdpr*Math.cos(a),mdpr*(ox-(ox*Math.cos(a)-oy*Math.sin(a)))+mdpr*ry*1.5,mdpr*(oy-(ox*Math.sin(a)+oy*Math.cos(a))));
+  const sc=1.04;mx.translate(ox,oy);mx.scale(sc,sc);mx.translate(-ox,-oy);
+  for(let Y=-step*4;Y<vh+step*4;Y+=step){
     const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05)continue;
     const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;if(wy1<=0||wy0>=TW)continue;
     const k=S3/(1-S3*((y0+y1)/2)*sn/D3),dw=W*k,dx=ox-dw/2;
     for(let q=0;q<4;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
       const im=MAPS[q];if(!im.naturalWidth)continue;
-      const vm=(v0+v1)/2;let a=1;if(q>0&&vm>.95)a=(1-vm)/.05;if(q===3&&vm<.04)a=vm/.04;if(a<=0)continue;
+      const vm=(v0+v1)/2;let al=1;if(q>0&&vm>.95)al=(1-vm)/.05;if(q===3&&vm<.04)al=vm/.04;if(al<=0)continue;
       const a0=Math.max(0,v0),a1=Math.min(1,v1),ih=im.naturalHeight,f0=(a0-v0)/(v1-v0),f1=(a1-v0)/(v1-v0);
-      mx.globalAlpha=Math.min(1,a);mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
+      mx.globalAlpha=Math.min(1,al);mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
   }
-  mx.globalAlpha=1;mx.fillStyle='rgba(0,0,0,.32)';
-  for(const m of MK){if(m.v!==1||m.X==null)continue;const r=m.s*m.k;mx.beginPath();mx.ellipse(m.X,m.Y-2,r,r*.34,0,0,7);mx.fill()}
+  mx.globalAlpha=1;
+  // project markers, draw shadows, then markers back to front
+  const vis=[];for(const m of MK){m.p=proj(m.x,m.y,T);m.hit=null;if(m.p&&m.p.Y>-160&&m.p.Y<vh+80)vis.push(m)}
+  ME.p=proj(meX,meY,T);
+  mx.fillStyle='rgba(0,0,0,.32)';
+  for(const m of vis.concat(ME.p?[{p:ME.p,s:22}]:[])){const r=m.s*m.p.k;mx.beginPath();mx.ellipse(m.p.X,m.p.Y-2,r,r*.34,0,0,7);mx.fill()}
+  vis.sort((a,b)=>a.p.Y-b.p.Y);
+  for(const m of vis)m.t==='st'?drawStation(m,now):drawBig(m,now);
+  if(ME.p)drawMe(now);
 }
 function frame(now){
   requestAnimationFrame(frame);
@@ -376,15 +381,14 @@ function frame(now){
     const prev=camY;camY+= (camT-camY)*(RM?1:.075);if(!drag&&!vel)fxShift(prev-camY);
     tilt+=(tiltT-tilt)*.05;ry+=(ryT-ry)*.05;
     const sway=RM?0:Math.sin(t*.23)*.5,breath=RM?0:Math.sin(t*.31)*.8;
-    cam.style.transform=`translateX(${(ry*1.5).toFixed(1)}px) rotate(${(sway+ry*.12).toFixed(2)}deg) scale(1.03)`;
-    placeMe();project(tilt+breath);drawMap(tilt+breath);
+    placeMe();drawMap(tilt+breath,sway+ry*.12,now);
     const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<4;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
     if(z!==lastZone){lastZone=z;$('zoneName').textContent=ZONES[z];$('bg').style.backgroundImage=`url(${IMG('map'+(z+1))})`;fxZone(z)}
   }
   fxDraw(now);
 }
 requestAnimationFrame(frame);
-addEventListener('resize',()=>{layout();vh=mv.clientHeight||innerHeight;setPin(st.level);if(mode==='map'){camT=camY=camFor(pinPos.y)}fxSize()});
+addEventListener('resize',()=>{const d=(mv.clientWidth||innerWidth)+'x'+(mv.clientHeight||innerHeight);if(d===lastDims)return;const f=W?camY/W:0;layout();if(!walk)setPin(st.level);camY=clampC(f*W);camT=camY;fxSize()});
 
 /* ---------- parallax particles (two depths) ---------- */
 const fx=$('fx'),cx=fx.getContext('2d');let FZ=-1,parts=[],fdpr=1;
@@ -439,7 +443,7 @@ function note(){
 }
 function zoomMap(inward,cb){
   if(RM){cb&&cb();return}
-  const r=$('me')?.querySelector('img')?.getBoundingClientRect();const ox=r?r.left+r.width/2:innerWidth/2,oy=r?r.top+r.height/2:innerHeight*.6;
+  const h=ME.hit;const ox=h?h[0]:innerWidth/2,oy=h?h[1]:innerHeight*.6;
   mv.style.transformOrigin=`${ox}px ${oy}px`;
   const a=[{transform:'scale(1)',opacity:1},{transform:'scale(2.8)',opacity:0}];
   mv.animate(inward?a:a.reverse(),{duration:inward?650:700,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>cb&&cb();
@@ -574,7 +578,7 @@ $('xLoad').addEventListener('click',()=>{const v=$('xIn').value.trim();if(!v){$(
 
 document.addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closest('.box,#setup')))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
-for(const el of [mv,$('play'),$('stwrap'),$('marks'),document.scrollingElement])el.addEventListener('scroll',()=>{if(el.scrollLeft||el.scrollTop){el.scrollLeft=0;el.scrollTop=0}},{passive:true});
+for(const el of [mv,$('play'),$('stwrap'),document.scrollingElement])el.addEventListener('scroll',()=>{if(el.scrollLeft||el.scrollTop){el.scrollLeft=0;el.scrollTop=0}},{passive:true});
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true});
 /* boot */
 function boot(){if(st.name&&st.av>=0&&st.male!=null)openMap();else openSetup()}
@@ -582,7 +586,11 @@ boot();
 addEventListener('load',()=>{for(let i=1;i<=4;i++)new Image().src=IMG('st'+i)});
 $('sync').textContent='ההתקדמות נשמרת בטלפון הזה · אפשר להעביר אותה עם קוד';
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  let hadCtl=!!navigator.serviceWorker.controller,pend=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(screen==='play')pend=true;else location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+  setInterval(()=>{if(pend&&screen!=='play')location.reload()},2000)}
 }
 </script>
 </body>
