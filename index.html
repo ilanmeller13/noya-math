@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2d3a24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,9 +23,9 @@
    LAYOUT: fixed player badge top-left; map or station full-screen behind; card and keypad centred */
 :root{color-scheme:light;--ink:#3b2470;--pink:#ff4fa3;--gold:#ffc83d;--mint:#20b26b;--card:#ffffffee}
 *{box-sizing:border-box;min-width:0}
-html,body{height:calc(100% + env(safe-area-inset-top))}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 html{background:#2d3a24}
-body{margin:0;overscroll-behavior:none;background:#2d3a24;color:var(--ink);font:17px/1.5 "Varela Round",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{position:fixed;inset:0;width:100%;margin:0;overscroll-behavior:none;background:#2d3a24;color:var(--ink);font:17px/1.5 "Varela Round",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2{line-height:1.1;margin:0;text-wrap:balance}
@@ -36,12 +36,12 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 <body>
 
 <style>
-#bg{position:fixed;inset:-8%;background:#3d5a2e center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.85);transition:background-image .8s;z-index:0}
-#mapview{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));overflow:hidden;z-index:1;touch-action:none;cursor:grab}
+#bg{position:absolute;inset:-8%;background:#3d5a2e center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.85);transition:background-image .8s;z-index:0}
+#mapview{position:fixed;inset:0;overflow:hidden;overflow:clip;z-index:1;touch-action:none;cursor:grab}
 #mapview.drag{cursor:grabbing}
 #cam{position:absolute;inset:0;transform-origin:50% 62%}
 #mapc{position:absolute;inset:0;width:100%;height:100%;display:block}
-#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#marks{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
 .mk{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .st .sg{position:absolute;bottom:0;left:-24px;width:48px;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .st .disc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 21px Fredoka,sans-serif;background:#ffffffd0;color:#8d8699;border:4px solid #fff;box-shadow:0 5px 0 #0003,0 8px 14px #0004}
@@ -56,10 +56,10 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 #me .pin{position:absolute;bottom:0;left:-34px;width:68px;height:84px;pointer-events:auto;cursor:pointer}
 #me .pin img{width:68px;height:68px;border-radius:50%;border:5px solid var(--pink);background:#fff;object-fit:cover;display:block;box-shadow:0 6px 14px #0006}
 #me .pin::after{content:"";position:absolute;left:24px;top:62px;border:10px solid transparent;border-top:16px solid var(--pink)}
-#fx{position:fixed;left:0;top:0;width:100%;height:calc(100% + env(safe-area-inset-top));z-index:3;pointer-events:none}
-.vig{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 55%,#0007)}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 55%,#0007)}
 </style>
-<div id="bg"></div>
+<div id="bgw" style="position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none"><div id="bg"></div></div>
 <div id="mapview" aria-label="מפת גן החיות"><div id="cam"><canvas id="mapc"></canvas><div id="marks"></div></div></div>
 <div class="vig"></div>
 <canvas id="fx"></canvas>
@@ -74,7 +74,7 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 <button class="badge" id="badge" aria-label="האוסף שלי והגדרות"><img id="bAv" alt=""><span><b id="bName"></b><small id="bInfo"></small></span></button>
 
 <style>
-#setup{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));z-index:10;overflow:auto;background:linear-gradient(#0000,#1a2a1488),url(img/st1.webp) center/cover}
+#setup{position:fixed;inset:0;z-index:10;overflow:auto;background:linear-gradient(#0000,#1a2a1488),url(img/st1.webp) center/cover}
 #setup .in{max-width:560px;margin:calc(24px + env(safe-area-inset-top)) auto 24px;padding:24px 16px 28px;text-align:center;background:#ffffffe6;border-radius:30px;box-shadow:0 20px 50px #0005;width:calc(100% - 24px)}
 #setup h1{font:700 clamp(32px,9vw,46px) Fredoka,"Varela Round",sans-serif;margin-bottom:6px;color:var(--pink)}
 #setup p{margin:0 0 16px}
@@ -117,11 +117,11 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 </section>
 
 <style>
-#play{position:fixed;inset:0;bottom:calc(0px - env(safe-area-inset-top));z-index:6;overflow:hidden;background:#000}
+#play{position:fixed;inset:0;z-index:6;overflow:hidden;overflow:clip;background:#000}
 #stbg{position:absolute;inset:-4%;background:center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1.04) translate(1%,1%)}to{transform:scale(1.2) translate(-2%,-3%)}}
-#stwrap{position:absolute;inset:0;transition:transform .4s ease-out}
-#scene{position:absolute;left:0;right:0;bottom:0;height:42vh;pointer-events:none}
+#stwrap{position:absolute;inset:0;overflow:hidden;overflow:clip;transition:transform .4s ease-out}
+#scene{position:absolute;left:0;right:0;bottom:4vh;height:34vh;pointer-events:none;--sh:34vh}
 .an{position:absolute;bottom:0;transform:translateX(-50%)}
 .an img{display:block;width:100%;filter:drop-shadow(0 8px 8px #0007);transform-origin:50% 100%}
 .an::before{content:"";position:absolute;left:15%;right:15%;bottom:2%;height:9%;border-radius:50%;background:#0005;filter:blur(4px)}
@@ -459,10 +459,14 @@ function openMap(from){
 let typed='',tries=0,busy=false;
 const praise=()=>{const n=st.name;const L=g(['כל הכבוד!','מעולה!',`${n}, אתה אלוף!`,'נכון מאוד!','יופי של תשובה!','אתה גאון!','מדהים!',`${n}, אתה כוכב!`,'איזה אלוף!'],['כל הכבוד!','מעולה!',`${n}, את אלופה!`,'נכון מאוד!','יופי של תשובה!','את גאונה!','מדהים!',`${n}, את כוכבת!`,'איזו אלופה!']);return L[rnd(0,L.length-1)]};
 const q=()=>{if(st.pi>=st.pool.length){st.pool=makePool();st.pi=0}return st.pool[st.pi]};
-const SLOTS=[[14,3],[86,5],[31,0],[69,1],[50,-2]];
+const SLOTS=[[15,14],[85,20],[32,2],[68,6],[50,-4]];
+function placeScene(){const sc=$('scene'),pl=$('play'),pr=$('prize');if(!pl.clientHeight)return;
+  const top=pr.getBoundingClientRect().bottom-pl.getBoundingClientRect().top+10,H=pl.clientHeight,bot=Math.max(18,H*.035),h=Math.max(130,H-top-bot);
+  Object.assign(sc.style,{top:(H-bot-h)+'px',bottom:'auto',height:h+'px'});sc.style.setProperty('--sh',h+'px')}
+addEventListener('resize',()=>{if(screen==='play')placeScene()});
 function animal(pi,slot,big,jump){
-  const el=document.createElement('div');el.className='an';const sz=big?'clamp(170px,48vw,300px)':'clamp(74px,21vw,130px)';
-  const [x,b]=big?[50,7]:SLOTS[slot%5];el.style.cssText=`left:${x}%;bottom:${b}vh;width:${sz};z-index:${big?1:3+slot}`;
+  const el=document.createElement('div');el.className='an';const sz=big?'min(clamp(180px,54vw,300px),calc(var(--sh) * 1.1))':'min(clamp(90px,28vw,150px),calc(var(--sh) * .75))';
+  const [x,b]=big?[50,7]:SLOTS[slot%5];el.style.cssText=`left:${x}%;bottom:${big?b+10:b}px;width:${sz};z-index:${big?1:3+slot}`;
   el.innerHTML=`<img src="${PIMG(pi)}" alt="${PRIZES[pi][1]}">`;$('scene').appendChild(el);
   if(!jump||RM){el.classList.add('idle');return}
   const side=x<50||(x===50&&Math.random()<.5)?-1:1,dx=side*(innerWidth*.6),n=big?4:3,kf=[];
@@ -474,7 +478,7 @@ function startLevel(){
   if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;typed='';tries=0;busy=false;
   const z=zoneOf(st.level);$('stbg').style.backgroundImage=`url(${IMG('st'+(z+1))})`;$('scene').innerHTML='';
   for(let i=0;i<st.lv;i++)animal((st.ok-st.lv+i)%PRIZES.length,i,false,false);
-  const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();
+  const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();placeScene();
     $('play').animate([{opacity:0},{opacity:1}],{duration:RM?1:450})};
   if(mode==='map'){mode='zoom';zoomMap(true,go)}else go();
 }
@@ -568,6 +572,10 @@ $('xLoad').addEventListener('click',()=>{const v=$('xIn').value.trim();if(!v){$(
   if(!xArmed){xArmed=true;$('xLoad').textContent='בטוח? זה יחליף את ההתקדמות כאן';return}
   if(importCode(v)){$('xferOv').classList.remove('on');openMap()}else{xArmed=false;$('xLoad').textContent='טעינת הקוד';$('xMsg').textContent='הקוד לא תקין. בודקים שהועתק כולו'}});
 
+document.addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closest('.box,#setup')))e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+for(const el of [mv,$('play'),$('stwrap'),$('marks'),document.scrollingElement])el.addEventListener('scroll',()=>{if(el.scrollLeft||el.scrollTop){el.scrollLeft=0;el.scrollTop=0}},{passive:true});
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true});
 /* boot */
 function boot(){if(st.name&&st.av>=0&&st.male!=null)openMap();else openSetup()}
 boot();
