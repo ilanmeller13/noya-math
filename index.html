@@ -254,6 +254,10 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 #runc{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .rbar{position:absolute;left:16px;right:16px;height:12px;border-radius:99px;background:#ffffff70;z-index:2;overflow:hidden}
 .rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#9be15d);border-radius:99px}
+.hearts{position:absolute;left:0;right:0;text-align:center;z-index:2;font-size:30px;letter-spacing:6px;line-height:1;text-shadow:0 2px 4px #0008}
+.hearts b{color:#ff4f7a}.hearts i{color:#ffffff60;font-style:normal}
+.hearts .lose{display:inline-block;animation:lose .6s}
+@keyframes lose{40%{transform:scale(1.6)}}
 .rmsg{position:absolute;left:0;right:0;top:36%;text-align:center;font:700 clamp(30px,10vw,56px) Fredoka,"Varela Round",sans-serif;color:#fff;text-shadow:0 4px 0 #7a4a28,0 0 18px #000a;z-index:3;pointer-events:none;padding:0 16px}
 .rmsg small{display:block;font:700 20px "Varela Round",sans-serif;margin-top:10px}
 .memb .mini.run{display:block;width:48px;height:48px;border-radius:12px;background:#dfe9c9 url(img/run_bunny.webp) center/90% no-repeat}
@@ -262,6 +266,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <canvas id="runc"></canvas>
   <div class="mtop"><h2 id="runT">מרדף אחרי הארנב</h2><button class="back" id="runBack">חזרה</button></div>
   <div class="rbar" id="rbar"><i id="rprog"></i></div>
+  <div class="hearts" id="hearts" aria-live="polite"></div>
   <div class="rmsg" id="rmsg"></div>
 </section>
 <div class="ov" id="runOv"><div class="box">
@@ -284,7 +289,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
-  <div class="sync" id="ver">גרסה 14 · 4.12</div>
+  <div class="sync" id="ver">גרסה 15 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -722,24 +727,31 @@ $('memBack').addEventListener('click',leaveMem);
 addEventListener('resize',()=>{if(screen==='mem')layoutMem()});
 
 /* ---------- bunny chase (prize of station 4): hop between rocks in the mud, 3 lanes ---------- */
-const RUNL=[{dt:1000,ch:.35,n:16},{dt:820,ch:.5,n:24},{dt:680,ch:.6,n:32},{dt:540,ch:.72,n:40}];
+const RUNL=[{dt:540,ch:.72,n:40,ln:3,ex:.35},{dt:470,ch:.78,n:55,ln:4,ex:.2},{dt:410,ch:.84,n:70,ln:5,ex:.08},{dt:360,ch:.9,n:90,ln:6,ex:0}];
 const rc=$('runc'),rx=rc.getContext('2d'),RIM={};let RG=null,rdpr=1;
 function runImgs(){if(RIM.bg)return;for(const k of ['bg','rock','bunny']){RIM[k]=new Image();RIM[k].src=IMG('run_'+k)}}
 function runSize(){rdpr=Math.min(devicePixelRatio||1,2);rc.width=Math.round(innerWidth*rdpr);rc.height=Math.round(innerHeight*rdpr);
-  const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px'}
+  const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px';$('hearts').style.top=(t+30)+'px'}
+function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>♥</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>♥</i>`).join('')}
 addEventListener('resize',()=>{if(screen==='run')runSize()});
 function startRun(lvl,ctx){
-  runImgs();const L=RUNL[lvl-1],N=L.n,P=[1];
-  for(let k=1;k<=N+8;k++){let p=P[k-1];if(k<=N&&k>2&&Math.random()<L.ch)p=p===0?1:p===2?1:(Math.random()<.5?0:2);P.push(p)}
-  const rows=P.map((p,k)=>{const r=new Set([p]);if(P[k+1]!==undefined&&P[k+1]!==p)r.add(P[k+1]);if(k<2)r.add(0).add(1).add(2);return r});
-  rc.dataset.path=P.join('');rc.dataset.row='0';RG={lvl,ctx,N,P,rows,dt:L.dt,lane:1,lx:1,row:0,state:'count',t0:performance.now(),endT:0,sx:null,fired:false};
+  runImgs();const L=RUNL[lvl-1],N=L.n,ln=L.ln,c0=Math.floor((ln-1)/2),P=[c0];
+  for(let k=1;k<=N+8;k++){let p=P[k-1];const edge=p===0||p===ln-1;if(k<=N&&k>2&&Math.random()<(edge?.5:L.ch))p=p===0?1:p===ln-1?ln-2:p+(Math.random()<.5?-1:1);P.push(p)}
+  const rows=P.map((p,k)=>{const r=new Set([p]);if(P[k+1]!==undefined&&P[k+1]!==p)r.add(P[k+1]);
+    if(k<2)for(let l=0;l<ln;l++)r.add(l);
+    else if(p>0&&p<ln-1&&Math.random()<L.ex){const q=p+(Math.random()<.5?-1:1);r.add(q)}   // extra rock always next to the path, so there is a way back
+    return r});
+  rc.dataset.path=P.join('');rc.dataset.row='0';RG={lvl,ctx,N,P,rows,ln,dt:L.dt,lane:c0,lx:c0,row:0,hearts:3,state:'count',cd:3,t0:performance.now(),endT:0,sx:null,fired:false};runHearts();
   $('runOv').classList.remove('on');$('rprog').style.width='0';mode='off';show('run');runSize();
   $('rmsg').innerHTML=`3<small>${g('החלק','החליקי')} ימינה ושמאלה כדי לקפוץ בין הסלעים</small>`;tone([440]);
   requestAnimationFrame(runFrame);
 }
-function runMove(d){if(!RG||RG.state!=='run')return;const n=RG.lane+d;if(n<0||n>2)return;RG.lane=n;tone([620]);
+function runMove(d){if(!RG||RG.state!=='run')return;const n=RG.lane+d;if(n<0||n>RG.ln-1)return;RG.lane=n;tone([620]);
   if(!RG.rows[RG.row].has(n))runFall()}
-function runFall(){RG.state='fall';RG.endT=performance.now();tone([300,200]);setTimeout(()=>runEnd(false),1300)}
+function runFall(){const G=RG;G.state='fall';G.endT=performance.now();G.hearts--;runHearts(true);tone([300,200]);
+  if(G.hearts>0){setTimeout(()=>{if(RG!==G||screen!=='run')return;G.lane=G.lx=G.P[G.row];G.state='count';G.cd=2;G.t0=performance.now();
+      $('rmsg').innerHTML=`2<small>${G.hearts===1?'נשאר לב אחד!':'נשארו 2 לבבות'} ממשיכים מאותו סלע</small>`;tone([440])},1300)}
+  else setTimeout(()=>runEnd(false),1300)}
 function runWin(){RG.state='win';RG.endT=performance.now();tone([523,659,784,1047,1319]);setTimeout(()=>runEnd(true),1500)}
 function runEnd(won){if(!RG||screen!=='run')return;const station=RG.ctx==='station';
   $('runI').src=won?PIMG(6):IMG('run_bunny');
@@ -749,8 +761,8 @@ function runEnd(won){if(!RG||screen!=='run')return;const station=RG.ctx==='stati
     $('runOT').textContent=`${g('תפסת','תפסת')} את הארנב!`;
     $('runOP').textContent=station?`${st.name}, הארנב הגדול עבר לאוסף שלך! עכשיו אפשר להמשיך לתחנה 5. ואת המרדף אפשר לשחק שוב מתי שרוצים מתוך האוסף.`:`${st.name}, ${g('אתה אלוף','את אלופה')} של היער הבוצי!`;
     $('runA').textContent=station?'ממשיכים לתחנה 5':'עוד פעם!';$('runB').textContent='סיימתי';$('runB').hidden=station;
-  }else{$('runOT').textContent='אוי! נפלת לבוץ...';$('runOP').textContent=`הארנב הצליח לברוח הפעם. ${g('נסה','נסי')} שוב, ${g('אתה','את')} כבר כמעט שם!`;
-    $('runA').textContent='עוד ניסיון!';$('runB').textContent=station?'אחר כך':'סיימתי';$('runB').hidden=false}
+  }else{$('runOT').textContent='נגמרו הלבבות...';$('runOP').textContent=`נפלת לבוץ שלוש פעמים והארנב ברח. המרדף מתחיל מההתחלה. ${g('אתה','את')} יכול${g('','ה')} לתפוס אותו!`;
+    $('runA').textContent='מתחילים מההתחלה!';$('runB').textContent=station?'אחר כך':'סיימתי';$('runB').hidden=false}
   RG.won=won;$('runOv').classList.add('on')}
 $('runA').addEventListener('click',()=>{$('runOv').classList.remove('on');if(RG.won&&RG.ctx==='station'){RG=null;openMap(4)}else startRun(RG.lvl,RG.ctx)});
 $('runB').addEventListener('click',()=>{$('runOv').classList.remove('on');RG=null;openMap()});
@@ -762,26 +774,26 @@ document.addEventListener('keydown',e=>{if(screen!=='run'||!RG)return;if(e.key==
 function runFrame(now){
   if(!RG||screen!=='run')return;requestAnimationFrame(runFrame);
   const G=RG,W=innerWidth,H=innerHeight;
-  if(G.state==='count'){const c=3-Math.floor((now-G.t0)/800);
-    if(c<=0){G.state='run';G.t0=now;$('rmsg').textContent='רצים!';tone([880]);setTimeout(()=>{if(RG===G&&G.state==='run')$('rmsg').textContent=''},700)}
+  if(G.state==='count'){const c=G.cd-Math.floor((now-G.t0)/800);
+    if(c<=0){G.state='run';G.t0=now-G.row*G.dt;$('rmsg').textContent='רצים!';tone([880]);setTimeout(()=>{if(RG===G&&G.state==='run')$('rmsg').textContent=''},700)}
     else if($('rmsg').firstChild&&$('rmsg').firstChild.nodeValue!==String(c)){$('rmsg').firstChild.nodeValue=String(c);tone([440])}}
   let f=0;
   if(G.state==='run'){f=(now-G.t0)/G.dt;const r=Math.floor(f);
     while(G.row<r&&G.state==='run'){G.row++;rc.dataset.row=G.row;if(G.row>=G.N){G.row=G.N;runWin();break}if(!G.rows[G.row].has(G.lane))runFall()}
     $('rprog').style.width=Math.min(100,G.row/G.N*100)+'%'}
   else if(G.state!=='count')f=(G.endT-G.t0)/G.dt;
-  if(G.state==='count')f=0;
-  const ff=G.state==='run'?f:G.state==='count'?0:Math.min(f,G.row+.999),frac=ff-Math.floor(ff),base=Math.floor(ff);
+  if(G.state==='count')f=G.row;
+  const ff=G.state==='run'?f:G.state==='count'?G.row:Math.min(f,G.row+.999),frac=ff-Math.floor(ff),base=Math.floor(ff);
   G.lx+=(G.lane-G.lx)*.35;
   // scene
   rx.setTransform(rdpr,0,0,rdpr,0,0);rx.clearRect(0,0,W,H);
   const bg=RIM.bg;if(bg&&bg.naturalWidth){const s=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),bw=bg.naturalWidth*s,bh=bg.naturalHeight*s;rx.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh)}
   else{rx.fillStyle='#4a6b2a';rx.fillRect(0,0,W,H*.35);rx.fillStyle='#5b3d22';rx.fillRect(0,H*.35,W,H)}
-  const hy=H*.30,y0=H*.80,lw=Math.min(W*.31,170),sc=z=>1/(1+z*.42),Y=z=>hy+(y0-hy)*sc(z),X=(l,z)=>W/2+(l-1)*lw*sc(z);
+  const hy=H*.30,y0=H*.80,lw=Math.min(W*.93/G.ln,170),sc=z=>1/(1+z*.42),Y=z=>hy+(y0-hy)*sc(z),X=(l,z)=>W/2+(l-(G.ln-1)/2)*lw*sc(z);
   const rock=RIM.rock,rr=rock&&rock.naturalWidth?rock.naturalHeight/rock.naturalWidth:.7;
-  const bz=Math.max(.9,Math.min(6.2,(G.N-ff)*.45+.9))-(G.state==='win'?Math.min(.8,(now-G.endT)/900):0),bl=G.P[Math.min(G.N+4,base+Math.round(bz))]??1;
+  const bz=Math.max(.9,Math.min(6.2,(G.N-ff)*.45+.9))-(G.state==='win'?Math.min(.8,(now-G.endT)/900):0),bl=G.P[Math.min(G.N+4,base+Math.round(bz))]??G.P[0];
   G.blx=G.blx==null?bl:G.blx+(bl-G.blx)*.12;
-  const drawBunny=()=>{const im=RIM.bunny;if(!im||!im.naturalWidth)return;const s=sc(bz),w=lw*1.05*s,h=w*im.naturalHeight/im.naturalWidth,hop=Math.abs(Math.sin(now/170))*26*s;
+  const drawBunny=()=>{const im=RIM.bunny;if(!im||!im.naturalWidth)return;const s=sc(bz),w=Math.max(lw*1.05,W*.24)*s,h=w*im.naturalHeight/im.naturalWidth,hop=Math.abs(Math.sin(now/170))*26*s;
     rx.fillStyle='rgba(0,0,0,.25)';rx.beginPath();rx.ellipse(X(G.blx,bz),Y(bz),w*.32,w*.08,0,0,7);rx.fill();rx.drawImage(im,X(G.blx,bz)-w/2,Y(bz)-h-hop,w,h)};
   let bunnyDone=false;
   for(let k=base+8;k>=base-1;k--){const z=k-ff;if(z<-1.2)continue;if(!bunnyDone&&z<bz){drawBunny();bunnyDone=true}
@@ -791,7 +803,7 @@ function runFrame(now){
     rx.globalAlpha=1}
   if(!bunnyDone)drawBunny();
   // player
-  const px=W/2+(G.lx-1)*lw,R=Math.min(36,lw*.24);let py=y0-R-10-(G.state==='run'?Math.abs(Math.sin(frac*Math.PI))*34:0);
+  const px=W/2+(G.lx-(G.ln-1)/2)*lw,R=Math.min(36,lw*.4);let py=y0-R-10-(G.state==='run'?Math.abs(Math.sin(frac*Math.PI))*34:0);
   if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);py=y0-R-10+k*(R*1.6);
     rx.fillStyle='#5a3a1e';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,d=k*R*1.9;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.35-Math.sin(k*Math.PI)*22,R*.22*(1-k*.4),0,7);rx.fill()}}
   rx.save();if(G.state==='fall'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
