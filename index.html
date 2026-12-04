@@ -324,7 +324,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 18 · 4.12</div>
+  <div class="sync" id="ver">גרסה 19 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -832,7 +832,7 @@ document.addEventListener('keydown',e=>{if(screen!=='run'||!RG)return;if(e.key==
 const SEEKD=[['seek_jeep',150,'w'],['seek_bus',170,'w'],['seek_keeper',88,'h'],['seek_tourist',90,'h'],['seek_girl',72,'h'],['seek_ranger',90,'h'],['seek_cart',90,'w'],['seek_hay',62,'w'],['seek_fish',46,'h'],['seek_banana',44,'w'],
   ['seek_giraffe',160,'h'],['seek_zebra',110,'w'],['seek_elephant',150,'w'],['seek_lion',100,'w'],['seek_ostrich',115,'h'],['seek_meerkat',54,'h'],['seek_melon',46,'w'],['seek_grandma',88,'h'],['seek_photo',90,'h'],['seek_sweeper',88,'h'],['seek_carrot',56,'w'],
   ...PRIZES.map(p=>['p_'+p[0],70,'h']),['bear1',86,'h'],['bear2',92,'h'],['run_bunny',56,'h']];
-const SEEKL=[{m:1.7,n:80,key:52},{m:2.1,n:140,key:44},{m:2.6,n:220,key:38},{m:3.1,n:320,key:32}];
+const SEEKL=[{m:3.1,n:320,key:32,dc:15,hint:15},{m:3.8,n:520,key:28,dc:30,hint:25},{m:4.5,n:780,key:24,dc:50,hint:40},{m:5.3,n:1100,key:20,dc:80,hint:60}];
 const sc2=$('seekc'),sx=sc2.getContext('2d'),SIM={};let SG=null,sdpr=1;
 function seekImg(f){return SIM[f]||(SIM[f]=Object.assign(new Image(),{src:IMG(f)}))}
 function seekSize(){sdpr=Math.min(devicePixelRatio||1,2);sc2.width=Math.round(innerWidth*sdpr);sc2.height=Math.round(innerHeight*sdpr);
@@ -846,7 +846,7 @@ function startSeek(lvl,ctx){
   for(let i=0;i<L.n;i++){const d=SEEKD[i<SEEKD.length?i:Math.floor(Math.random()*SEEKD.length)],sz=d[1]*rand(.85,1.15);
     items.push({f:d[0],sz,dim:d[2],x:rand(20,WW-20),y:rand(60,WH-10),flip:Math.random()<.5})}
   // extra look-alikes (rangers / keepers in khaki) on harder levels
-  for(let i=0;i<lvl*2;i++)items.push({f:Math.random()<.5?'seek_ranger':'seek_keeper',sz:88,dim:'h',x:rand(20,WW-20),y:rand(60,WH-10),flip:Math.random()<.5});
+  for(let i=0;i<L.dc;i++)items.push({f:Math.random()<.5?'seek_ranger':'seek_keeper',sz:88,dim:'h',x:rand(20,WW-20),y:rand(60,WH-10),flip:Math.random()<.5});
   const tg=[{f:'seek_guard',sz:90,dim:'h',t:'guard'},{f:'seek_key',sz:L.key,dim:'w',t:'key'},{f:'seek_key',sz:L.key,dim:'w',t:'key'}];
   for(const t of tg){let ok=false,tries=0;while(!ok&&tries<200){tries++;t.x=rand(60,WW-60);t.y=rand(140,WH-30);ok=tg.every(o=>o===t||o.x==null||Math.hypot(o.x-t.x,o.y-t.y)>Math.min(WW,WH)*.3)}t.rot=t.t==='key'?rand(-.9,.9):0;t.found=false;items.push(t)}
   // nothing may hide more than part of a target: push away items drawn in front that cover its middle
@@ -863,7 +863,7 @@ function startSeek(lvl,ctx){
   setTimeout(()=>{if(SG&&!SG.done)$('smsg').innerHTML=''},3600);
   requestAnimationFrame(seekFrame);
 }
-const zmin=()=>Math.min(1,Math.max(innerWidth/SG.WW,innerHeight/SG.WH));
+const zmin=()=>Math.min(1,Math.max(.3,innerWidth/SG.WW,innerHeight/SG.WH));
 function seekClamp(){const G=SG,vw=innerWidth/G.z,vh2=innerHeight/G.z;G.z=Math.max(zmin(),Math.min(2.6,G.z));
   G.cx=Math.max(Math.min(0,(G.WW-vw)/2),Math.min(Math.max(0,G.WW-vw),G.cx));G.cy=Math.max(Math.min(0,(G.WH-vh2)/2),Math.min(Math.max(0,G.WH-vh2),G.cy))}
 function seekZoom(f,ax=innerWidth/2,ay=innerHeight/2){const G=SG;if(!G)return;const wx=G.cx+ax/G.z,wy=G.cy+ay/G.z;G.z*=f;G.z=Math.max(zmin(),Math.min(2.6,G.z));G.cx=wx-ax/G.z;G.cy=wy-ay/G.z;seekClamp()}
@@ -871,9 +871,9 @@ $('sZin').addEventListener('click',()=>seekZoom(1.35));$('sZout').addEventListen
 $('sHint').addEventListener('click',()=>{const G=SG;if(!G||G.done)return;const t=G.tg.find(t=>!t.found);if(!t)return;
   G.hint={x:t.x+(Math.random()-.5)*90,y:t.y-30+(Math.random()-.5)*90,t0:performance.now()};
   G.anim={x0:G.cx,y0:G.cy,x1:G.hint.x-innerWidth/2/G.z,y1:G.hint.y-innerHeight/2/G.z,t0:performance.now()};
-  $('sHint').disabled=true;setTimeout(()=>{$('sHint').disabled=false},15000);tone([700,900])});
+  $('sHint').disabled=true;setTimeout(()=>{$('sHint').disabled=false},SEEKL[G.lvl-1].hint*1000);tone([700,900])});
 sc2.addEventListener('wheel',e=>{if(!SG)return;e.preventDefault();seekZoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
-sc2.addEventListener('pointerdown',e=>{if(!SG||SG.done)return;SG.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()});SG.anim=null;
+sc2.addEventListener('pointerdown',e=>{if(!SG||SG.done)return;try{sc2.setPointerCapture(e.pointerId)}catch(_){}SG.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()});SG.anim=null;
   if(SG.ptr.size===2){const [a,b]=[...SG.ptr.values()];SG.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
 sc2.addEventListener('pointermove',e=>{const G=SG;if(!G||!G.ptr.has(e.pointerId))return;const p=G.ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(G.ptr.size===1){G.cx-=dx/G.z;G.cy-=dy/G.z;seekClamp()}
