@@ -204,15 +204,64 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <img class="hero" id="doneI" alt="">
   <h2 id="doneT">כל הכבוד!</h2><div class="stars" id="doneS"></div><p id="doneP"></p>
   <button class="big-btn" id="doneB">ממשיכים בגן החיות</button>
+  <div class="mch" id="doneMem" hidden><button class="big-btn" id="memYes">איזה כיף! קח אותי למשחק!</button><button class="ghost" id="memNo">לא עכשיו, אולי אחר כך</button></div>
 </div></div>
+
+<div class="ov" id="memLvOv"><div class="box">
+  <h2>משחק הזיכרון</h2>
+  <p>בוחרים רמה</p>
+  <div class="lv" id="memLvs" role="group" aria-label="רמת משחק הזיכרון"></div>
+  <div class="links" style="margin-top:12px"><button id="memLvClose">סגירה</button></div>
+</div></div>
+
+<div class="ov" id="memWinOv"><div class="box">
+  <h2 id="memWinT">כל הכבוד!</h2>
+  <p id="memWinP"></p>
+  <div class="mch"><button class="big-btn" id="memAgain">עוד פעם!</button><button class="ghost" id="memDone">סיימתי</button></div>
+</div></div>
+
+<style>
+.mch{display:grid;gap:10px;justify-items:center;margin-top:6px}
+.ghost{border:0;background:#f1ecf7;border-radius:999px;padding:10px 20px;font-size:16px;cursor:pointer;min-height:44px}
+.memb{display:flex;align-items:center;gap:12px;width:100%;border:3px solid var(--pink);background:#ffe3f1;border-radius:20px;padding:10px 14px;cursor:pointer;font:700 19px Fredoka,"Varela Round",sans-serif;text-align:start;margin:6px 0 4px}
+.memb .mini{display:grid;grid-template-columns:repeat(2,22px);gap:3px;flex:none}
+.memb .mini i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#ff6fb5,#e0338a)}
+.memb .mini i:nth-child(2){background:#fff url(img/a3.webp) center/cover}
+.memb small{display:block;font:14px "Varela Round",sans-serif;opacity:.75}
+.meml{background:#f4f1f8;border-radius:16px;padding:10px 14px;font-size:15px;margin:6px 0 4px}
+#mem{position:fixed;inset:0;z-index:8;overflow:hidden;overflow:clip;background:#1d3b2a}
+#membg{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(4px) brightness(.75)}
+.mtop{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.mtop h2{font:700 19px Fredoka,"Varela Round",sans-serif;background:var(--card);border-radius:999px;padding:6px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mstat{position:absolute;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:2}
+.mstat span{background:var(--card);border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap}
+#board{position:absolute;display:grid;z-index:2}
+.mc{position:relative;border:0;padding:0;border-radius:var(--r);background:linear-gradient(135deg,#ff7dbd,#ff4fa3 55%,#e0338a);box-shadow:0 3px 0 #b8246e,0 4px 10px #0005;cursor:pointer;overflow:hidden}
+.mc::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffd0;font:700 var(--q)/1 Fredoka,sans-serif}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#fff8e6}
+.mc.up{background:#fff;box-shadow:0 3px 0 #d9d2e3,0 4px 10px #0004}.mc.up img{display:block}.mc.up::after{display:none}
+.mc.ok{box-shadow:0 0 0 3px var(--mint),0 4px 10px #0004}
+.mc.bonus{background:radial-gradient(#fff8e6,#ffe7a3);box-shadow:0 0 0 3px var(--gold),0 4px 10px #0004;cursor:default}.mc.bonus::after{content:"★";color:var(--gold);text-shadow:0 2px 0 #c98f00}
+.mc.flip{animation:flip .3s ease-in-out}
+.mc.yay{animation:yay .5s ease-out}
+@keyframes flip{50%{transform:scaleX(0)}}
+@keyframes yay{40%{transform:scale(1.12)}}
+</style>
+<section class="screen" id="mem">
+  <div id="membg"></div>
+  <div class="mtop"><h2 id="memT">משחק הזיכרון</h2><button class="back" id="memBack">חזרה</button></div>
+  <div class="mstat" id="mstat"><span id="memMoves"></span><span id="memPairs"></span></div>
+  <div id="board" role="grid" aria-label="קלפי משחק הזיכרון"></div>
+</section>
 
 <div class="ov" id="collOv"><div class="box">
   <h2>האוסף של <span id="cName"></span></h2>
   <p id="cSum"></p>
+  <div id="cMem"></div>
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
-  <div class="sync" id="ver">גרסה 12 · 4.12</div>
+  <div class="sync" id="ver">גרסה 13 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -452,7 +501,7 @@ function fxDraw(now){
    ========================================================= */
 let screen='';
 function show(id){screen=id;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
-  $('badge').classList.toggle('on',id!=='setup'&&id!=='lvl');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'?'hidden':'visible';badge()}
+  $('badge').classList.toggle('on',id!=='setup'&&id!=='lvl'&&id!=='mem');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'?'hidden':'visible';badge()}
 function badge(){$('bAv').src=AIMG(st.av);$('bName').textContent=st.name;$('bInfo').textContent=`${st.ok} חיות · תחנה ${Math.min(st.level,LEVELS)}`}
 
 /* setup */
@@ -501,6 +550,7 @@ function zoomMap(inward,cb){
   if(!inward){Z.s=2.8;ZA=0}
 }
 function openMap(from){
+  if(st.level>2&&!st.memSeen&&!from){st.mem=true;st.memSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showMemPrize()},1400)}
   const fromPlay=screen==='play';
   layout();show('mapui');mode='map';note();
   if(from&&from<st.level&&from<LEVELS){setPin(from);camY=camT=camFor(pinPos.y);
@@ -574,16 +624,67 @@ function levelDone(){
   if(L%2===0){const bk=(L/2-1)%PRIZES.length;hero=bk;st.coll[bk][1]++;st.big++;animal(bk,0,true,true);
     party(`חיה גדולה!<br>${esc(st.name)}, ${g('אתה אלוף','את אלופה')}`);tone([523,659,784,1047,1319]);bigTxt=`זכית בחיה גדולה: ${PRIZES[bk][1]}! 🎉`}
   else tone([523,659,784]);
+  let memWon=false;if(L===2&&!st.mem){st.mem=true;st.memSeen=true;memWon=true}
   doneFrom=L;st.level=L+1;st.lv=0;st.ft=0;save();badge();
   setTimeout(()=>{
     $('doneI').src=PIMG(hero);
     $('doneT').textContent=L===LEVELS?`${g('סיימת את כל הטיול! אתה אלוף','סיימת את כל הטיול! את אלופה')} 🏆`:`תחנה ${L} הושלמה!`;
     $('doneS').textContent='★'.repeat(n)+'☆'.repeat(3-n);
     $('doneP').textContent=bigTxt||`${st.name}, ${g('אתה בדרך הנכונה','את בדרך הנכונה')}! עוד תחנה אחת וזוכים בחיה גדולה.`;
+    $('doneB').hidden=memWon;$('doneMem').hidden=!memWon;memCtx='station';
+    if(memWon)$('doneP').textContent=`${bigTxt} וזכית גם בפרס מיוחד: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"!`;
     $('doneOv').classList.add('on');busy=false;
   },L%2===0?3200:900);
 }
 $('doneB').addEventListener('click',()=>{$('doneOv').classList.remove('on');openMap(doneFrom)});
+/* ---------- memory game (prize from station 2) ---------- */
+let memCtx='station',MG=null;
+const MEMIMG=[...Array(12)].map((_,i)=>'a'+i).concat(PRIZES.map(p=>'p_'+p[0])).concat([...Array(10)].map((_,i)=>'m'+i));
+const MSZ=[3,4,6,8];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function showMemPrize(){memCtx='late';$('doneI').src=PIMG(1);$('doneT').textContent='פרס מיוחד!';$('doneS').textContent='';
+  $('doneP').textContent=`${st.name}, על תחנה 2 ${g('זכית','זכית')} בפרס: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
+  $('doneB').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
+$('memYes').addEventListener('click',()=>{$('doneOv').classList.remove('on');const back=memCtx==='station'?(f=>()=>openMap(f))(doneFrom):()=>openMap();startMem(st.diff||1,back)});
+$('memNo').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='station')openMap(doneFrom)});
+function openMemLevel(){$('memLvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}"><b>${l.n}</b>${st.memBest&&st.memBest[i+1]?`<span class="ex">שיא: ${st.memBest[i+1]} צעדים</span>`:''}</button>`).join('');$('memLvOv').classList.add('on')}
+$('memLvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('memLvOv').classList.remove('on');startMem(+b.dataset.i,()=>openMap())});
+$('memLvClose').addEventListener('click',()=>$('memLvOv').classList.remove('on'));
+function startMem(lvl,after){
+  const n=MSZ[lvl-1],cells=n*n,pairs=Math.floor(cells/2),pick=shuf(MEMIMG.slice()).slice(0,pairs),deck=shuf(pick.concat(pick));
+  if(cells%2)deck.splice(Math.floor(cells/2),0,null);
+  MG={n,lvl,deck,open:[],moves:0,found:0,pairs,lock:false,after,state:deck.map(c=>c?0:2)};
+  $('membg').style.backgroundImage=`url(${IMG('st'+(zoneOf(Math.min(st.level,LEVELS))+1))})`;
+  $('memT').textContent='משחק הזיכרון · '+LV[lvl-1].n;
+  $('board').innerHTML=deck.map((c,i)=>c?`<button class="mc" data-i="${i}" aria-label="קלף ${i+1}"><img src="${IMG(c)}" alt="" draggable="false"></button>`:`<div class="mc bonus" aria-hidden="true"></div>`).join('');
+  mode='off';show('mem');layoutMem();memStat();
+}
+function layoutMem(){if(!MG)return;const n=MG.n,top=$('memBack').getBoundingClientRect().bottom+8,gap=n>=8?4:n>=6?6:10,
+  stH=34,availW=innerWidth-20,availH=innerHeight-top-stH-24,size=Math.min(availW,availH,620),cell=Math.floor((size-gap*(n-1))/n),bw=cell*n+gap*(n-1);
+  const b=$('board');Object.assign(b.style,{gridTemplateColumns:`repeat(${n},${cell}px)`,gap:gap+'px',left:Math.round((innerWidth-bw)/2)+'px',top:Math.round(top+stH+(availH-bw)/2)+'px'});
+  b.style.setProperty('--r',Math.round(cell*.16)+'px');b.style.setProperty('--q',Math.round(cell*.5)+'px');
+  for(const c of b.children)c.style.height=cell+'px';$('mstat').style.top=top+'px'}
+function memStat(){$('memMoves').textContent=`צעדים: ${MG.moves}`;$('memPairs').textContent=`זוגות: ${MG.found} מתוך ${MG.pairs}`}
+function flipEl(el,up){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');setTimeout(()=>el.classList.toggle('up',up),RM?0:150)}
+$('board').addEventListener('click',e=>{const el=e.target.closest('.mc[data-i]');if(!el||!MG||MG.lock)return;const i=+el.dataset.i;if(MG.state[i])return;
+  MG.state[i]=1;flipEl(el,true);tone([520]);MG.open.push(i);
+  if(MG.open.length<2)return;
+  const [a,b]=MG.open;MG.open=[];MG.moves++;
+  if(MG.deck[a]===MG.deck[b]){MG.state[a]=MG.state[b]=2;MG.found++;memStat();
+    setTimeout(()=>{for(const k of [a,b]){const c=$('board').children[k];c.classList.add('ok','yay')}tone([660,880])},320);
+    if(MG.found===MG.pairs)setTimeout(memWin,900)}
+  else{memStat();MG.lock=true;setTimeout(()=>{for(const k of [a,b]){MG.state[k]=0;flipEl($('board').children[k],false)}MG.lock=false},950)}
+});
+function memWin(){const L=MG.lvl;st.memBest=st.memBest||{};const prev=st.memBest[L],rec=!prev||MG.moves<prev;if(rec)st.memBest[L]=MG.moves;save();
+  party(`${esc(st.name)}, ${g('אתה אלוף','את אלופה')}!`);tone([523,659,784,1047]);
+  $('memWinT').textContent='מצאת את כל הזוגות!';
+  $('memWinP').textContent=`${MG.pairs} זוגות ב-${MG.moves} צעדים.`+(rec?(prev?' שיא חדש! 🏆':' זה השיא הראשון שלך! 🏆'):` השיא שלך: ${prev} צעדים.`);
+  setTimeout(()=>$('memWinOv').classList.add('on'),900)}
+$('memAgain').addEventListener('click',()=>{$('memWinOv').classList.remove('on');startMem(MG.lvl,MG.after)});
+function leaveMem(){$('memWinOv').classList.remove('on');const a=MG&&MG.after;MG=null;(a||(()=>openMap()))()}
+$('memDone').addEventListener('click',leaveMem);
+$('memBack').addEventListener('click',leaveMem);
+addEventListener('resize',()=>{if(screen==='mem')layoutMem()});
 function key(k){
   if(screen!=='play'||busy||$('doneOv').classList.contains('on'))return;
   if(k==='go')return check();
@@ -598,9 +699,11 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 function openColl(){
   $('cName').textContent=st.name;$('cSum').textContent=`${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:'');
   $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
+  $('cMem').innerHTML=st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`;
   $('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
+$('cMem').addEventListener('click',e=>{if(!e.target.closest('#cMemB'))return;$('collOv').classList.remove('on');openMemLevel()});
 $('cLvl').addEventListener('click',()=>{$('collOv').classList.remove('on');openLevel(false)});
 $('cClose').addEventListener('click',()=>$('collOv').classList.remove('on'));
 $('collOv').addEventListener('click',e=>{if(e.target===$('collOv'))$('collOv').classList.remove('on')});
@@ -608,20 +711,20 @@ $('cEdit').addEventListener('click',()=>{$('collOv').classList.remove('on');open
 let armed=false;
 $('cReset').addEventListener('click',()=>{
   if(!armed){armed=true;$('cReset').textContent='בטוח? לחיצה נוספת מוחקת הכול';setTimeout(()=>{armed=false;$('cReset').textContent='משחק חדש'},3000);return}
-  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;st=fresh();st.name=n;st.av=a;st.male=m;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
+  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;const mm=st.mem,mb=st.memBest;st=fresh();st.name=n;st.av=a;st.male=m;st.mem=mm;st.memSeen=mm;st.memBest=mb;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
 });
 
 /* transfer code: move progress between devices / versions */
 const b64e=t=>{const u=new TextEncoder().encode(t);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
 function exportCode(){const s=[];for(let i=1;i<st.level&&i<=LEVELS;i++)s.push(st.stars[i]||1);
-  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join('')}))}
+  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join(''),x:st.mem?1:0}))}
 function importCode(code){try{const d=JSON.parse(b64d(String(code).replace(/\s+/g,'').replace(/^NOYA-/i,'')));
   if(typeof d.n!=='string'||!(d.l>=1&&d.l<=LEVELS+1))return false;const n=fresh();
   n.name=d.n.slice(0,14);n.av=Math.max(0,Math.min(11,d.a|0));n.male=!!d.m;n.level=d.l|0;n.lv=Math.max(0,Math.min(PER-1,d.lv|0));n.ft=d.ft|0;
   String(d.s||'').split('').forEach((c,i)=>{n.stars[i+1]=Math.min(3,Math.max(1,+c||1))});n.ok=d.ok|0;n.big=d.b|0;
   if(Array.isArray(d.c))n.coll=PRIZES.map((_,i)=>[d.c[i*2]|0,d.c[i*2+1]|0]);
-  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}st=n;save();return true}catch(e){return false}}
+  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}n.mem=!!d.x||n.level>2;n.memSeen=!!d.x;st=n;save();return true}catch(e){return false}}
 let xArmed=false;
 $('cXfer').addEventListener('click',()=>{$('collOv').classList.remove('on');$('xCode').value=exportCode();$('xIn').value='';$('xMsg').textContent='';xArmed=false;$('xLoad').textContent='טעינת הקוד';$('xferOv').classList.add('on')});
 $('xCopy').addEventListener('click',async()=>{const t=$('xCode');try{await navigator.clipboard.writeText(t.value);$('xMsg').textContent='הקוד הועתק ✓'}catch(e){t.focus();t.select();$('xMsg').textContent='מסמנים את הקוד ומעתיקים'}});
