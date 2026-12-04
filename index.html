@@ -280,6 +280,35 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="mch"><button class="big-btn" id="runA"></button><button class="ghost" id="runB"></button></div>
 </div></div>
 
+<style>
+#seek{position:fixed;inset:0;z-index:8;overflow:hidden;overflow:clip;background:#c9a86a;touch-action:none}
+#seekc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+.shud{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3;pointer-events:none}
+.shud div{position:relative;width:58px;height:58px;border-radius:16px;background:#ffffffe8;box-shadow:0 3px 10px #0004;display:grid;place-items:center}
+.shud img{max-width:46px;max-height:46px;filter:grayscale(1) opacity(.55)}
+.shud div.got img{filter:none}
+.shud div.got::after{content:"✓";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--mint);color:#fff;font:700 16px/24px Fredoka,sans-serif;text-align:center}
+.shud span{align-self:center;background:#ffffffe8;border-radius:999px;padding:4px 10px;font-size:14px;box-shadow:0 3px 10px #0004;white-space:nowrap}
+.szoom{position:absolute;left:12px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:3}
+.szoom button{width:52px;height:52px;border:0;border-radius:16px;background:#ffffffe8;box-shadow:0 3px 10px #0004;font:700 26px Fredoka,sans-serif;cursor:pointer}
+.szoom #sHint{font:700 15px "Varela Round",sans-serif;background:var(--gold)}
+.szoom #sHint:disabled{opacity:.45}
+.memb .mini.seek{display:block;width:48px;height:48px;border-radius:12px;background:#f6e3b8 url(img/seek_guard.webp) center/auto 92% no-repeat}
+.ov .banner2{width:100%;height:130px;object-fit:cover;border-radius:18px;display:block;margin-bottom:10px}
+</style>
+<section class="screen" id="seek">
+  <canvas id="seekc" aria-label="מסך חיפוש: גוררים כדי לזוז, צובטים או כפתורי פלוס ומינוס כדי להגדיל"></canvas>
+  <div class="mtop"><h2 id="seekT">השער לסוואנה</h2><button class="back" id="seekBack">חזרה</button></div>
+  <div class="shud" id="shud"></div>
+  <div class="szoom"><button id="sZin" aria-label="הגדלה">+</button><button id="sZout" aria-label="הקטנה">−</button><button id="sHint">רמז</button></div>
+  <div class="rmsg" id="smsg"></div>
+</section>
+<div class="ov" id="seekOv"><div class="box">
+  <img class="banner2" id="seekI" alt="">
+  <h2 id="seekOT"></h2><p id="seekOP"></p>
+  <div class="mch"><button class="big-btn" id="seekA"></button><button class="ghost" id="seekB"></button></div>
+</div></div>
+
 <section class="screen" id="mem">
   <div id="membg"></div>
   <div class="mtop"><h2 id="memT">משחק הזיכרון</h2><button class="back" id="memBack">חזרה</button></div>
@@ -295,7 +324,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 17 · 4.12</div>
+  <div class="sync" id="ver">גרסה 18 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -535,7 +564,7 @@ function fxDraw(now){
    ========================================================= */
 let screen='';
 function show(id){screen=id;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
-  $('badge').classList.toggle('on',id!=='setup'&&id!=='lvl'&&id!=='mem'&&id!=='run');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'||id==='run'?'hidden':'visible';badge()}
+  $('badge').classList.toggle('on',id!=='setup'&&id!=='lvl'&&id!=='mem'&&id!=='run'&&id!=='seek');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'||id==='run'||id==='seek'?'hidden':'visible';badge()}
 function badge(){$('bAv').src=AIMG(st.av);$('bName').textContent=st.name;$('bInfo').textContent=`${st.ok} חיות · תחנה ${Math.min(st.level,LEVELS)}`}
 
 /* setup */
@@ -575,6 +604,7 @@ $('lvGo').addEventListener('click',()=>{if(!lvPick||!opPick.length)return;const 
 function note(){
   const n=$('mapnote');
   if(st.level>LEVELS){n.innerHTML=`🏆 ${esc(st.name)}, ${g('סיימת את כל הטיול! אתה אלוף','סיימת את כל הטיול! את אלופה')}`;return}
+  if(st.gateP){n.innerHTML=`<span>השער לסוואנה נעול!</span><button id="playBtn">מחפשים!</button>`;$('playBtn').onclick=()=>startSeek(st.diff||1,'station');return}
   if(st.bearsP){n.innerHTML=`<span>הדובים מחכים בשביל!</span><button id="playBtn">בורחים!</button>`;$('playBtn').onclick=()=>startRun(st.diff||1,'station','bears');return}
   if(st.chase){n.innerHTML=`<span>הארנב מחכה ביער הבוצי!</span><button id="playBtn">רודפים!</button>`;$('playBtn').onclick=()=>startRun(st.diff||1,'station');return}
   n.innerHTML=`<span>תחנה ${st.level} מחכה לך</span><button id="playBtn">משחקים!</button>`;$('playBtn').onclick=startLevel;
@@ -587,6 +617,7 @@ function zoomMap(inward,cb){
 }
 function openMap(from){
   if(st.level>2&&!st.memSeen&&!from){st.mem=true;st.memSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showMemPrize()},1400)}
+  else if(st.level>15&&!st.gateP&&st.escSeen&&!st.seekSeen&&!from){st.seek=true;st.seekSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showSeekPrize()},1400)}
   else if(st.level>10&&!st.bearsP&&st.runSeen&&!st.escSeen&&!from){st.escape=true;st.escSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showEscPrize()},1400)}
   else if(st.level>4&&!st.chase&&!st.runSeen&&!from){st.runner=true;st.runSeen=true;save();setTimeout(()=>{if(screen==='mapui'&&!$('doneOv').classList.contains('on'))showRunPrize()},1400)}
   const fromPlay=screen==='play';
@@ -619,7 +650,7 @@ function animal(pi,slot,big,jump){
   el.animate(kf,{duration:big?1800:1300}).onfinish=()=>el.classList.add('idle');
 }
 function startLevel(){
-  if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;if(st.bearsP){startRun(st.diff||1,'station','bears');return}if(st.chase){startRun(st.diff||1,'station');return}typed='';tries=0;busy=false;
+  if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;if(st.gateP){startSeek(st.diff||1,'station');return}if(st.bearsP){startRun(st.diff||1,'station','bears');return}if(st.chase){startRun(st.diff||1,'station');return}typed='';tries=0;busy=false;
   const z=zoneOf(st.level);$('stbg').style.backgroundImage=`url(${IMG('st'+(z+1))})`;$('scene').innerHTML='';
   for(let i=0;i<st.lv;i++)animal((st.ok-st.lv+i)%PRIZES.length,i,false,false);
   const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();placeScene();
@@ -666,6 +697,7 @@ function levelDone(){
     party(`חיה גדולה!<br>${esc(st.name)}, ${g('אתה אלוף','את אלופה')}`);tone([523,659,784,1047,1319]);bigTxt=`זכית בחיה גדולה: ${PRIZES[bk][1]}! 🎉`}
   else tone([523,659,784]);
   if(L===10&&!st.escape){bearsNow=true;st.bearsP=1}
+  let gateNow=false;if(L===15&&!st.seek){gateNow=true;st.gateP=1}
   let memWon=false;if(L===2&&!st.mem){st.mem=true;st.memSeen=true;memWon=true}
   doneFrom=L;st.level=L+1;st.lv=0;st.ft=0;save();badge();
   setTimeout(()=>{
@@ -673,15 +705,16 @@ function levelDone(){
     $('doneT').textContent=L===LEVELS?`${g('סיימת את כל הטיול! אתה אלוף','סיימת את כל הטיול! את אלופה')} 🏆`:`תחנה ${L} הושלמה!`;
     $('doneS').textContent='★'.repeat(n)+'☆'.repeat(3-n);
     $('doneP').textContent=bigTxt||`${st.name}, ${g('אתה בדרך הנכונה','את בדרך הנכונה')}! עוד תחנה אחת וזוכים בחיה גדולה.`;
-    $('doneB').hidden=memWon||chaseNow||bearsNow;$('doneMem').hidden=!memWon;$('doneRun').hidden=!(chaseNow||bearsNow);memCtx='station';
-    $('runGo').textContent=bearsNow?'בורחים מהדובים!':'רודפים אחרי הארנב!';$('runGo').dataset.kind=bearsNow?'bears':'bunny';
+    $('doneB').hidden=memWon||chaseNow||bearsNow||gateNow;$('doneMem').hidden=!memWon;$('doneRun').hidden=!(chaseNow||bearsNow||gateNow);memCtx='station';
+    $('runGo').textContent=gateNow?'מחפשים!':bearsNow?'בורחים מהדובים!':'רודפים אחרי הארנב!';$('runGo').dataset.kind=gateNow?'seek':bearsNow?'bears':'bunny';
+    if(gateNow){$('doneI').src=IMG('seek_key');$('doneP').textContent=`הגעת לשער הכפול של הסוואנה, אבל שני השערים נעולים! כדי לפתוח אותם צריך למצוא את השומר עם הכובע האדום ואת שני מפתחות הזהב שהתחבאו בין כל החיות, העובדים והמבקרים בספארי.`}
     if(bearsNow)$('doneP').textContent=`${bigTxt} אבל... דובים יצאו לשביל ומנסים לתפוס אותך! ${g('ברח','ברחי')} מהם אל המקומות הפנויים כדי להמשיך לתחנה 11.`;
     if(chaseNow)$('doneP').textContent=`זכית בחיה הגדולה: ארנב! אבל... ברגע האחרון הארנב ברח ליער הבוצי! ${g('קפוץ','קפצי')} בין הסלעים ו${g('תפוס','תפסי')} אותו כדי לקבל אותו ולהמשיך לתחנה 5.`;
     if(memWon)$('doneP').textContent=`${bigTxt} וזכית גם בפרס מיוחד: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"!`;
     $('doneOv').classList.add('on');busy=false;
   },chaseNow?1100:L%2===0?3200:900);
 }
-$('runGo').addEventListener('click',()=>{$('doneOv').classList.remove('on');startRun(st.diff||1,'station',$('runGo').dataset.kind||'bunny')});
+$('runGo').addEventListener('click',()=>{$('doneOv').classList.remove('on');const k=$('runGo').dataset.kind||'bunny';if(k==='seek')startSeek(st.diff||1,'station');else startRun(st.diff||1,'station',k)});
 $('doneB').addEventListener('click',()=>{$('doneOv').classList.remove('on');openMap(doneFrom)});
 /* ---------- memory game (prize from station 2) ---------- */
 let memCtx='station',MG=null;
@@ -691,18 +724,21 @@ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i
 function showMemPrize(){memCtx='late';$('doneI').src=PIMG(1);$('doneT').textContent='פרס מיוחד!';$('doneS').textContent='';
   $('doneP').textContent=`${st.name}, על תחנה 2 ${g('זכית','זכית')} בפרס: משחק זיכרון ברמה "${LV[(st.diff||1)-1].n}"! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
   $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
+function showSeekPrize(){memCtx='seeklate';$('doneI').src=IMG('seek_guard');$('doneT').textContent='פרס חדש!';$('doneS').textContent='';
+  $('doneP').textContent=`${st.name}, על השער לסוואנה ${g('קיבלת','קיבלת')} עוד משחק: איפה השומר? מחפשים את השומר ושני המפתחות בהמון של הספארי. אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
+  $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
 function showEscPrize(){memCtx='esclate';$('doneI').src=IMG('bear2');$('doneT').textContent='פרס חדש!';$('doneS').textContent='';
   $('doneP').textContent=`${st.name}, על תחנה 10 ${g('קיבלת','קיבלת')} עוד פרס: בריחה מהדובים בשבילי הספארי! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
   $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
 function showRunPrize(){memCtx='runlate';$('doneI').src=IMG('run_bunny');$('doneT').textContent='פרס חדש!';$('doneS').textContent='';
   $('doneP').textContent=`${st.name}, על תחנה 4 ${g('קיבלת','קיבלת')} עוד פרס: מרדף אחרי הארנב ביער הבוצי! אפשר לשחק בו מתי שרוצים מתוך האוסף.`;
   $('doneB').hidden=true;$('doneRun').hidden=true;$('doneMem').hidden=false;$('doneOv').classList.add('on')}
-$('memYes').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='runlate'){startRun(st.diff||1,'free');return}if(memCtx==='esclate'){startRun(st.diff||1,'free','bears');return}const back=memCtx==='station'?(f=>()=>openMap(f))(doneFrom):()=>openMap();startMem(st.diff||1,back)});
+$('memYes').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='runlate'){startRun(st.diff||1,'free');return}if(memCtx==='esclate'){startRun(st.diff||1,'free','bears');return}if(memCtx==='seeklate'){startSeek(st.diff||1,'free');return}const back=memCtx==='station'?(f=>()=>openMap(f))(doneFrom):()=>openMap();startMem(st.diff||1,back)});
 $('memNo').addEventListener('click',()=>{$('doneOv').classList.remove('on');if(memCtx==='station')openMap(doneFrom)});
 let lvGame='mem';
-function openMemLevel(kind='mem'){lvGame=kind;$('memLvOv').querySelector('h2').textContent=kind==='bear'?'בריחה מהדובים':kind==='run'?'מרדף אחרי הארנב':'משחק הזיכרון';
-  $('memLvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}"><b>${l.n}</b>${kind==='mem'&&st.memBest&&st.memBest[i+1]?`<span class="ex">שיא: ${st.memBest[i+1]} צעדים</span>`:kind==='run'&&st.runWins&&st.runWins[i+1]?`<span class="ex">נתפס ${st.runWins[i+1]} פעמים</span>`:kind==='bear'&&st.escWins&&st.escWins[i+1]?`<span class="ex">ברחת ${st.escWins[i+1]} פעמים</span>`:''}</button>`).join('');$('memLvOv').classList.add('on')}
-$('memLvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('memLvOv').classList.remove('on');if(lvGame==='bear')startRun(+b.dataset.i,'free','bears');else if(lvGame==='run')startRun(+b.dataset.i,'free');else startMem(+b.dataset.i,()=>openMap())});
+function openMemLevel(kind='mem'){lvGame=kind;$('memLvOv').querySelector('h2').textContent=kind==='seek'?'איפה השומר?':kind==='bear'?'בריחה מהדובים':kind==='run'?'מרדף אחרי הארנב':'משחק הזיכרון';
+  $('memLvs').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}"><b>${l.n}</b>${kind==='mem'&&st.memBest&&st.memBest[i+1]?`<span class="ex">שיא: ${st.memBest[i+1]} צעדים</span>`:kind==='run'&&st.runWins&&st.runWins[i+1]?`<span class="ex">נתפס ${st.runWins[i+1]} פעמים</span>`:kind==='bear'&&st.escWins&&st.escWins[i+1]?`<span class="ex">ברחת ${st.escWins[i+1]} פעמים</span>`:kind==='seek'&&st.seekBest&&st.seekBest[i+1]?`<span class="ex">שיא: ${st.seekBest[i+1]} שניות</span>`:''}</button>`).join('');$('memLvOv').classList.add('on')}
+$('memLvs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('memLvOv').classList.remove('on');if(lvGame==='seek')startSeek(+b.dataset.i,'free');else if(lvGame==='bear')startRun(+b.dataset.i,'free','bears');else if(lvGame==='run')startRun(+b.dataset.i,'free');else startMem(+b.dataset.i,()=>openMap())});
 $('memLvClose').addEventListener('click',()=>$('memLvOv').classList.remove('on'));
 function startMem(lvl,after){
   const n=MSZ[lvl-1],cells=n*n,pairs=Math.floor(cells/2),pick=shuf(MEMIMG.slice()).slice(0,pairs),deck=shuf(pick.concat(pick));
@@ -791,6 +827,95 @@ $('run').addEventListener('pointerdown',e=>{if(!RG)return;RG.sx=e.clientX;RG.fir
 $('run').addEventListener('pointermove',e=>{if(!RG||RG.sx==null||RG.fired)return;const dx=e.clientX-RG.sx;if(Math.abs(dx)>28){RG.fired=true;runMove(dx>0?1:-1)}});
 addEventListener('pointerup',()=>{if(RG)RG.sx=null});
 document.addEventListener('keydown',e=>{if(screen!=='run'||!RG)return;if(e.key==='ArrowRight')runMove(1);if(e.key==='ArrowLeft')runMove(-1)});
+/* ---------- where's the guard? (gate to the savanna, station 15) ---------- */
+// [file, size at zoom 1 (px), 'h' = size is height / 'w' = width]
+const SEEKD=[['seek_jeep',150,'w'],['seek_bus',170,'w'],['seek_keeper',88,'h'],['seek_tourist',90,'h'],['seek_girl',72,'h'],['seek_ranger',90,'h'],['seek_cart',90,'w'],['seek_hay',62,'w'],['seek_fish',46,'h'],['seek_banana',44,'w'],
+  ['seek_giraffe',160,'h'],['seek_zebra',110,'w'],['seek_elephant',150,'w'],['seek_lion',100,'w'],['seek_ostrich',115,'h'],['seek_meerkat',54,'h'],['seek_melon',46,'w'],['seek_grandma',88,'h'],['seek_photo',90,'h'],['seek_sweeper',88,'h'],['seek_carrot',56,'w'],
+  ...PRIZES.map(p=>['p_'+p[0],70,'h']),['bear1',86,'h'],['bear2',92,'h'],['run_bunny',56,'h']];
+const SEEKL=[{m:1.7,n:80,key:52},{m:2.1,n:140,key:44},{m:2.6,n:220,key:38},{m:3.1,n:320,key:32}];
+const sc2=$('seekc'),sx=sc2.getContext('2d'),SIM={};let SG=null,sdpr=1;
+function seekImg(f){return SIM[f]||(SIM[f]=Object.assign(new Image(),{src:IMG(f)}))}
+function seekSize(){sdpr=Math.min(devicePixelRatio||1,2);sc2.width=Math.round(innerWidth*sdpr);sc2.height=Math.round(innerHeight*sdpr);
+  const t=$('seekBack').getBoundingClientRect().bottom;$('shud').style.top=(t+10)+'px';if(SG)seekClamp()}
+addEventListener('resize',()=>{if(screen==='seek')seekSize()});
+function itemWH(f,size,dim){const im=seekImg(f),r=im.naturalWidth?im.naturalHeight/im.naturalWidth:1;return dim==='h'?[size/r,size]:[size,size*r]}
+function startSeek(lvl,ctx){
+  const L=SEEKL[lvl-1],VW0=innerWidth,VH0=innerHeight,WW=Math.round(Math.max(VW0,420)*L.m),WH=Math.round(Math.max(VH0,700)*L.m);
+  seekImg('seek_bg');seekImg('seek_guard');seekImg('seek_key');for(const d of SEEKD)seekImg(d[0]);
+  const rand=(a,b)=>a+Math.random()*(b-a),items=[];
+  for(let i=0;i<L.n;i++){const d=SEEKD[i<SEEKD.length?i:Math.floor(Math.random()*SEEKD.length)],sz=d[1]*rand(.85,1.15);
+    items.push({f:d[0],sz,dim:d[2],x:rand(20,WW-20),y:rand(60,WH-10),flip:Math.random()<.5})}
+  // extra look-alikes (rangers / keepers in khaki) on harder levels
+  for(let i=0;i<lvl*2;i++)items.push({f:Math.random()<.5?'seek_ranger':'seek_keeper',sz:88,dim:'h',x:rand(20,WW-20),y:rand(60,WH-10),flip:Math.random()<.5});
+  const tg=[{f:'seek_guard',sz:90,dim:'h',t:'guard'},{f:'seek_key',sz:L.key,dim:'w',t:'key'},{f:'seek_key',sz:L.key,dim:'w',t:'key'}];
+  for(const t of tg){let ok=false,tries=0;while(!ok&&tries<200){tries++;t.x=rand(60,WW-60);t.y=rand(140,WH-30);ok=tg.every(o=>o===t||o.x==null||Math.hypot(o.x-t.x,o.y-t.y)>Math.min(WW,WH)*.3)}t.rot=t.t==='key'?rand(-.9,.9):0;t.found=false;items.push(t)}
+  // nothing may hide more than part of a target: push away items drawn in front that cover its middle
+  for(const t of tg){const [tw,th]=[t.dim==='h'?t.sz*.5:t.sz,t.dim==='h'?t.sz:t.sz*.6];
+    for(const it of items){if(it===t||it.t||it.y<t.y)continue;const [w,h]=itemWH(it.f,it.sz,it.dim);
+      if(Math.abs(it.x-t.x)<w*.45&&t.y-th*.5>it.y-h&&t.y-th*.5<it.y){it.x+=(it.x<t.x?-1:1)*(w*.5+tw*.4)}}}
+  items.sort((a,b)=>a.y-b.y);
+  sc2.dataset.tg=JSON.stringify(tg.map(t=>{const [w,h]=itemWH(t.f,t.sz,t.dim);return [Math.round(t.x),Math.round(t.y-h/2)]}));
+  SG={lvl,ctx,WW,WH,items,tg,z:1,cx:WW/2-VW0/2,cy:WH/2-VH0/2,ptr:new Map(),miss:[],hint:null,hintAt:0,t0:performance.now(),done:false,pinch:null,anim:null};
+  $('seekT').textContent=ctx==='station'?'השער לסוואנה':'איפה השומר?';
+  $('shud').innerHTML=`<div id="sg0"><img src="${IMG('seek_guard')}" alt="השומר"></div><div id="sg1"><img src="${IMG('seek_key')}" alt="מפתח"></div><div id="sg2"><img src="${IMG('seek_key')}" alt="מפתח"></div><span id="stime">0:00</span>`;
+  $('seekOv').classList.remove('on');$('sHint').disabled=false;mode='off';show('seek');seekSize();
+  $('smsg').innerHTML=`${g('מצא','מצאי')} את השומר<small>עם הכובע האדום, ושני מפתחות זהב. ${g('גרור','גררי')} כדי לזוז, ${g('צבוט','צבטי')} או ${g('לחץ','לחצי')} + כדי להגדיל</small>`;
+  setTimeout(()=>{if(SG&&!SG.done)$('smsg').innerHTML=''},3600);
+  requestAnimationFrame(seekFrame);
+}
+const zmin=()=>Math.min(1,Math.max(innerWidth/SG.WW,innerHeight/SG.WH));
+function seekClamp(){const G=SG,vw=innerWidth/G.z,vh2=innerHeight/G.z;G.z=Math.max(zmin(),Math.min(2.6,G.z));
+  G.cx=Math.max(Math.min(0,(G.WW-vw)/2),Math.min(Math.max(0,G.WW-vw),G.cx));G.cy=Math.max(Math.min(0,(G.WH-vh2)/2),Math.min(Math.max(0,G.WH-vh2),G.cy))}
+function seekZoom(f,ax=innerWidth/2,ay=innerHeight/2){const G=SG;if(!G)return;const wx=G.cx+ax/G.z,wy=G.cy+ay/G.z;G.z*=f;G.z=Math.max(zmin(),Math.min(2.6,G.z));G.cx=wx-ax/G.z;G.cy=wy-ay/G.z;seekClamp()}
+$('sZin').addEventListener('click',()=>seekZoom(1.35));$('sZout').addEventListener('click',()=>seekZoom(1/1.35));
+$('sHint').addEventListener('click',()=>{const G=SG;if(!G||G.done)return;const t=G.tg.find(t=>!t.found);if(!t)return;
+  G.hint={x:t.x+(Math.random()-.5)*90,y:t.y-30+(Math.random()-.5)*90,t0:performance.now()};
+  G.anim={x0:G.cx,y0:G.cy,x1:G.hint.x-innerWidth/2/G.z,y1:G.hint.y-innerHeight/2/G.z,t0:performance.now()};
+  $('sHint').disabled=true;setTimeout(()=>{$('sHint').disabled=false},15000);tone([700,900])});
+sc2.addEventListener('wheel',e=>{if(!SG)return;e.preventDefault();seekZoom(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+sc2.addEventListener('pointerdown',e=>{if(!SG||SG.done)return;SG.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()});SG.anim=null;
+  if(SG.ptr.size===2){const [a,b]=[...SG.ptr.values()];SG.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+sc2.addEventListener('pointermove',e=>{const G=SG;if(!G||!G.ptr.has(e.pointerId))return;const p=G.ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(G.ptr.size===1){G.cx-=dx/G.z;G.cy-=dy/G.z;seekClamp()}
+  else if(G.ptr.size===2&&G.pinch){const [a,b]=[...G.ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);seekZoom(d/G.pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);G.pinch.d=d}});
+function seekUp(e){const G=SG;if(!G||!G.ptr.has(e.pointerId))return;const p=G.ptr.get(e.pointerId);G.ptr.delete(e.pointerId);if(G.ptr.size<2)G.pinch=null;
+  if(e.type==='pointerup'&&!G.done&&G.ptr.size===0&&Math.hypot(p.x-p.sx,p.y-p.sy)<10&&performance.now()-p.t<600)seekTap(e.clientX,e.clientY)}
+sc2.addEventListener('pointerup',seekUp);sc2.addEventListener('pointercancel',seekUp);
+function seekTap(X,Y){const G=SG,wx=G.cx+X/G.z,wy=G.cy+Y/G.z,pad=14/G.z;
+  for(const t of G.tg){if(t.found)continue;const [w,h]=itemWH(t.f,t.sz,t.dim),r=t.t==='key'?Math.max(w,h)/2+pad:0;
+    const hit=t.t==='key'?Math.hypot(wx-t.x,wy-(t.y-h/2))<r:(wx>t.x-w/2-pad&&wx<t.x+w/2+pad&&wy>t.y-h-pad&&wy<t.y+pad);
+    if(hit){t.found=true;t.ft=performance.now();const i=G.tg.indexOf(t);$('sg'+i).classList.add('got');tone([660,880,1047]);
+      if(G.tg.every(t=>t.found)){G.done=true;G.secs=Math.round((performance.now()-G.t0)/1000);setTimeout(seekEnd,1100)}return}}
+  G.miss.push({x:wx,y:wy,t0:performance.now()});tone([260])}
+function seekEnd(){const G=SG;if(!G||screen!=='seek')return;const station=G.ctx==='station';
+  st.seekBest=st.seekBest||{};const prev=st.seekBest[G.lvl],rec=!prev||G.secs<prev;if(rec)st.seekBest[G.lvl]=G.secs;
+  if(station){st.gateP=0;st.seek=true;st.seekSeen=true}save();
+  party(station?'השער נפתח!':'מצאת הכל!');tone([523,659,784,1047,1319]);
+  $('seekI').src=IMG('st2');
+  $('seekOT').textContent=station?'השער לסוואנה נפתח!':`${g('מצאת','מצאת')} הכל!`;
+  $('seekOP').textContent=(station?`${st.name}, ${g('מצאת','מצאת')} את השומר ואת שני המפתחות, ושני השערים נפתחו! הסוואנה מחכה לך. את המשחק אפשר לשחק שוב מתי שרוצים מתוך האוסף.`:`${st.name}, ${g('מצאת','מצאת')} את השומר ואת שני המפתחות ב-${G.secs} שניות.`+(rec?' שיא חדש! 🏆':` השיא שלך: ${prev} שניות.`));
+  $('seekA').textContent=station?'נכנסים לסוואנה!':'עוד פעם!';$('seekB').textContent='סיימתי';$('seekB').hidden=station;$('seekOv').classList.add('on')}
+$('seekA').addEventListener('click',()=>{$('seekOv').classList.remove('on');const G=SG;if(G.ctx==='station'){SG=null;openMap(15)}else startSeek(G.lvl,G.ctx)});
+$('seekB').addEventListener('click',()=>{$('seekOv').classList.remove('on');SG=null;openMap()});
+$('seekBack').addEventListener('click',()=>{SG=null;$('seekOv').classList.remove('on');openMap()});
+function seekFrame(now){
+  const G=SG;if(!G||screen!=='seek')return;requestAnimationFrame(seekFrame);
+  if(G.anim){const k=Math.min(1,(now-G.anim.t0)/700),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;G.cx=G.anim.x0+(G.anim.x1-G.anim.x0)*e;G.cy=G.anim.y0+(G.anim.y1-G.anim.y0)*e;seekClamp();if(k>=1)G.anim=null}
+  if(!G.done){const s=Math.floor((now-G.t0)/1000),el=$('stime');if(el&&el.dataset.s!=s){el.dataset.s=s;el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}}
+  const cs=Math.round(G.cx)+','+Math.round(G.cy)+','+G.z.toFixed(3);if(sc2.dataset.cam!==cs)sc2.dataset.cam=cs;
+  const W=innerWidth,H=innerHeight;sx.setTransform(sdpr,0,0,sdpr,0,0);sx.fillStyle='#c9a86a';sx.fillRect(0,0,W,H);
+  sx.setTransform(sdpr*G.z,0,0,sdpr*G.z,-G.cx*G.z*sdpr,-G.cy*G.z*sdpr);
+  const bg=SIM.seek_bg;if(bg&&bg.naturalWidth){const tw=520,th=tw*bg.naturalHeight/bg.naturalWidth,x0=Math.max(0,Math.floor(G.cx/tw)),y0=Math.max(0,Math.floor(G.cy/th)),x1=Math.min(G.WW,G.cx+W/G.z),y1=Math.min(G.WH,G.cy+H/G.z);
+    for(let y=y0*th;y<y1;y+=th)for(let x=x0*tw;x<x1;x+=tw)sx.drawImage(bg,x,y,Math.min(tw,G.WW-x)+.5,Math.min(th,G.WH-y)+.5)}
+  else{sx.fillStyle='#d9b77a';sx.fillRect(0,0,G.WW,G.WH)}
+  const vx0=G.cx-160,vx1=G.cx+W/G.z+160,vy0=G.cy-40,vy1=G.cy+H/G.z+220;
+  for(const it of G.items){if(it.x<vx0||it.x>vx1||it.y<vy0||it.y>vy1)continue;const im=SIM[it.f];if(!im||!im.naturalWidth)continue;const [w,h]=itemWH(it.f,it.sz,it.dim);
+    sx.save();sx.translate(it.x,it.y);if(it.rot)sx.rotate(it.rot);if(it.flip)sx.scale(-1,1);sx.drawImage(im,-w/2,-h,w,h);sx.restore()}
+  for(const t of G.tg){if(!t.found)continue;const [w,h]=itemWH(t.f,t.sz,t.dim),r=Math.max(w,h)*.62+8,k=Math.min(1,(now-t.ft)/400);
+    sx.lineWidth=5/G.z;sx.strokeStyle='#20b26b';sx.beginPath();sx.arc(t.x,t.y-h/2,r*(1.6-.6*k),0,7);sx.stroke()}
+  if(G.hint){const k=(now-G.hint.t0)/3000;if(k>1)G.hint=null;else{sx.lineWidth=6/G.z;sx.strokeStyle=`rgba(255,200,61,${1-k})`;sx.beginPath();sx.arc(G.hint.x,G.hint.y,(150+Math.sin(now/120)*12),0,7);sx.stroke()}}
+  G.miss=G.miss.filter(m=>now-m.t0<700);for(const m of G.miss){const a=1-(now-m.t0)/700,r=12/G.z;sx.strokeStyle=`rgba(220,40,60,${a})`;sx.lineWidth=4/G.z;sx.beginPath();sx.moveTo(m.x-r,m.y-r);sx.lineTo(m.x+r,m.y+r);sx.moveTo(m.x+r,m.y-r);sx.lineTo(m.x-r,m.y+r);sx.stroke()}
+}
 function runFrame(now){
   if(!RG||screen!=='run')return;requestAnimationFrame(runFrame);
   const G=RG,W=innerWidth,H=innerHeight;
@@ -855,11 +980,12 @@ function openColl(){
   $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
   $('cMem').innerHTML=(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
-    +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`);
+    +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
+    +(st.seek?`<button class="memb" id="cSeekB"><span class="mini seek"></span><span>איפה השומר?<small>הפרס שלך מהשער לסוואנה · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.gateP?'השער לסוואנה נעול! מחפשים את השומר מהמפה':'פרס מחכה בסוף תחנה 15: איפה השומר?'}</div>`);
   $('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
-$('cMem').addEventListener('click',e=>{const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB');if(!m&&!r&&!b)return;$('collOv').classList.remove('on');openMemLevel(b?'bear':r?'run':'mem')});
+$('cMem').addEventListener('click',e=>{const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
 $('cLvl').addEventListener('click',()=>{$('collOv').classList.remove('on');openLevel(false)});
 $('cClose').addEventListener('click',()=>$('collOv').classList.remove('on'));
 $('collOv').addEventListener('click',e=>{if(e.target===$('collOv'))$('collOv').classList.remove('on')});
@@ -867,20 +993,20 @@ $('cEdit').addEventListener('click',()=>{$('collOv').classList.remove('on');open
 let armed=false;
 $('cReset').addEventListener('click',()=>{
   if(!armed){armed=true;$('cReset').textContent='בטוח? לחיצה נוספת מוחקת הכול';setTimeout(()=>{armed=false;$('cReset').textContent='משחק חדש'},3000);return}
-  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;const mm=st.mem,mb=st.memBest,rn=st.runner,rw=st.runWins,es=st.escape,ew=st.escWins;st=fresh();st.runner=rn;st.runSeen=rn;st.runWins=rw;st.escape=es;st.escSeen=es;st.escWins=ew;st.name=n;st.av=a;st.male=m;st.mem=mm;st.memSeen=mm;st.memBest=mb;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
+  armed=false;$('cReset').textContent='משחק חדש';const n=st.name,a=st.av,m=st.male,d=st.diff,o=st.ops;const mm=st.mem,mb=st.memBest,rn=st.runner,rw=st.runWins,es=st.escape,ew=st.escWins,sk=st.seek,sb=st.seekBest;st=fresh();st.seek=sk;st.seekSeen=sk;st.seekBest=sb;st.runner=rn;st.runSeen=rn;st.runWins=rw;st.escape=es;st.escSeen=es;st.escWins=ew;st.name=n;st.av=a;st.male=m;st.mem=mm;st.memSeen=mm;st.memBest=mb;if(d){st.diff=d;st.ops=o;st.pool=makePool(d,o)}save();$('collOv').classList.remove('on');openMap();
 });
 
 /* transfer code: move progress between devices / versions */
 const b64e=t=>{const u=new TextEncoder().encode(t);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))};
 function exportCode(){const s=[];for(let i=1;i<st.level&&i<=LEVELS;i++)s.push(st.stars[i]||1);
-  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join(''),x:st.mem?1:0,r:st.runner?1:0,h:st.chase?1:0,e:st.escape?1:0,j:st.bearsP?1:0}))}
+  return 'NOYA-'+b64e(JSON.stringify({n:st.name,a:st.av,m:st.male?1:0,l:st.level,lv:st.lv,ft:st.ft,s:s.join(''),ok:st.ok,b:st.big,c:st.coll.flat(),d:st.diff||0,o:(st.ops||[]).join(''),x:st.mem?1:0,r:st.runner?1:0,h:st.chase?1:0,e:st.escape?1:0,j:st.bearsP?1:0,k:st.seek?1:0,q:st.gateP?1:0}))}
 function importCode(code){try{const d=JSON.parse(b64d(String(code).replace(/\s+/g,'').replace(/^NOYA-/i,'')));
   if(typeof d.n!=='string'||!(d.l>=1&&d.l<=LEVELS+1))return false;const n=fresh();
   n.name=d.n.slice(0,14);n.av=Math.max(0,Math.min(11,d.a|0));n.male=!!d.m;n.level=d.l|0;n.lv=Math.max(0,Math.min(PER-1,d.lv|0));n.ft=d.ft|0;
   String(d.s||'').split('').forEach((c,i)=>{n.stars[i+1]=Math.min(3,Math.max(1,+c||1))});n.ok=d.ok|0;n.big=d.b|0;
   if(Array.isArray(d.c))n.coll=PRIZES.map((_,i)=>[d.c[i*2]|0,d.c[i*2+1]|0]);
-  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}n.mem=!!d.x||n.level>2;n.memSeen=!!d.x;n.runner=!!d.r;n.runSeen=!!d.r;n.chase=d.h?1:0;n.escape=!!d.e;n.escSeen=!!d.e;n.bearsP=d.j?1:0;st=n;save();return true}catch(e){return false}}
+  if(d.d>=1&&d.d<=4){const o=ALLOPS.filter(x=>String(d.o||'').includes(x));n.diff=d.d;n.ops=o.length?o:[...ALLOPS];n.pool=makePool(n.diff,n.ops)}n.mem=!!d.x||n.level>2;n.memSeen=!!d.x;n.runner=!!d.r;n.runSeen=!!d.r;n.chase=d.h?1:0;n.escape=!!d.e;n.escSeen=!!d.e;n.bearsP=d.j?1:0;n.seek=!!d.k;n.seekSeen=!!d.k;n.gateP=d.q?1:0;st=n;save();return true}catch(e){return false}}
 let xArmed=false;
 $('cXfer').addEventListener('click',()=>{$('collOv').classList.remove('on');$('xCode').value=exportCode();$('xIn').value='';$('xMsg').textContent='';xArmed=false;$('xLoad').textContent='טעינת הקוד';$('xferOv').classList.add('on')});
 $('xCopy').addEventListener('click',async()=>{const t=$('xCode');try{await navigator.clipboard.writeText(t.value);$('xMsg').textContent='הקוד הועתק ✓'}catch(e){t.focus();t.select();$('xMsg').textContent='מסמנים את הקוד ומעתיקים'}});
