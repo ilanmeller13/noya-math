@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#2d3a24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="החשבון של נויה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ZooMath">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<title>החשבון של נויה</title>
+<title>ZooMath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/map1.webp">
@@ -37,14 +37,12 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 
 <style>
 #bg{position:absolute;inset:-8%;background:#3d5a2e center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.85);transition:background-image .8s;z-index:0}
-#mapview{position:fixed;inset:0;overflow:hidden;overflow:clip;z-index:1;touch-action:none;cursor:grab}
-#mapview.drag{cursor:grabbing}
-#mapc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;outline:none}
+#mapc{position:fixed;left:0;top:0;width:100%;height:100%;display:block;outline:none;z-index:1;touch-action:none;cursor:grab}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 55%,#0007)}
 </style>
 <div id="bgw" style="position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none"><div id="bg"></div></div>
-<div id="mapview" aria-label="מפת גן החיות"><canvas id="mapc" tabindex="0" aria-label="מפת התחנות. Enter כדי לשחק"></canvas></div>
+<canvas id="mapc" tabindex="0" aria-label="מפת גן החיות. Enter כדי לשחק"></canvas>
 <div class="vig"></div>
 <canvas id="fx"></canvas>
 
@@ -77,7 +75,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .err{min-height:24px;color:#c0265f;font-size:15px;margin-top:8px}
 </style>
 <section class="screen" id="setup"><div class="in">
-  <h1>החשבון של נויה</h1>
+  <h1>ZooMath</h1>
   <p>טיול חשבון בגן החיות! איך קוראים לך ומי הדמות שלך?</p>
   <label class="nm" for="name">השם שלי</label>
   <input id="name" maxlength="14" autocomplete="off" placeholder="השם שלי">
@@ -188,7 +186,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="coll" id="coll"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
-  <div class="sync" id="ver">גרסה 9 · 4.12</div>
+  <div class="sync" id="ver">גרסה 10 · 4.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -276,14 +274,14 @@ function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<
 /* =========================================================
    3D MAP: CSS perspective tilt, gliding camera, parallax
    ========================================================= */
-const mv=$('mapview'),mc=$('mapc'),mx=mc.getContext('2d');
+const mc=$('mapc'),mv=mc,mx=mc.getContext('2d');let Z=null,ZA=1;
 let W=0,vh=innerHeight,VW=innerWidth,mdpr=1,lastDims='';
 const MAPS=[0,1,2,3].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
 const PIM=PRIZES.map((_,i)=>{const im=new Image();im.src=PIMG(i);return im});
 let AV=new Image(),avFor=-2,meX=0,meY=0,MK=[],ME={};
 const S3=1.13,D3=1100,TILT=26;
 function layout(){
-  VW=mv.clientWidth||innerWidth;vh=mv.clientHeight||innerHeight;W=Math.round(Math.min(VW*1.06,820));lastDims=VW+'x'+vh;
+  VW=innerWidth;vh=innerHeight;W=Math.round(Math.min(VW*1.06,820));lastDims=VW+'x'+vh;
   mdpr=Math.min(devicePixelRatio||1,2);mc.width=Math.round(VW*mdpr);mc.height=Math.round(vh*mdpr);
   drawMarks();
 }
@@ -305,17 +303,16 @@ const rowY=(Yr,tD=TILT)=>{const T=tD*Math.PI/180;return Yr/(S3*(Math.cos(T)+Yr*M
 const clampC=y=>{const oy=vh*.62,lo=-oy-rowY(-oy)-vh*.12,hi=TOTH*W-oy-rowY(vh-oy);return Math.max(lo,Math.min(hi,y))};
 const camFor=y=>clampC(y-vh*.62);
 let drag=null;
-function hitPlay(cx,cy){const r=mv.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;
+function hitPlay(cx,cy){const x=cx,y=cy;
   for(const h of [ME.hit,MK.find(m=>m.t==='st'&&m.i===st.level)?.hit])if(h&&Math.hypot(x-h[0],y-h[1])<h[2]+12)return true;return false}
-mv.addEventListener('pointerdown',e=>{if(mode!=='map')return;drag={y:e.clientY,ly:e.clientY,x:e.clientX,m:0};vel=0;mv.classList.add('drag')});
+mv.addEventListener('pointerdown',e=>{if(mode!=='map')return;drag={y:e.clientY,ly:e.clientY,x:e.clientX,m:0};vel=0;0});
 addEventListener('pointermove',e=>{
-  if(mode==='map'){ryT=(e.clientX/innerWidth-.5)*7}
   if(mode==='play'&&!RM){$('stwrap').style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-10}px)`}
   if(!drag)return;const dy=e.clientY-drag.ly;drag.ly=e.clientY;drag.m+=Math.abs(dy)+Math.abs(e.clientX-drag.x)*.02;
   camT=clampC(camT-dy*1.25);camY=clampC(camY-dy*1.25);vel=-dy*1.25;fxShift(dy*1.25)});
-addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<9,x=drag.x,y=drag.y;drag=null;mv.classList.remove('drag');
+addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<9,x=drag.x,y=drag.y;drag=null;
   if(tap){vel=0;if(hitPlay(x,y))startLevel()}});
-addEventListener('pointercancel',()=>{drag=null;mv.classList.remove('drag')});
+addEventListener('pointercancel',()=>{drag=null});
 mv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();camT=clampC(camT+e.deltaY*.9)},{passive:false});
 mc.addEventListener('keydown',e=>{if(mode!=='map')return;if(e.key==='Enter'||e.key===' ')startLevel();if(e.key==='ArrowUp')camT=clampC(camT-120);if(e.key==='ArrowDown')camT=clampC(camT+120)});
 
@@ -331,7 +328,7 @@ function drawStation(m,now){
   mx.beginPath();mx.arc(X,cy,r,0,7);mx.fillStyle=done?COLS.done:cur?COLS.cur:COLS.lock;mx.fill();
   mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
   mx.lineWidth=4*k;mx.strokeStyle='#fff';mx.stroke();
-  if(cur&&!RM){const ph=(now%1600)/1600;mx.globalAlpha=.9*(1-ph);mx.beginPath();mx.arc(X,cy,r*(1+ph*.9),0,7);mx.stroke();mx.globalAlpha=1}
+  if(cur&&!RM){const ph=(now%1600)/1600;mx.globalAlpha=.9*(1-ph)*ZA;mx.beginPath();mx.arc(X,cy,r*(1+ph*.9),0,7);mx.stroke();mx.globalAlpha=ZA}
   mx.fillStyle=done||cur?'#fff':'#8d8699';mx.font=`700 ${Math.round((cur?25:21)*k)}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';mx.fillText(String(m.i),X,cy+1*k);
   if(done){const n=st.stars[m.i]||1;mx.font=`${Math.round(15*k)}px sans-serif`;mx.lineWidth=3*k;mx.strokeStyle='#7a5200';const t='★'.repeat(n);mx.strokeText(t,X,cy-r-7*k);mx.fillStyle='#ffc83d';mx.fillText(t,X,cy-r-7*k)}
   m.hit=[X,cy,r];if(cur){const v=Math.round(X)+','+Math.round(cy);if(mc.dataset.cur!==v)mc.dataset.cur=v}
@@ -347,8 +344,8 @@ function drawMap(tD,sway,now){
   const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);
   // gentle camera sway around the focus point, drawn into the canvas (no CSS transform on the layer)
-  const a=sway*Math.PI/180;mx.setTransform(mdpr*Math.cos(a),mdpr*Math.sin(a),-mdpr*Math.sin(a),mdpr*Math.cos(a),mdpr*(ox-(ox*Math.cos(a)-oy*Math.sin(a)))+mdpr*ry*1.5,mdpr*(oy-(ox*Math.sin(a)+oy*Math.cos(a))));
-  const sc=1.04;mx.translate(ox,oy);mx.scale(sc,sc);mx.translate(-ox,-oy);
+  mx.setTransform(mdpr,0,0,mdpr,0,0);const sc=1.04;mx.translate(ox,oy);mx.scale(sc,sc);mx.translate(-ox,-oy);
+  if(Z){mx.translate(Z.ox,Z.oy);mx.scale(Z.s,Z.s);mx.translate(-Z.ox,-Z.oy)}
   for(let Y=-step*4;Y<vh+step*4;Y+=step){
     const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05)continue;
     const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;if(wy1<=0||wy0>=TW)continue;
@@ -357,9 +354,9 @@ function drawMap(tD,sway,now){
       const im=MAPS[q];if(!im.naturalWidth)continue;
       const vm=(v0+v1)/2;let al=1;if(q>0&&vm>.95)al=(1-vm)/.05;if(q===3&&vm<.04)al=vm/.04;if(al<=0)continue;
       const a0=Math.max(0,v0),a1=Math.min(1,v1),ih=im.naturalHeight,f0=(a0-v0)/(v1-v0),f1=(a1-v0)/(v1-v0);
-      mx.globalAlpha=Math.min(1,al);mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
+      mx.globalAlpha=Math.min(1,al)*ZA;mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
   }
-  mx.globalAlpha=1;
+  mx.globalAlpha=ZA;
   // project markers, draw shadows, then markers back to front
   const vis=[];for(const m of MK){m.p=proj(m.x,m.y,T);m.hit=null;if(m.p&&m.p.Y>-160&&m.p.Y<vh+80)vis.push(m)}
   ME.p=proj(meX,meY,T);
@@ -368,10 +365,13 @@ function drawMap(tD,sway,now){
   vis.sort((a,b)=>a.p.Y-b.p.Y);
   for(const m of vis)m.t==='st'?drawStation(m,now):drawBig(m,now);
   if(ME.p)drawMe(now);
+  mx.globalAlpha=1;
 }
 function frame(now){
   requestAnimationFrame(frame);
-  if(mode==='map'){
+  if(mode==='zoom'&&Z){const k=Math.min(1,(now-Z.t0)/Z.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2,f=Z.inward?e:1-e;Z.s=1+1.8*f;ZA=1-f;
+    drawMap(tilt,0,now);if(k>=1){const cb=Z.cb;Z=null;ZA=1;cb&&cb()}}
+  else if(mode==='map'){
     const t=now/1000;
     if(walk){const k=Math.min(1,(now-walk.t0)/walk.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2,P=walk.pts,tot=walk.L[walk.L.length-1]*e;
       let j=0;while(j<walk.L.length-2&&walk.L[j+1]<tot)j++;const f=(tot-walk.L[j])/(walk.L[j+1]-walk.L[j]||1);
@@ -380,15 +380,15 @@ function frame(now){
     else{hopY=RM?0:Math.abs(Math.sin(t*2.6))*6;if(!drag&&Math.abs(vel)>.3){camT=clampC(camT+vel);vel*=.93}else if(!drag)vel=0}
     const prev=camY;camY+= (camT-camY)*(RM?1:.075);if(!drag&&!vel)fxShift(prev-camY);
     tilt+=(tiltT-tilt)*.05;ry+=(ryT-ry)*.05;
-    const sway=RM?0:Math.sin(t*.23)*.5,breath=RM?0:Math.sin(t*.31)*.8;
-    placeMe();drawMap(tilt+breath,sway+ry*.12,now);
+    const breath=RM?0:Math.sin(t*.31)*.6;
+    placeMe();drawMap(tilt+breath,0,now);
     const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<4;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
     if(z!==lastZone){lastZone=z;$('zoneName').textContent=ZONES[z];$('bg').style.backgroundImage=`url(${IMG('map'+(z+1))})`;fxZone(z)}
   }
   fxDraw(now);
 }
 requestAnimationFrame(frame);
-addEventListener('resize',()=>{const d=(mv.clientWidth||innerWidth)+'x'+(mv.clientHeight||innerHeight);if(d===lastDims)return;const f=W?camY/W:0;layout();if(!walk)setPin(st.level);camY=clampC(f*W);camT=camY;fxSize()});
+addEventListener('resize',()=>{const d=innerWidth+'x'+innerHeight;if(d===lastDims||drag)return;const f=W?camY/W:0;layout();if(!walk)setPin(st.level);camY=clampC(f*W);camT=camY;fxSize()});
 
 /* ---------- parallax particles (two depths) ---------- */
 const fx=$('fx'),cx=fx.getContext('2d');let FZ=-1,parts=[],fdpr=1;
@@ -444,9 +444,8 @@ function note(){
 function zoomMap(inward,cb){
   if(RM){cb&&cb();return}
   const h=ME.hit;const ox=h?h[0]:innerWidth/2,oy=h?h[1]:innerHeight*.6;
-  mv.style.transformOrigin=`${ox}px ${oy}px`;
-  const a=[{transform:'scale(1)',opacity:1},{transform:'scale(2.8)',opacity:0}];
-  mv.animate(inward?a:a.reverse(),{duration:inward?650:700,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>cb&&cb();
+  const prevMode=mode;mode='zoom';Z={t0:performance.now(),dur:inward?650:700,inward,ox,oy,s:inward?1:2.8,cb:()=>{if(!inward)mode='map';cb&&cb()}};
+  if(!inward){Z.s=2.8;ZA=0}
 }
 function openMap(from){
   const fromPlay=screen==='play';
@@ -484,7 +483,7 @@ function startLevel(){
   for(let i=0;i<st.lv;i++)animal((st.ok-st.lv+i)%PRIZES.length,i,false,false);
   const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();placeScene();
     $('play').animate([{opacity:0},{opacity:1}],{duration:RM?1:450})};
-  if(mode==='map'){mode='zoom';zoomMap(true,go)}else go();
+  if(mode==='map'){zoomMap(true,go)}else go();
 }
 function renderPlay(){
   const x=q();$('pTitle').textContent=`תחנה ${st.level}`;
