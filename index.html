@@ -420,6 +420,13 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .fam.me{border-color:var(--pink);background:var(--pinkL)}.fam.arm{border-color:#fcc419;background:#fff9db}
 .fam img{width:46px;height:46px;border-radius:50%}.fam .fm{font-size:24px;width:30px;text-align:center}.fam .fn{flex:1}.fam .fn b{display:block}.fam .fn small{opacity:.7;font-size:12px}
 .fam .fp{font:700 22px Fredoka,sans-serif;text-align:center}.fam .fp small{display:block;font:12px "Varela Round",sans-serif;opacity:.7}
+.rank{background:linear-gradient(135deg,#f3f0ff,#fff0f6);border-radius:20px;padding:12px;margin:6px 0 10px;text-align:start}
+.rkTop{display:flex;align-items:center;gap:10px}.rkTop b{display:block;font:700 20px Fredoka,"Varela Round",sans-serif}.rkTop small{opacity:.7}
+.rkLv{width:44px;height:44px;border-radius:50%;background:#7048e8;color:#fff;font:700 22px/44px Fredoka,sans-serif;text-align:center;flex:none;box-shadow:0 0 0 3px #fff,0 3px 8px #0003}
+.rkBar{display:block;height:10px;border-radius:5px;background:#0001;margin:10px 0 3px;overflow:hidden}.rkBar u{display:block;height:100%;background:linear-gradient(90deg,#9775fa,#f783ac);border-radius:5px}
+.rank small{font-size:13px}.rkL{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 6px}
+.rkL span{font-size:12px;border-radius:999px;padding:3px 9px;background:#fff;opacity:.5}.rkL .done{opacity:.9;background:#ebfbee}.rkL .now{opacity:1;background:#ffe066;font-weight:700;box-shadow:0 0 0 2px #fcc419}
+.rkHow{display:block;opacity:.65}
 .secT{font:700 18px Fredoka,"Varela Round",sans-serif;margin:14px 0 4px;text-align:start}
 .achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
 .ach{border-radius:14px;background:#f1f3f5;padding:6px 4px;font-size:11px;line-height:1.2;opacity:.45;filter:grayscale(1)}.ach span{display:block;font-size:24px}.ach.on{opacity:1;filter:none;background:#fff9db;box-shadow:0 0 0 2px #ffe066}
@@ -446,13 +453,14 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="collOv"><div class="box">
   <h2>האוסף של <span id="cName"></span></h2>
   <p id="cSum"></p>
+  <div id="cRank"></div>
   <div id="cMem"></div>
   <div class="coll" id="coll"></div>
   <div id="cAch"></div>
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 27 · 5.12</div>
+  <div class="sync" id="ver">גרסה 28 · 5.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -1148,7 +1156,7 @@ function openColl(){
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
     +(st.seek?`<button class="memb" id="cSeekB"><span class="mini seek"></span><span>איפה השומר?<small>הפרס שלך מהשער לסוואנה · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.gateP?'השער לסוואנה נעול! מחפשים את השומר מהמפה':'פרס מחכה בסוף תחנה 15: איפה השומר?'}</div>`)+pzCollHtml();
-  $('cMem').innerHTML+=bossHtml();$('cAch').innerHTML=achHtml();$('collOv').classList.add('on');
+  $('cRank').innerHTML=rankHtml();$('cMem').innerHTML+=bossHtml();$('cAch').innerHTML=achHtml();$('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
 $('cMem').addEventListener('click',e=>{const z=e.target.closest('[data-pz]');if(z){$('collOv').classList.remove('on');openMemLevel('pz:'+z.dataset.pz);return}const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
@@ -1573,6 +1581,11 @@ function xpLv(x){let l=1;while(x>=50*l*(l+1))l++;return l}
 function ttl(l,s){const t=TITLES[Math.min(l,TITLES.length)-1];return (s||st).male?t[0]:t[1]}
 function addXp(n){const b=xpLv(st.xp||0);st.xp=(st.xp||0)+n;const a=xpLv(st.xp);
   if(a>b){const c=20*a;st.coins=(st.coins||0)+c;fxPush({img:AIMG(st.av),t:`עלית לרמה ${a}! 🎉`,p:`${esc(st.name)}, ${g('אתה','את')} עכשיו <b>${ttl(a)}</b>!<br>+${c} 🪙`,party:`רמה ${a}!`})}xpUi()}
+function rankHtml(){const x=st.xp||0,l=xpLv(x),lo=50*(l-1)*l,hi=50*l*(l+1),pc=Math.round((x-lo)/(hi-lo)*100);
+  return `<div class="rank"><div class="rkTop"><span class="rkLv">${l}</span><div><b>${ttl(l)}</b><small>רמה ${l} · ${x} נקודות ניסיון</small></div></div>
+  <i class="rkBar"><u style="width:${Math.max(3,pc)}%"></u></i><small>${l<TITLES.length?`עוד ${hi-x} נקודות לרמה ${l+1}: ${ttl(l+1)}`:'הגעת לדרגה הכי גבוהה! 🏆'}</small>
+  <div class="rkL">${TITLES.map((t,i)=>`<span class="${i+1<l?'done':i+1===l?'now':''}">${i+1<l?'✓':i+1===l?'⭐':'🔒'} ${i+1}. ${st.male?t[0]:t[1]}</span>`).join('')}</div>
+  <small class="rkHow">איך עולים רמה? תשובה נכונה = 10 נקודות · סיום תחנה = 50 · משחק פרס = 20 ועוד 10 לכל כוכב</small></div>`}
 function xpUi(){const x=st.xp||0,l=xpLv(x),lo=50*(l-1)*l,hi=50*l*(l+1);$('bLv').textContent=l;$('bXp').style.width=Math.max(4,Math.round((x-lo)/(hi-lo)*100))+'%'}
 
 /* ---------- weekly points (family board) ---------- */
