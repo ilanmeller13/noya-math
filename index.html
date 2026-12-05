@@ -21,7 +21,7 @@
    PICTURE: four photoreal zoo areas stacked into one long path, tilted in 3D with a gliding camera, parallax particles; station = the same place up close
    COLOUR and TYPE: the photos lead; candy-pink accent, mint for correct; Fredoka numerals + Varela Round
    LAYOUT: fixed player badge top-left; map or station full-screen behind; card and keypad centred */
-:root{color-scheme:light;--ink:#3b2470;--pink:#ff4fa3;--gold:#ffc83d;--mint:#20b26b;--card:#ffffffee}
+:root{color-scheme:light;--ink:#3b2470;--pink:#ff4fa3;--pinkD:var(--pinkD);--pinkL:var(--pinkL);--pinkXL:var(--pinkXL);--pinkB:var(--pinkB);--pinkG1:#ff7dbd;--pinkG2:#e0338a;--glow:var(--glow);--gold:#ffc83d;--mint:#20b26b;--card:#ffffffee}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 .credit{font-size:12px;color:#6b6a86;margin-top:16px;text-align:center}
@@ -35,6 +35,7 @@ button{font-family:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 .screen{display:none}.screen.on{display:block}
+:root.boy{--pink:#3d7bff;--pinkD:#1f4fc0;--pinkL:#e3edff;--pinkXL:#f0f5ff;--pinkB:#b8cff5;--pinkG1:#6fa0ff;--pinkG2:#2459d6;--glow:#3d7bff66}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -71,11 +72,11 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 .lv b{font:700 19px Fredoka,"Varela Round",sans-serif}
 .lv .gr{font-size:13px;opacity:.7}
 .lv .ex{direction:ltr;font:600 15px Fredoka,sans-serif;opacity:.75;white-space:nowrap}
-.lv button[aria-pressed=true]{border-color:var(--pink);background:#ffe3f1}
+.lv button[aria-pressed=true]{border-color:var(--pink);background:var(--pinkL)}
 .ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
 .ops button{border:3px solid #cfe9d8;background:#fff;border-radius:16px;padding:4px;cursor:pointer;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px}
 .ops button span{font:700 28px/1.1 Fredoka,sans-serif;color:#b9b2c6}
-.ops button[aria-pressed=true]{border-color:var(--pink);background:#ffe3f1}
+.ops button[aria-pressed=true]{border-color:var(--pink);background:var(--pinkL)}
 .ops button[aria-pressed=true] span{color:var(--pink)}
 #setup h1{font:700 clamp(32px,9vw,46px) Fredoka,"Varela Round",sans-serif;margin-bottom:6px;color:var(--pink)}
 #setup p{margin:0 0 16px}
@@ -83,14 +84,14 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 #name{width:100%;max-width:360px;font:22px "Varela Round",sans-serif;text-align:center;padding:12px 16px;border-radius:18px;border:3px solid #9fd9b5;background:#fff;color:var(--ink);user-select:text}
 .sex{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;font-size:16px}
 .sex button{border:3px solid #cfe9d8;background:#fff;border-radius:999px;padding:6px 22px;font-size:17px;cursor:pointer;min-height:44px}
-.sex button[aria-pressed=true]{border-color:var(--pink);background:#ffe3f1}
+.sex button[aria-pressed=true]{border-color:var(--pink);background:var(--pinkL)}
 .avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
 .avs button{aspect-ratio:1;border-radius:22px;border:4px solid transparent;background:#fff;cursor:pointer;padding:0;overflow:hidden;transition:transform .15s;box-shadow:0 3px 8px #0002}
 .avs img{width:100%;height:100%;object-fit:cover;display:block}
-.avs button[aria-pressed=true]{border-color:var(--pink);transform:scale(1.08);box-shadow:0 6px 16px #ff4fa366}
-.big-btn{font:700 22px "Varela Round",sans-serif;background:var(--pink);color:#fff!important;border:0;border-radius:22px;padding:14px 40px;box-shadow:0 5px 0 #c02a74;cursor:pointer;min-height:56px}
+.avs button[aria-pressed=true]{border-color:var(--pink);transform:scale(1.08);box-shadow:0 6px 16px var(--glow)}
+.big-btn{font:700 22px "Varela Round",sans-serif;background:var(--pink);color:#fff!important;border:0;border-radius:22px;padding:14px 40px;box-shadow:0 5px 0 var(--pinkD);cursor:pointer;min-height:56px}
 .big-btn:disabled{opacity:.45;cursor:default}
-.big-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #c02a74}
+.big-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--pinkD)}
 .err{min-height:24px;color:#c0265f;font-size:15px;margin-top:8px}
 </style>
 <section class="screen" id="setup"><div class="in">
@@ -119,7 +120,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <style>
 #mapui{position:fixed;inset:0;z-index:5;pointer-events:none}
 .mapnote{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--card);border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 6px 18px #0005;font-size:17px;white-space:nowrap;pointer-events:auto;display:flex;align-items:center;gap:10px}
-.mapnote button{border:0;background:var(--pink);color:#fff;border-radius:999px;padding:8px 22px;font:700 18px "Varela Round",sans-serif;cursor:pointer;min-height:44px;box-shadow:0 3px 0 #c02a74}
+.mapnote button{border:0;background:var(--pink);color:#fff;border-radius:999px;padding:8px 22px;font:700 18px "Varela Round",sans-serif;cursor:pointer;min-height:44px;box-shadow:0 3px 0 var(--pinkD)}
 .zone{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#ffffffe0;border-radius:14px;padding:4px 18px;font:700 19px Fredoka,"Varela Round",sans-serif;box-shadow:0 4px 12px #0004;white-space:nowrap;transition:opacity .3s}
 .drag{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
 </style>
@@ -145,7 +146,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .back{border:0;background:var(--card);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;min-height:44px;box-shadow:0 3px 10px #0003}
 #play .in{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:calc(70px + env(safe-area-inset-top)) 14px 0}
 .dots{display:flex;gap:8px;justify-content:center;margin:0 0 10px}
-.dots i{width:22px;height:22px;border-radius:50%;background:#ffffffcc;border:3px solid #f5b8d6}
+.dots i{width:22px;height:22px;border-radius:50%;background:#ffffffcc;border:3px solid var(--pinkB)}
 .dots i.ok{background:var(--mint);border-color:#fff}
 .dots i.now{border-color:var(--pink);transform:scale(1.15)}
 .card{background:#ffffffde;border-radius:28px;padding:16px 14px;box-shadow:0 12px 34px #0006;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -157,9 +158,9 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .ans.ok{color:var(--mint);border-color:var(--mint)}
 .msg{min-height:30px;margin:8px 0 2px;font-size:20px}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;direction:ltr}
-.pad button{font:700 27px Fredoka,sans-serif;height:clamp(46px,7vh,56px);border:0;border-radius:18px;background:#fff0f7;box-shadow:0 4px 0 #f5b8d6;cursor:pointer}
-.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #f5b8d6}
-.pad .go{background:var(--pink);color:#fff;box-shadow:0 4px 0 #c02a74;font:700 20px "Varela Round",sans-serif}
+.pad button{font:700 27px Fredoka,sans-serif;height:clamp(46px,7vh,56px);border:0;border-radius:18px;background:var(--pinkXL);box-shadow:0 4px 0 var(--pinkB);cursor:pointer}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pinkB)}
+.pad .go{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pinkD);font:700 20px "Varela Round",sans-serif}
 .pad .del{font-size:22px}
 .prize{text-align:center;font-size:14px;margin:10px auto 0;background:#ffffffd0;border-radius:999px;padding:4px 12px;width:fit-content;max-width:100%}
 @keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
@@ -230,9 +231,9 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <style>
 .mch{display:grid;gap:10px;justify-items:center;margin-top:6px}
 .ghost{border:0;background:#f1ecf7;border-radius:999px;padding:10px 20px;font-size:16px;cursor:pointer;min-height:44px}
-.memb{display:flex;align-items:center;gap:12px;width:100%;border:3px solid var(--pink);background:#ffe3f1;border-radius:20px;padding:10px 14px;cursor:pointer;font:700 19px Fredoka,"Varela Round",sans-serif;text-align:start;margin:6px 0 4px}
+.memb{display:flex;align-items:center;gap:12px;width:100%;border:3px solid var(--pink);background:var(--pinkL);border-radius:20px;padding:10px 14px;cursor:pointer;font:700 19px Fredoka,"Varela Round",sans-serif;text-align:start;margin:6px 0 4px}
 .memb .mini{display:grid;grid-template-columns:repeat(2,22px);gap:3px;flex:none}
-.memb .mini i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#ff6fb5,#e0338a)}
+.memb .mini i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--pinkG1),var(--pinkG2))}
 .memb .mini i:nth-child(2){background:#fff url(img/a3.webp) center/cover}
 .memb small{display:block;font:14px "Varela Round",sans-serif;opacity:.75}
 .meml{background:#f4f1f8;border-radius:16px;padding:10px 14px;font-size:15px;margin:6px 0 4px}
@@ -243,7 +244,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .mstat{position:absolute;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:2}
 .mstat span{background:var(--card);border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap}
 #board{position:absolute;display:grid;z-index:2}
-.mc{position:relative;border:0;padding:0;border-radius:var(--r);background:linear-gradient(135deg,#ff7dbd,#ff4fa3 55%,#e0338a);box-shadow:0 3px 0 #b8246e,0 4px 10px #0005;cursor:pointer;overflow:hidden}
+.mc{position:relative;border:0;padding:0;border-radius:var(--r);background:linear-gradient(135deg,var(--pinkG1),var(--pink) 55%,var(--pinkG2));box-shadow:0 3px 0 var(--pinkD),0 4px 10px #0005;cursor:pointer;overflow:hidden}
 .mc::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:#ffffffd0;font:700 var(--q)/1 Fredoka,sans-serif}
 .mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#fff8e6}
 .mc.up{background:#fff;box-shadow:0 3px 0 #d9d2e3,0 4px 10px #0004}.mc.up img{display:block}.mc.up::after{display:none}
@@ -324,7 +325,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 19 · 4.12</div>
+  <div class="sync" id="ver">גרסה 20 · 5.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -463,7 +464,10 @@ mv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();camT=c
 mc.addEventListener('keydown',e=>{if(mode!=='map')return;if(e.key==='Enter'||e.key===' ')startLevel();if(e.key==='ArrowUp')camT=clampC(camT-120);if(e.key==='ArrowDown')camT=clampC(camT+120)});
 
 // everything on the map is drawn on ONE screen-sized canvas: the map in thin perspective strips, then stations, animals and the player
-const COLS={done:'#20b26b',cur:'#ff4fa3',lock:'rgba(255,255,255,.84)'};
+let ACC='#ff4fa3';
+const COLS={done:'#20b26b',lock:'rgba(255,255,255,.84)'};
+// stations with a mini-game get their own colour: memory, bunny chase, bear escape, savanna gate
+const GAMEST={2:'#8b5cf6',4:'#f59e0b',10:'#d9480f',15:'#0ea5a4'};
 function proj(wx,wy,T){const cT=Math.cos(T),sT=Math.sin(T),xc=(wx-W/2)*S3,yc=(wy-camY-vh*.62)*S3,w=1-yc*sT/D3;
   return w<=.2?null:{X:VW/2+xc/w,Y:vh*.62+yc*cT/w,k:Math.max(.55,Math.min(1.25,1/w))}}
 function rr(x,y,w,h,r){mx.beginPath();mx.moveTo(x+r,y);mx.arcTo(x+w,y,x+w,y+h,r);mx.arcTo(x+w,y+h,x,y+h,r);mx.arcTo(x,y+h,x,y,r);mx.arcTo(x,y,x+w,y,r);mx.closePath()}
@@ -471,18 +475,18 @@ function drawStation(m,now){
   const {X,Y,k}=m.p,done=m.i<st.level,cur=m.i===st.level,pulse=cur&&!RM?1+.08*Math.sin(now/190):1,r=(cur?28:24)*k*pulse,cy=Y-12*k-r;
   mx.fillStyle='#fff';mx.fillRect(X-3*k,Y-14*k,6*k,14*k);
   mx.shadowColor='rgba(0,0,0,.35)';mx.shadowBlur=10*k;mx.shadowOffsetY=4*k;
-  mx.beginPath();mx.arc(X,cy,r,0,7);mx.fillStyle=done?COLS.done:cur?COLS.cur:COLS.lock;mx.fill();
+  const gc=GAMEST[m.i];mx.beginPath();mx.arc(X,cy,r,0,7);mx.fillStyle=cur?ACC:gc||(done?COLS.done:COLS.lock);mx.fill();
   mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
-  mx.lineWidth=4*k;mx.strokeStyle='#fff';mx.stroke();
+  mx.lineWidth=(cur&&gc?6:4)*k;mx.strokeStyle=cur&&gc?gc:'#fff';mx.stroke();
   if(cur&&!RM){const ph=(now%1600)/1600;mx.globalAlpha=.9*(1-ph)*ZA;mx.beginPath();mx.arc(X,cy,r*(1+ph*.9),0,7);mx.stroke();mx.globalAlpha=ZA}
-  mx.fillStyle=done||cur?'#fff':'#8d8699';mx.font=`700 ${Math.round((cur?25:21)*k)}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';mx.fillText(String(m.i),X,cy+1*k);
+  mx.fillStyle=done||cur||gc?'#fff':'#8d8699';mx.font=`700 ${Math.round((cur?25:21)*k)}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';mx.fillText(String(m.i),X,cy+1*k);
   if(done){const n=st.stars[m.i]||1;mx.font=`${Math.round(15*k)}px sans-serif`;mx.lineWidth=3*k;mx.strokeStyle='#7a5200';const t='★'.repeat(n);mx.strokeText(t,X,cy-r-7*k);mx.fillStyle='#ffc83d';mx.fillText(t,X,cy-r-7*k)}
   m.hit=[X,cy,r];if(cur){const v=Math.round(X)+','+Math.round(cy);if(mc.dataset.cur!==v)mc.dataset.cur=v}
 }
 function drawBig(m,now){const im=PIM[m.bk];if(!im.naturalWidth)return;const {X,Y,k}=m.p,w=m.sz*k,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.max(0,Math.sin(now/480+m.i))*4*k;
   mx.drawImage(im,X-w/2,Y-h-b,w,h)}
 function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-16-R;
-  mx.fillStyle='#ff4fa3';mx.beginPath();mx.moveTo(X-10,cy+R-4);mx.lineTo(X,Y-hopY-2);mx.lineTo(X+10,cy+R-4);mx.fill();
+  mx.fillStyle=ACC;mx.beginPath();mx.moveTo(X-10,cy+R-4);mx.lineTo(X,Y-hopY-2);mx.lineTo(X+10,cy+R-4);mx.fill();
   mx.shadowColor='rgba(0,0,0,.4)';mx.shadowBlur=14;mx.shadowOffsetY=6;mx.beginPath();mx.arc(X,cy,R,0,7);mx.fill();mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
   mx.save();mx.beginPath();mx.arc(X,cy,R-5,0,7);mx.clip();mx.fillStyle='#fff';mx.fill();if(AV.naturalWidth)mx.drawImage(AV,X-R+5,cy-R+5,2*R-10,2*R-10);mx.restore();
   ME.hit=[X,cy,R]}
@@ -563,13 +567,14 @@ function fxDraw(now){
    UI
    ========================================================= */
 let screen='';
-function show(id){screen=id;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
+function applyTheme(m){const b=m===true;document.documentElement.classList.toggle('boy',b);ACC=b?'#3d7bff':'#ff4fa3'}
+function show(id){screen=id;if(id!=='setup')applyTheme(st.male);for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
   $('badge').classList.toggle('on',id!=='setup'&&id!=='lvl'&&id!=='mem'&&id!=='run'&&id!=='seek');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'||id==='run'||id==='seek'?'hidden':'visible';badge()}
 function badge(){$('bAv').src=AIMG(st.av);$('bName').textContent=st.name;$('bInfo').textContent=`${st.ok} חיות · תחנה ${Math.min(st.level,LEVELS)}`}
 
 /* setup */
 let pick=-1,pickMale=null,manual=false;
-function setSex(m){pickMale=m;for(const b of document.querySelectorAll('.sex button'))b.setAttribute('aria-pressed',String(m!==null&&(b.dataset.m==='1')===m))}
+function setSex(m){pickMale=m;applyTheme(m);for(const b of document.querySelectorAll('.sex button'))b.setAttribute('aria-pressed',String(m!==null&&(b.dataset.m==='1')===m))}
 function openSetup(){
   mode='off';pick=st.av;manual=st.male!=null;$('name').value=st.name;setSex(st.male);
   $('avs').innerHTML=AVN.map((n,i)=>`<button data-i="${i}" aria-pressed="${i===pick}" aria-label="${n}"><img src="${AIMG(i)}" alt=""></button>`).join('');
@@ -959,7 +964,7 @@ function runFrame(now){
     rx.fillStyle='#5a3a1e';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,d=k*R*1.9;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.35-Math.sin(k*Math.PI)*22,R*.22*(1-k*.4),0,7);rx.fill()}}
   rx.save();if(G.state==='fall'&&G.kind!=='bears'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
   rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0-6,R*.9,R*.28,0,0,7);rx.fill()}
-  rx.fillStyle='#ff4fa3';rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
+  rx.fillStyle=ACC;rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
   rx.save();rx.beginPath();rx.arc(px,py,R-4,0,7);rx.clip();rx.fillStyle='#fff';rx.fill();if(AV.naturalWidth)rx.drawImage(AV,px-R+4,py-R+4,2*R-8,2*R-8);rx.restore();rx.restore();
   if(G.state==='fall'&&G.kind==='bears'){const k=(now-G.endT)/900;if(k<1){rx.fillStyle=`rgba(255,40,40,${.28*(1-k)})`;rx.fillRect(0,0,W,H)}}
   else if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);rx.fillStyle='rgba(70,45,20,.85)';rx.beginPath();rx.ellipse(px,y0-2,R*1.3*(.6+k*.6),R*.35,0,0,7);rx.fill()}
