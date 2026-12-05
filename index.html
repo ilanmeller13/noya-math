@@ -388,7 +388,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 24 · 5.12</div>
+  <div class="sync" id="ver">גרסה 25 · 5.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -1058,8 +1058,9 @@ function runFrame(now){
     rx.fillStyle=G.kind==='penguin'?'#d8efff':'#5a3a1e';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,d=k*R*1.9;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.35-Math.sin(k*Math.PI)*22,R*.22*(1-k*.4),0,7);rx.fill()}}
   rx.save();if(G.state==='fall'&&G.kind!=='bears'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
   rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0-6,R*.9,R*.28,0,0,7);rx.fill()}
-  rx.fillStyle=ACC;rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
-  rx.save();rx.beginPath();rx.arc(px,py,R-4,0,7);rx.clip();rx.fillStyle='#fff';rx.fill();if(AV.naturalWidth)rx.drawImage(AV,px-R+4,py-R+4,2*R-8,2*R-8);rx.restore();rx.restore();
+  if(G.kind==='penguin'&&animR('pslide')){const pw=R*2.6,ph=pw/animR('pslide');drawAnim(rx,'pslide',now,px,py+R+4,pw);rx.restore();drawAva(rx,px,py+R+4-ph-R*.35,R*.5,now,true)}
+  else{rx.fillStyle=ACC;rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
+  rx.save();rx.beginPath();rx.arc(px,py,R-4,0,7);rx.clip();rx.fillStyle='#fff';rx.fill();if(AV.naturalWidth)rx.drawImage(AV,px-R+4,py-R+4,2*R-8,2*R-8);rx.restore();rx.restore();}
   if(G.state==='fall'&&G.kind==='bears'){const k=(now-G.endT)/900;if(k<1){rx.fillStyle=`rgba(255,40,40,${.28*(1-k)})`;rx.fillRect(0,0,W,H)}}
   else if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);rx.fillStyle=G.kind==='penguin'?'rgba(15,55,105,.85)':'rgba(70,45,20,.85)';rx.beginPath();rx.ellipse(px,y0-2,R*1.3*(.6+k*.6),R*.35,0,0,7);rx.fill()}
 }
@@ -1119,10 +1120,12 @@ function pzPlay(id,lvl,ctx){if(id==='penguin')startRun(lvl,ctx,'penguin');else s
 
 
 /* ---------- sprite-strip animations (frames side by side in one webp) ---------- */
-const ANIM={bunny:{n:8,ms:70},bear:{n:8,ms:80},monkey:{n:8,ms:90},parrot:{n:8,ms:90}};
+const ANIM={bunny:{n:8,ms:70},bear:{n:8,ms:80},monkey:{n:8,ms:90},parrot:{n:8,ms:90},hippo:{n:8,ms:110},pslide:{n:8,ms:80}};
+for(const p of PRIZES)ANIM['w_'+p[0]]={n:8,ms:90};   // walking prize animals (parade + map pets)
 function animR(k){const im=seekImg('an_'+k);return im.naturalWidth?im.naturalWidth/ANIM[k].n/im.naturalHeight:0}  // frame width / height
 function drawAnim(c,k,t,x,y,w,flip){const a=ANIM[k],im=seekImg('an_'+k);if(!im.naturalWidth)return false;const fw=im.naturalWidth/a.n,fh=im.naturalHeight,h=w*fh/fw,f=RM?0:Math.floor(t/a.ms)%a.n;
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,f*fw,0,fw,fh,-w/2,-h,w,h);c.restore();return true}
+function drawAnimBox(c,k,t,x,y,w,h){const a=ANIM[k],im=seekImg('an_'+k);if(!im.naturalWidth)return false;const fw=im.naturalWidth/a.n,f=RM?0:Math.floor(t/a.ms)%a.n;c.drawImage(im,f*fw,0,fw,im.naturalHeight,x,y,w,h);return true}
 for(const k in ANIM)seekImg('an_'+k);
 
 /* ---------- coins ---------- */
@@ -1143,7 +1146,8 @@ function drawAva(c,x,y,R,now,noHat){
   c.fillStyle=frameFill(c,x,y,R,now);c.beginPath();c.arc(x,y,R,0,7);c.fill();c.shadowColor='transparent';c.shadowBlur=0;
   c.save();c.beginPath();c.arc(x,y,R-Math.max(4,R*.15),0,7);c.clip();c.fillStyle='#fff';c.fill();const r2=R-Math.max(4,R*.15);if(AV.naturalWidth)c.drawImage(AV,x-r2,y-r2,2*r2,2*r2);c.restore();
   const H=!noHat&&st.eq&&st.eq.hat;if(H){const im=seekImg(H);if(im.naturalWidth){const w=R*1.8,h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x+R*.12,y-R*.42);c.rotate(-.12);c.drawImage(im,-w/2,-h,w,h);c.restore()}}}
-function drawPet(c,x,ground,now){const P=st.eq&&st.eq.pet;if(!P)return;const im=seekImg(P);if(!im.naturalWidth)return;const w=46,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.abs(Math.sin(now/230))*6;
+function drawPet(c,x,ground,now){const P=st.eq&&st.eq.pet;if(!P)return;
+  const wk='w_'+P.slice(2);if(animR(wk)){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,ground,20,5,0,0,7);c.fill();drawAnim(c,wk,walk?now:0,x,ground-(walk||RM?0:Math.abs(Math.sin(now/400))*3),60);return}const im=seekImg(P);if(!im.naturalWidth)return;const w=46,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.abs(Math.sin(now/230))*6;
   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,ground,w*.35,w*.1,0,0,7);c.fill();c.drawImage(im,x-w/2,ground-h-b,w,h)}
 
 /* ---------- shop ---------- */
@@ -1275,7 +1279,7 @@ AG.feed={hearts:1,stars:[[8,16,26],[10,20,32],[12,24,38],[14,28,45]],coins:s=>s/
   draw(A,c,now){cover(c,A.bg,A.W,A.H,.25);
     c.setLineDash([10,8]);c.strokeStyle='rgba(255,80,80,.8)';c.lineWidth=3;c.beginPath();c.moveTo(10,A.line);c.lineTo(A.W-10,A.line);c.stroke();c.setLineDash([]);
     for(const cd of A.cards){let s=1,dx=0;if(cd.yum&&now-cd.yum<400)s=1+.12*Math.sin((now-cd.yum)/400*Math.PI);if(cd.no&&now-cd.no<400)dx=Math.sin((now-cd.no)/30)*7;
-      c.save();c.translate(cd.x+cd.w/2+dx,cd.y+cd.h/2);c.scale(s,s);c.fillStyle='rgba(255,255,255,.9)';rrect(c,-cd.w/2,-cd.h/2,cd.w,cd.h,16);c.fill();fit(c,SIM[cd.p.a],-cd.w/2+6,-cd.h/2+6,cd.w-12,cd.h-12);c.restore()}
+      c.save();c.translate(cd.x+cd.w/2+dx,cd.y+cd.h/2);c.scale(s,s*(1+(RM?0:.035*Math.sin(now/380+cd.x))));c.fillStyle='rgba(255,255,255,.9)';rrect(c,-cd.w/2,-cd.h/2,cd.w,cd.h,16);c.fill();fit(c,SIM[cd.p.a],-cd.w/2+6,-cd.h/2+6,cd.w-12,cd.h-12);c.restore()}
     const f=A.food;if(f){const im=SIM[f.p.f],sz=Math.min(96,A.W*.24);let x=A.W/2,y=A.top+60+(A.line-A.top-60-sz/2)*Math.pow(Math.min(1,f.k||0),1.15),a=1;
       if(f.done){const k=Math.min(1,(now-f.done)/300);if(f.to){x+=(f.to.x+f.to.w/2-x)*k;y+=(f.to.y+f.to.h/2-y)*k}a=1-k}
       c.globalAlpha=a;c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+sz*.45,sz*.35,sz*.1,0,0,7);c.fill();fit(c,im,x-sz/2,y-sz/2,sz,sz);c.globalAlpha=1}}};
@@ -1299,7 +1303,7 @@ AG.photo={hearts:1,stars:[[6,12,18],[7,14,22],[8,16,26],[9,18,30]],coins:s=>s/2,
     c.font='700 24px Fredoka,"Varela Round",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.5)';const tx=`${g('צלם','צלמי')}: ${ANM[A.target]}!`;c.strokeText(tx,A.W/2,A.top+62);c.fillStyle='#fff';c.fillText(tx,A.W/2,A.top+62);
     for(let i=0;i<A.spots.length;i++){const s=A.spots[i],p=A.pops.find(p=>p.i===i);
       if(p){const im=SIM[p.a];if(im&&im.naturalWidth){const k=(now-p.t0)/(p.d*1000),u=k<.18?k/.18:k>.82?Math.max(0,(1-k)/.18):1,h=s.w*.62*s.s,w=h*im.naturalWidth/im.naturalHeight,y=s.y-h*.15-u*h*.75;
-        c.save();c.beginPath();c.rect(s.x-s.w,s.y-h*1.6,s.w*2,h*1.6-s.w*.12*s.s);c.clip();c.drawImage(im,s.x-w/2,y-h*.4,w,h);c.restore();p.r=[s.x-w/2,y-h*.4,w,h*.9]}}
+        c.save();c.beginPath();c.rect(s.x-s.w,s.y-h*1.6,s.w*2,h*1.6-s.w*.12*s.s);c.clip();c.translate(s.x,y+h*.6);c.rotate(RM?0:Math.sin(now/260+i)*.08);c.drawImage(im,-w/2,-h,w,h);c.restore();p.r=[s.x-w/2,y-h*.4,w,h*.9]}}
       const b=SIM.pz_bush;if(b&&b.naturalWidth){const w=s.w*s.s,h=w*b.naturalHeight/b.naturalWidth;c.drawImage(b,s.x-w/2,s.y-h*.75,w,h)}}}};
 
 /* ===== 3. crossing the river (gate, station 30) ===== */
@@ -1335,7 +1339,7 @@ AG.river={hearts:1,stars:[[45,70,100],[60,90,130],[75,110,160],[95,140,200]],coi
         if(r===A.rows.length-1){c.font='700 18px "Varela Round",sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText('🌴 הג׳ונגל 🌴',A.W/2,y)}continue}
       if(w&&w.naturalWidth){const tw=A.rh*2;for(let x=-((now/40*R.dir)%tw+tw)%tw;x<A.W;x+=tw)c.drawImage(w,x,y-A.rh/2,tw,A.rh)}else{c.fillStyle='#1c7ed6';c.fillRect(0,y-A.rh/2,A.W,A.rh)}
       for(const it of R.items){const x=it.x*A.cw,wd=it.len*A.cw,im=SIM[it.k==='log'?'pz_log':'pz_hippo'];let a=1;if(it.k==='sink'){const s=Math.sin(now/900+it.ph);a=s<-.5?.15:s<.3?.45+.1*Math.sin(now/60):1;if(s<.3&&s>=-.5){c.fillStyle='rgba(255,255,255,.8)';for(let b=0;b<4;b++){const bx=x+wd*(.2+b*.2),by=y-((now/6+b*40)%(A.rh*.6));c.beginPath();c.arc(bx,by,3,0,7);c.fill()}}}
-        c.globalAlpha=a;c.save();c.translate(x+wd/2,y);if(R.dir<0)c.scale(-1,1);if(im&&im.naturalWidth)c.drawImage(im,-wd/2,-A.rh*.45,wd,A.rh*.9);else{c.fillStyle='#6b4f2a';c.fillRect(-wd/2,-A.rh*.35,wd,A.rh*.7)}c.restore();c.globalAlpha=1}}
+        c.globalAlpha=a;c.save();c.translate(x+wd/2,y);if(R.dir<0)c.scale(-1,1);if(it.k!=='log'&&drawAnimBox(c,'hippo',now+it.ph*400,-wd/2,-A.rh*.5,wd,A.rh));else if(im&&im.naturalWidth)c.drawImage(im,-wd/2,-A.rh*.45,wd,A.rh*.9);else{c.fillStyle='#6b4f2a';c.fillRect(-wd/2,-A.rh*.35,wd,A.rh*.7)}c.restore();c.globalAlpha=1}}
     const py=D.rowY(A,A.pr),px=A.cw*(A.px+.5),R=Math.min(26,A.cw*.38);
     if(A.dead){const k=Math.min(1,(now-A.dead)/600);c.strokeStyle=`rgba(255,255,255,${1-k})`;c.lineWidth=3;for(let i=0;i<3;i++){c.beginPath();c.ellipse(px,py,R*(.6+k*1.4+i*.35),R*(.25+k*.5+i*.12),0,0,7);c.stroke()}}
     else{const h=A.hop?Math.sin(Math.min(1,(now-A.hop.t)/160)*Math.PI)*14:0;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(px,py+R*.7,R*.8,R*.25,0,0,7);c.fill();drawAva(c,px,py-h,R,now)}}};
@@ -1379,7 +1383,7 @@ AG.parrot={hearts:1,stars:[[4,7,10],[5,8,12],[6,9,13],[7,10,15]],coins:s=>s*1.5,
     c.fillStyle='#fff';rrect(c,A.W/2+4,A.top+48,Math.min(170,A.W*.44),52,18);c.fill();c.font='700 19px "Varela Round",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#3b2470';
     c.fillText(A.mode==='input'?`תורך! (${A.ii}/${A.seq.length})`:A.mode==='show'?'תקשיבו...':'מוכנים?',A.W/2+4+Math.min(170,A.W*.44)/2,A.top+74);
     for(const p of A.pads){const lit=A.lit&&A.lit.p===p&&now-A.lit.t<A.lit.d;c.save();if(lit){c.shadowColor=p.c;c.shadowBlur=30}c.fillStyle=lit?p.c:p.c+'99';rrect(c,p.x,p.y,p.w,p.h,22);c.fill();c.restore();
-      c.save();c.globalAlpha=lit?1:.85;const s=lit?1.08:1;fit(c,SIM[p.im],p.x+p.w*(1-.7*s)/2,p.y+p.h*(1-.7*s)/2,p.w*.7*s,p.h*.7*s);c.restore()}}};
+      c.save();c.globalAlpha=lit?1:.85;const s=lit?1.08:1;fit(c,SIM[p.im],p.x+p.w*(1-.7*s)/2,p.y+p.h*(1-.7*s)/2+(RM?0:Math.sin(now/300+p.f)*3),p.w*.7*s,p.h*.7*s);c.restore()}}};
 
 /* ===== 6. jungle maze (gate, station 45) ===== */
 AG.maze={hearts:0,stars:[[40,70,110],[70,110,170],[110,170,250],[160,240,360]],coins:(s,l)=>14+l*6,result:A=>Math.round((A.tEnd-A.ts)/1000),
@@ -1447,7 +1451,7 @@ AG.parade={hearts:0,stars:[[10,18,28],[10,18,28],[9,16,25],[8,14,22]],coins:s=>s
     if(A.opts[i]===A.x[3]){arcGood(1,x,y-20);A.par.push({im:'p_'+choose(PRIZES)[0],x:A.W+40,ph:Math.random()*6});A.ok=(A.ok||0)+1}
     else{A.combo=0;A.ts-=3000;A.flash=now;tone([250]);arcPop('-3 שניות',x,y-20,'#ff8787')}AG.parade.q(A)},
   draw(A,c,now){cover(c,A.bg,A.W,A.H,.35);const gy=A.top+190;c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,gy-4,A.W,8);
-    for(const p of A.par){const im=SIM[p.im];if(im&&im.naturalWidth&&p.x>-60)fit(c,im,p.x-28,gy-58-Math.abs(Math.sin(now/180+p.ph))*10,56,56)}
+    for(const p of A.par){if(p.x<-60)continue;const wk='w_'+p.im.slice(2);if(animR(wk)){drawAnim(c,wk,now+p.ph*300,p.x,gy+4,66,true);continue}const im=SIM[p.im];if(im&&im.naturalWidth&&p.x>-60)fit(c,im,p.x-28,gy-58-Math.abs(Math.sin(now/180+p.ph))*10,56,56)}
     c.font='700 44px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.5)';const q=`${A.x[0]} ${A.x[1]} ${A.x[2]} = ?`;
     c.save();c.direction='ltr';c.strokeText(q,A.W/2,gy+90);c.fillStyle='#fff';c.fillText(q,A.W/2,gy+90);c.restore();
     A.btn.forEach((b,i)=>{c.fillStyle='#fff';rrect(c,b[0],b[1],b[2],b[3],20);c.fill();c.fillStyle=ACC;rrect(c,b[0],b[1]+b[3]-6,b[2],6,3);c.fill();c.fillStyle='#3b2470';c.font='700 32px Fredoka,sans-serif';c.fillText(String(A.opts[i]),b[0]+b[2]/2,b[1]+b[3]/2)})}};
