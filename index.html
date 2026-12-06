@@ -465,7 +465,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 32 · 6.12</div>
+  <div class="sync" id="ver">גרסה 33 · 6.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -1434,14 +1434,15 @@ AG.river={hearts:1,stars:[[45,70,100],[60,90,130],[75,110,160],[95,140,200]],coi
 /* ===== 4. the monkey and the bananas (station 35) ===== */
 AG.banana={hearts:1,stars:[[20,45,80],[25,55,100],[30,65,120],[35,75,140]],coins:s=>s/4,
   hint:()=>`${g('הזז','הזיזי')} את הסל עם האצבע. ${g('תפוס','תפסי')} בננות ו${g('התחמק','התחמקי')} מקוקוסים!`,
-  init(A){A.items=[];A.next=0;A.bx=A.W/2;A.tx=A.W/2;A.mx=A.W/2;for(const f of ['seek_banana','pz_coconut','pz_gbanana','pz_basket','pz_monkey'])seekImg(f);A.bg=seekImg('st3')},
+  init(A){A.items=[];A.pile=[];A.drop=[];A.next=0;A.bx=A.W/2;A.tx=A.W/2;A.mx=A.W/2;for(const f of ['seek_banana','pz_coconut','pz_gbanana','pz_basket','pz_monkey'])seekImg(f);A.bg=seekImg('st3')},
   step(A,dt,now){const e=(now-A.ts)/1000,L=A.lvl-1,pm=A.mx;A.mx=A.W/2+Math.sin(now/900)*A.W*.36+Math.sin(now/370)*A.W*.06;A.bx+=(A.tx-A.bx)*Math.min(1,dt*14);A.mdir=A.mx-pm;
     if(now>A.next){const cp=Math.min(.5,[.18,.24,.3,.36][L]+e*.0025),r=Math.random(),k=r<cp?'c':r<cp+.07?'g':'b';A.items.push({k,x:A.mx,y:A.top+70,vy:(150+e*3.2)*[1,1.12,1.25,1.4][L],vx:(Math.random()-.5)*60,rot:Math.random()*6,vr:(Math.random()-.5)*5});
       A.next=now+Math.max(260,[950,820,700,600][L]-e*7)}
     const by=A.H-70,bw=Math.min(130,A.W*.32);
     for(const it of A.items){it.y+=it.vy*dt;it.x+=it.vx*dt;it.rot+=it.vr*dt;if(it.x<20||it.x>A.W-20)it.vx*=-1;
-      if(!it.gone&&it.y>by-28&&it.y<by+10&&Math.abs(it.x-A.bx)<bw/2){it.gone=1;if(it.k==='c'){A.shake=now;arcHit(it.x,by-30)}else{arcGood(it.k==='g'?5:1,it.x,by-40);if(it.k==='g'){A.wflash=now;tone([1047,1319])}}}
+      if(!it.gone&&it.y>by-28&&it.y<by+10&&Math.abs(it.x-A.bx)<bw/2){it.gone=1;if(it.k==='c'){A.shake=now;arcHit(it.x,by-30);for(let q=0;q<2&&A.pile.length;q++){const p=A.pile.pop();A.drop.push({x:A.bx+(Math.random()-.5)*40,y:by-40,vx:(Math.random()-.5)*220,vy:-260,r:p.r,vr:(Math.random()-.5)*9,g:p.g})}}else{if(A.pile.length<14)A.pile.push({g:it.k==='g',r:(Math.random()-.5)*1.1,t:now,x0:it.x-A.bx,y0:it.y});arcGood(it.k==='g'?5:1,it.x,by-40);if(it.k==='g'){A.wflash=now;tone([1047,1319])}}}
       else if(!it.gone&&it.y>A.H+30){it.gone=1;if(it.k!=='c'&&A.combo){A.combo=0;arcPop('אוי!',it.x,A.H-110,'#ffa8a8')}}}
+    for(const d of A.drop){d.vy+=900*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.r+=d.vr*dt}A.drop=A.drop.filter(d=>d.y<A.H+60);
     A.items=A.items.filter(i=>!i.gone)},
   down(A,x){A.tx=x},move(A,x){A.tx=x},
   draw(A,c,now){cover(c,A.bg,A.W,A.H,.18);const sh=A.shake&&now-A.shake<300?Math.sin(now/20)*6:0;c.save();c.translate(sh,0);
@@ -1449,6 +1450,11 @@ AG.banana={hearts:1,stars:[[20,45,80],[25,55,100],[30,65,120],[35,75,140]],coins
     for(const it of A.items){const im=SIM[it.k==='c'?'pz_coconut':it.k==='g'?'pz_gbanana':'seek_banana'],s=it.k==='g'?62:54;c.save();c.translate(it.x,it.y);c.rotate(it.rot);if(it.k==='g'){c.shadowColor='#ffd43b';c.shadowBlur=22}fit(c,im,-s/2,-s/2,s,s);c.restore()}
     const b=SIM.pz_basket,bw=Math.min(130,A.W*.32),by=A.H-70;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(A.bx,by+30,bw*.45,10,0,0,7);c.fill();
     if(b&&b.naturalWidth){const h=bw*b.naturalHeight/b.naturalWidth;c.drawImage(b,A.bx-bw/2,by-h*.55,bw,h)}else{c.fillStyle='#a0522d';rrect(c,A.bx-bw/2,by-20,bw,50,12);c.fill()}
+    // the catch piles up inside the basket and travels with it
+    const PS=[[0,0],[1,0],[-1,0],[2,0],[-2,0],[.5,1],[-.5,1],[1.5,1],[-1.5,1],[0,2],[1,2],[-1,2],[.5,3],[-.5,3]],bh=b&&b.naturalWidth?bw*b.naturalHeight/b.naturalWidth:50,ptop=by-bh*.55+bh*.2,ps=bw*.32;
+    A.pile.forEach((p,i)=>{const q=PS[i],tx=A.bx+q[0]*bw*.16,ty=ptop-q[1]*ps*.38,k=Math.min(1,(now-p.t)/180),x=A.bx+p.x0+(tx-A.bx-p.x0)*k,y=p.y0+(ty-p.y0)*k;
+      c.save();c.translate(x,y);c.rotate(p.r);if(p.g){c.shadowColor='#ffd43b';c.shadowBlur=14}fit(c,SIM[p.g?'pz_gbanana':'seek_banana'],-ps/2,-ps/2,ps,ps);c.restore()});
+    for(const d of A.drop){c.save();c.translate(d.x,d.y);c.rotate(d.r);fit(c,SIM[d.g?'pz_gbanana':'seek_banana'],-ps/2,-ps/2,ps,ps);c.restore()}
     c.restore()}};
 
 /* ===== 5. the parrot remembers (station 40) ===== */
