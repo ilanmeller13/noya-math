@@ -201,7 +201,8 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .box .hero{width:140px;height:140px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px #0004)}
 .stars{font-size:40px;letter-spacing:6px;margin:4px 0 10px;color:var(--gold)}
 .coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:14px 0}
-.coll div{background:#f0fbf4;border-radius:18px;padding:8px 4px;font-size:13px}
+.coll div{background:#f0fbf4;border-radius:18px;padding:8px 4px;font-size:13px;position:relative;cursor:pointer}
+.coll .rxc{position:absolute;left:50%;top:-24px;width:130px;height:120px;margin-left:-65px;pointer-events:none;z-index:2}
 .coll img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto}
 .coll .no img{filter:brightness(0);opacity:.18}
 .coll b{display:block;font-size:15px}
@@ -464,7 +465,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 31 · 6.12</div>
+  <div class="sync" id="ver">גרסה 32 · 6.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -598,7 +599,7 @@ addEventListener('pointermove',e=>{
   if(!drag)return;const dy=e.clientY-drag.ly;drag.ly=e.clientY;drag.m+=Math.abs(dy)+Math.abs(e.clientX-drag.x)*.02;
   camT=clampC(camT-dy*1.25);camY=clampC(camY-dy*1.25);vel=-dy*1.25;fxShift(dy*1.25)});
 addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<9,x=drag.x,y=drag.y;drag=null;
-  if(tap){vel=0;if(petTap(x,y))return;if(hitPlay(x,y))startLevel()}});
+  if(tap){vel=0;if(petTap(x,y))return;if(hitPlay(x,y)){startLevel();return}bigTap(x,y)}});
 addEventListener('pointercancel',()=>{drag=null});
 mv.addEventListener('wheel',e=>{if(mode!=='map')return;e.preventDefault();camT=clampC(camT+e.deltaY*.9)},{passive:false});
 mc.addEventListener('keydown',e=>{if(mode!=='map')return;if(e.key==='Enter'||e.key===' ')startLevel();if(e.key==='ArrowUp')camT=clampC(camT-120);if(e.key==='ArrowDown')camT=clampC(camT+120)});
@@ -624,6 +625,7 @@ function drawStation(m,now){
   m.hit=[X,cy,r];if(cur){const v=Math.round(X)+','+Math.round(cy);if(mc.dataset.cur!==v)mc.dataset.cur=v}
 }
 function drawBig(m,now){const im=PIM[m.bk];if(!im.naturalWidth)return;const {X,Y,k}=m.p,w=m.sz*k,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.max(0,Math.sin(now/480+m.i))*4*k;
+  m.hit=[X,Y-h/2,Math.max(w,h)*.6];const rt=RXT['b'+m.i];if(rt){if(drawReact(mx,m.bk,now-rt,X,Y,w*1.2,Math.max(h,w)*1.2))return;delete RXT['b'+m.i]}
   mx.drawImage(im,X-w/2,Y-h-b,w,h)}
 function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-16-R;
   mx.fillStyle=ACC;mx.beginPath();mx.moveTo(X-10,cy+R-4);mx.lineTo(X,Y-hopY-2);mx.lineTo(X+10,cy+R-4);mx.fill();
@@ -1155,7 +1157,7 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 /* collection */
 function openColl(){
   $('cName').textContent=st.name;$('cSum').innerHTML=coinify(`🪙 ${st.coins||0} מטבעות · ${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:''));
-  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
+  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
   $('cMem').innerHTML=(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
@@ -1229,6 +1231,7 @@ function drawAva(c,x,y,R,now,noHat){
   const H=!noHat&&st.eq&&st.eq.hat;if(H){const im=seekImg(H);if(im.naturalWidth){const w=R*1.8,h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x+R*.12,y-R*.42);c.rotate(-.12);c.drawImage(im,-w/2,-h,w,h);c.restore()}}}
 function drawPet(c,x,ground,now){const P=st.eq&&st.eq.pet;if(!P)return;
   PETHIT=[x,ground-28,40];const hun=petHungry();if(hun&&!walk){c.fillStyle='#fff';c.beginPath();c.arc(x+20,ground-78,17,0,7);c.fill();c.beginPath();c.arc(x+6,ground-56,5,0,7);c.fill();c.font='20px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🍖',x+20,ground-77)}
+  const pi=PRIZES.findIndex(p=>'p_'+p[0]===P);if(RXT.pet&&pi>=0){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,ground,20,5,0,0,7);c.fill();if(drawReact(c,pi,now-RXT.pet,x,ground,66,66))return;delete RXT.pet}
   const wk='w_'+P.slice(2);if(animR(wk)){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,ground,20,5,0,0,7);c.fill();drawAnim(c,wk,walk?now:0,x,ground-(walk||RM||hun?0:Math.abs(Math.sin(now/400))*3),60);return}const im=seekImg(P);if(!im.naturalWidth)return;const w=46,h=w*im.naturalHeight/im.naturalWidth,b=RM?0:Math.abs(Math.sin(now/230))*6;
   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,ground,w*.35,w*.1,0,0,7);c.fill();c.drawImage(im,x-w/2,ground-h-b,w,h)}
 
@@ -1562,7 +1565,7 @@ $('dipClose').addEventListener('click',()=>$('dipOv').classList.remove('on'));
 
 AG.penguin={stars:[[4,8,11],[5,10,15],[7,13,19],[9,17,24]],coins:s=>s*1.3};
 
-window.ZM={get A(){return AQ},get R(){return RG},get st(){return st},AG,ac,get PET(){return PETHIT},get PROF(){return PROF},get ZS(){return ZS},get zc(){return zc}};
+window.ZM={get A(){return AQ},get R(){return RG},get st(){return st},AG,ac,get PET(){return PETHIT},get PROF(){return PROF},get ZS(){return ZS},get zc(){return zc},get MK(){return MK},get RXT(){return RXT}};
 let streak=0;
 function showStreak(){const e=$('pStreak');e.hidden=streak<2;e.textContent=`🔥 ${streak}`}
 if(st&&st.coins==null)st.coins=st.ok;
@@ -1689,7 +1692,7 @@ $('whlClose').addEventListener('click',()=>{if(!wBusy)$('whlOv').classList.remov
 let PETHIT=null;
 function petHungry(){return !!(st.eq&&st.eq.pet&&st.petFed!==todayKey())}
 function petTap(x,y){if(!PETHIT||Math.hypot(x-PETHIT[0],y-PETHIT[1])>PETHIT[2])return false;
-  if(!petHungry()){coinPop('❤️');tone([880]);return true}const y0=new Date(Date.now()-864e5).toDateString();
+  if(!petHungry()){const pi=PRIZES.findIndex(p=>'p_'+p[0]===st.eq.pet);if(pi>=0)reactGo('pet',pi);else{coinPop('❤️');tone([880])}return true}const y0=new Date(Date.now()-864e5).toDateString();
   st.petStreak=st.petFed===y0?(st.petStreak||0)+1:1;st.petFed=todayKey();const c=Math.min(5,st.coins||0);st.coins-=c;coinPop(`יאמי! ❤️ ${c?`(-${c} 🪙)`:''}`);tone([660,880,1047]);mis('feed',1);
   if(st.petStreak>1)toast(`🍖 ${st.petStreak} ימים ברצף ${g('האכלת','האכלת')} את ${cardName(st.eq.pet)}!`);save();badge();achCheck();return true}
 
@@ -1774,6 +1777,27 @@ $('zbG').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b
   st.coins-=d.p;st.zoo.s[zslot]=d.id;save();badge();zooCoins();$('zbOv').classList.remove('on');tone([523,659,784,1047]);party(`${d.n} ${g('בנית','בנית')}! 🏗️`);achCheck();save()});
 $('zbClose').addEventListener('click',()=>$('zbOv').classList.remove('on'));
 $('zooBack').addEventListener('click',()=>{ZOO=null;openMap()});
+
+/* ---------- tap an animal: each one has its own move ---------- */
+const RX=[{e:'🍊',snd:[392,523,659,523],fx:'none'},{e:'✨',snd:[784,988,1175,1568],fx:'pulse'},{e:'🦴',snd:[523,440,523,440],fx:'hop'},{e:'💕',snd:[659,784,659],fx:'none'},
+  {e:'💥',snd:[196,165,147],fx:'shake'},{e:'🎋',snd:[330,392,494,392],fx:'none'},{e:'🥕',snd:[880,1175,1319],fx:'twist'},{e:'❄️',snd:[988,880,988,1175],fx:'hop'},
+  {e:'🍂',snd:[587,698,880,1047],fx:'none'},{e:'💚',snd:[523,659,784,659],fx:'hop'}];
+for(const p of PRIZES)ANIM['r_'+p[0]]={n:10,ms:95};
+const RXT={};
+function drawReact(c,i,el,x,y,w,h){const k=PRIZES[i][0],R=RX[i],D=1150;if(el>D||el<0)return false;const a=ANIM['r_'+k],im=seekImg('an_r_'+k),u=el/D;
+  let rot=0,sx=1,sy=1,dx=0,dy=0;const fx=RM?'none':R.fx;
+  if(fx==='hop')dy=-Math.sin(Math.min(1,u*1.5)*Math.PI)*h*.18;if(fx==='pulse'){sx=sy=1+.14*Math.sin(u*Math.PI)}if(fx==='shake')dx=Math.sin(el/28)*7*(1-u);
+  if(fx==='roll')rot=u<.75?u/.75*Math.PI*2:0;if(fx==='twist')rot=Math.sin(u*Math.PI*2)*.4;if(fx==='flip')sx=Math.cos(u*Math.PI*4);if(fx==='spin')sx=Math.cos(u*Math.PI*2);
+  c.save();c.translate(x+dx,y+dy-h/2);c.rotate(rot);c.scale(sx,sy);c.translate(0,h/2);
+  if(im.naturalWidth){const fw=im.naturalWidth/a.n,fh=im.naturalHeight,f=Math.min(a.n-1,Math.floor(el/a.ms)),s=Math.min(w/fw,h/fh);c.drawImage(im,f*fw,0,fw,fh,-fw*s/2,-fh*s,fw*s,fh*s)}
+  else{const s0=PIM[i];if(s0&&s0.naturalWidth){const s=Math.min(w/s0.naturalWidth,h/s0.naturalHeight);c.drawImage(s0,-s0.naturalWidth*s/2,-s0.naturalHeight*s,s0.naturalWidth*s,s0.naturalHeight*s)}}
+  c.restore();c.font=`${Math.round(Math.max(16,w*.22))}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.globalAlpha=Math.max(0,1-u);
+  for(let j=0;j<3;j++){const ang=-Math.PI/2+(j-1)*.75;c.fillText(R.e,x+Math.cos(ang)*w*.55*u,y-h*.65+Math.sin(ang)*h*.45*u)}c.globalAlpha=1;return true}
+function reactGo(key,i){RXT[key]=performance.now();tone(RX[i].snd);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}
+function bigTap(x,y){const m=MK.find(m=>m.t==='big'&&m.hit&&Math.hypot(x-m.hit[0],y-m.hit[1])<m.hit[2]);if(!m)return false;reactGo('b'+m.i,m.bk);return true}
+$('coll').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no')||t.querySelector('canvas'))return;const i=+t.dataset.i,img=t.querySelector('img'),c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);
+  c.className='rxc';c.width=130*d;c.height=120*d;t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo('c'+i,i);
+  (function fr(){const el=performance.now()-RXT['c'+i];x.clearRect(0,0,130,120);if(drawReact(x,i,el,65,104,80,80))requestAnimationFrame(fr);else{c.remove();img.style.visibility=''}})()});
 
 /* ---------- hooks from the game ---------- */
 function fxCorrect(){addXp(10);eggAdd(1);addPts(1);const D=dayState();D.ans++;mis('ans',1);mis('streak',streak,true);
