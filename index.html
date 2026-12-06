@@ -270,7 +270,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .rbar{position:absolute;left:16px;right:16px;height:12px;border-radius:99px;background:#ffffff70;z-index:2;overflow:hidden}
 .rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#9be15d);border-radius:99px}
 .hearts{position:absolute;left:0;right:0;text-align:center;z-index:2;font-size:30px;letter-spacing:6px;line-height:1;text-shadow:0 2px 4px #0008}
-.hearts b{color:#ff4f7a}.hearts i{color:#ffffff60;font-style:normal}
+.hearts b{color:#ff4f7a}.hearts i{opacity:.55;font-style:normal}
 .hearts .lose{display:inline-block;animation:lose .6s}
 @keyframes lose{40%{transform:scale(1.6)}}
 .rmsg{position:absolute;left:0;right:0;top:36%;text-align:center;font:700 clamp(30px,10vw,56px) Fredoka,"Varela Round",sans-serif;color:#fff;text-shadow:0 4px 0 #7a4a28,0 0 18px #000a;z-index:3;pointer-events:none;padding:0 16px}
@@ -331,7 +331,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 #arcc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 .ahud{position:absolute;left:6px;right:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;z-index:3;pointer-events:none;direction:rtl}
 .ahud span{background:#ffffffe8;border-radius:999px;padding:3px 10px;font:700 15px Fredoka,"Varela Round",sans-serif;box-shadow:0 3px 10px #0004;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.ahud .ah b{color:#ff4f7a}.ahud .ah i{color:#0003;font-style:normal}
+.ahud .ah b{color:#ff4f7a}.ahud .ah i{opacity:.5;font-style:normal}.ahud .ah .lose{display:inline-block;animation:lose .6s}
 .ahud .acb{background:#ff922b;color:#fff}
 .ahud .at img{height:26px}
 .cpop{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:40;font:700 26px Fredoka,"Varela Round",sans-serif;color:#ffd43b;text-shadow:0 2px 0 #b07800,0 0 12px #0008;pointer-events:none;animation:cpop 1.3s forwards;white-space:nowrap}
@@ -464,7 +464,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 30 · 6.12</div>
+  <div class="sync" id="ver">גרסה 31 · 6.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -950,7 +950,7 @@ const rc=$('runc'),rx=rc.getContext('2d'),RIM={};let RG=null,rdpr=1;
 function runImgs(){if(RIM.ice)return;for(const [k,f] of [['ice','pz_icebg'],['hole','pz_hole'],['fish','pz_fish'],['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
 function runSize(){rdpr=Math.min(devicePixelRatio||1,2);rc.width=Math.round(innerWidth*rdpr);rc.height=Math.round(innerHeight*rdpr);
   const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px';$('hearts').style.top=(t+30)+'px'}
-function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>♥</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>♥</i>`).join('')+(RG.kind==='penguin'?`<span class="fishc">🐟 ${RG.score}</span>`:'')}
+function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>❤️</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>🤍</i>`).join('')+(RG.kind==='penguin'?`<span class="fishc">🐟 ${RG.score}</span>`:'')}
 addEventListener('resize',()=>{if(screen==='run')runSize()});
 function startRun(lvl,ctx,kind='bunny'){
   runImgs();const L=RUNL[lvl-1],N=L.n,ln=L.ln,c0=Math.floor((ln-1)/2),P=[c0];
@@ -1288,7 +1288,7 @@ function startArc(id,lvl,ctx){const D=AG[id],P=pzP(id),now=performance.now();
   $('arcT').textContent=P.n;$('arcOv').classList.remove('on');mode='off';show('arc');D.init(AQ,now);arcSize();AQ._h='';arcHud();
   $('amsg').innerHTML=`3<small>${D.hint()}</small>`;tone([440]);requestAnimationFrame(arcFrame)}
 function arcHud(){const A=AQ;let h=`<span>${A.D.hudScore?A.D.hudScore(A):'⭐ '+A.score}</span>`;
-  if(A.D.hearts)h+=`<span class="ah">${[0,1,2].map(i=>i<A.hearts?'<b>♥</b>':'<i>♥</i>').join('')}</span>`;
+  if(A.D.hearts){const nl=A.flash&&performance.now()-A.flash<650;h+=`<span class="ah">${[0,1,2].map(i=>i<A.hearts?'<b>❤️</b>':`<i${nl&&i===A.hearts?' class="lose"':''}>🤍</i>`).join('')}</span>`}
   if(A.combo>=3)h+=`<span class="acb">🔥 x${1+Math.floor(A.combo/5)} · ${A.combo}</span>`;
   if(A.D.hudExtra)h+=A.D.hudExtra(A);
   if(h!==A._h){A._h=h;$('ahud').innerHTML=h;hudFit()}}
