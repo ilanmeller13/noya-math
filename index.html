@@ -464,7 +464,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 29 · 6.12</div>
+  <div class="sync" id="ver">גרסה 30 · 6.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -1374,7 +1374,7 @@ AG.photo={hearts:1,stars:[[6,12,18],[7,14,22],[8,16,26],[9,18,30]],coins:s=>s/2,
   hint:()=>`${g('צלם','צלמי')} רק את החיה שמבקשים! ${g('לחץ','לחצי')} עליה כשהיא מציצה`,
   init(A,now){A.pool=shuf(Object.keys(ANM)).slice(0,[4,6,8,10][A.lvl-1]);for(const a of A.pool)seekImg(a);seekImg('pz_bush');A.bg=seekImg('st2');
     A.show=[1.9,1.5,1.2,.95][A.lvl-1];A.dur=60;A.pops=[];A.target=choose(A.pool);A.next=0},
-  layout(A){const cols=3,rows=3,y0=A.top+120,y1=A.H-30,rh=(y1-y0)/rows,cw=A.W/cols;A.spots=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)A.spots.push({x:cw*c+cw/2+(r%2?cw*.12:-cw*.05),y:y0+rh*(r+1)-8,w:cw*.95,s:.75+r*.13})},
+  layout(A){const cols=3,rows=3,y0=A.top+105,y1=A.H-14,rh=(y1-y0)/rows,cw=A.W/cols;A.rh=rh;A.spots=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)A.spots.push({x:cw*c+cw/2+(r%2?cw*.07:-cw*.04),y:y0+rh*(r+1)-4,w:cw*1.15,s:.88+r*.08})},
   hudExtra:A=>`<span class="at">📷 <img src="${IMG(A.target)}" alt=""> ${ANM[A.target]}</span><span>⏱ ${Math.max(0,Math.ceil(A.dur-(A.state==='play'?(performance.now()-A.ts)/1000:0)))}</span>`,
   step(A,dt,now){if((now-A.ts)/1000>=A.dur){arcEnd(true);return}
     A.pops=A.pops.filter(p=>now-p.t0<p.d*1000+250);
@@ -1386,7 +1386,7 @@ AG.photo={hearts:1,stars:[[6,12,18],[7,14,22],[8,16,26],[9,18,30]],coins:s=>s/2,
   draw(A,c,now){cover(c,A.bg,A.W,A.H,.12);
     c.font='700 24px Fredoka,"Varela Round",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.5)';const tx=`${g('צלם','צלמי')}: ${ANM[A.target]}!`;c.strokeText(tx,A.W/2,A.top+62);c.fillStyle='#fff';c.fillText(tx,A.W/2,A.top+62);
     for(let i=0;i<A.spots.length;i++){const s=A.spots[i],p=A.pops.find(p=>p.i===i);
-      if(p){const im=SIM[p.a];if(im&&im.naturalWidth){const k=(now-p.t0)/(p.d*1000),u=k<.18?k/.18:k>.82?Math.max(0,(1-k)/.18):1,h=s.w*.62*s.s,w=h*im.naturalWidth/im.naturalHeight,y=s.y-h*.15-u*h*.75;
+      if(p){const im=SIM[p.a];if(im&&im.naturalWidth){const k=(now-p.t0)/(p.d*1000),u=k<.18?k/.18:k>.82?Math.max(0,(1-k)/.18):1,h=Math.min(s.w*.92,A.rh*1.2)*s.s,w=h*im.naturalWidth/im.naturalHeight,y=s.y-h*.15-u*h*.75;
         c.save();c.beginPath();c.rect(s.x-s.w,s.y-h*1.6,s.w*2,h*1.6-s.w*.12*s.s);c.clip();c.translate(s.x,y+h*.6);c.rotate(RM?0:Math.sin(now/260+i)*.08);c.drawImage(im,-w/2,-h,w,h);c.restore();p.r=[s.x-w/2,y-h*.4,w,h*.9]}}
       const b=SIM.pz_bush;if(b&&b.naturalWidth){const w=s.w*s.s,h=w*b.naturalHeight/b.naturalWidth;c.drawImage(b,s.x-w/2,s.y-h*.75,w,h)}}}};
 
