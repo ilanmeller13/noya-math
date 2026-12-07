@@ -25,9 +25,24 @@
   - In the collection, an animal already collected gets a "3D 🔄" button that opens `rotOv`: it spins on its own until touched, then drags with a finger. `ROT3D` lists the animals that have a strip.
   - The GLBs are not in the repo (26–75MB); download them again with `meshy download --resource image-to-3d --task-id …`.
 
+## Version 37 (7.12)
+- **Bunny chase, Subway Surfers style:** `drawChase()` draws `kind==='bunny'` only; the bears and the penguin keep the old `runFrame` engine.
+  - Camera behind the runner, which follows the lane partially and tilts when switching lanes. Sky with clouds and hills, a far tree line, a mud path with scrolling bands between grass banks, trees and bushes passing on the sides, mud kicks and speed streaks.
+  - Runner: a boy (`ch_boy`) or a girl (`ch_girl`) according to `st.male`. Each is a 16-frame strip rendered from behind out of Meshy's rigged running animation.
+  - Bunny (`ch_bunny`, 3 frames: straight / turning) with squash-and-stretch hops. Also `ch_rock`, `ch_tree` and `ch_bush` (2 variations each).
+  - The game mechanics (lanes, stones, hearts, levels) are unchanged.
+- **The garden "הגן שלי" was removed:** the button, the screen, the build overlay, the `zoo8` achievement and the `zd_*` and `zoo_bg` images. `st.zoo` stays in old saves and is harmless.
+- **The bubble at the bottom of the map was removed** (`mapnote` / `note()`): you open a station by tapping its number, which already went through `hitPlay` → `startLevel`. The hint at the bottom now says so.
+- **Egg:** `img/egg.webp` is a new Meshy 3D render. Hatching is now 16 taps (`EGGT`) instead of a button.
+  - Every 2nd tap draws one more crack on the `eggCr` canvas (8 cracks, deterministic per `st.eggs`), and the 16th tap runs `eggHatch()`.
+  - A progress bar fills as you tap. Tapping the background closes it mid-way.
+- **Meshy, 239 credits:** 3 text-to-image references (boy, girl, tree), 7 image-to-3d (boy, girl, tree, bunny, stone, bush, egg), 2 remesh and 2 rigging.
+  - The task ids are in Claude's working folder, not in the repo, and the GLBs are not in the repo either.
+  - The kids were rigged after remesh; `running_glb_url` comes with the rigging.
+
 ## Open ideas (not approved; ask first)
-- The narrator only reads the main station exercises, not the mini-games.
-- 3D for the land animals too (another ~30 credits each).
+- The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
+- 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
 
 ## Rules from Ilan
 - Ask before adding anything new or spending credits.
