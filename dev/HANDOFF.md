@@ -62,6 +62,11 @@
   - The badge (`#bAv`) shows it with an idle bounce.
   - The `a*` portraits are still used on the avatar-picker screen and in the certificate.
 
+- **v43, the map clouds:** 3D cartoon clouds drawn in code.
+  - Each cloud is built in `cloudSprite()` and cached in `CLC`: a white→lavender body with a flat bottom, soft light on every puff, and a pink blush.
+  - A rainbow rises from behind every cloud, with twinkling stars around it (`sparkle`). Small clouds join the big ones together.
+  - World names use 3D text (`text3d`). The top cloud has three big 3D "?" marks in color gradients that bob gently.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

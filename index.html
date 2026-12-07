@@ -656,19 +656,55 @@ function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-
   mx.shadowColor='rgba(0,0,0,.4)';mx.shadowBlur=14;mx.shadowOffsetY=6;mx.beginPath();mx.arc(X,cy,R,0,7);mx.fill();mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
   drawAva(mx,X,cy,R,now);drawPet(mx,X+R+24,Y-2,now);
   ME.hit=[X,cy,R]}
-// a stack of clouds above the open world: each one carries the name of the next world, the last one at the top
-function cloudShape(X,Y,w,seed){const P=[[0,0,.34],[-.3,.05,.25],[.3,.06,.26],[-.15,-.16,.24],[.17,-.17,.25],[-.47,.14,.16],[.48,.15,.17],[0,.14,.3]];
-  mx.beginPath();for(const [dx,dy,r] of P){const j=1+Math.sin(seed*3.1+dx*7)*.06;mx.moveTo(X+dx*w+r*w*j,Y+dy*w);mx.arc(X+dx*w,Y+dy*w,r*w*j,0,7)}}
+// a stack of clouds above the open world: each one carries the name of the next world, the last one ("? ? ?") at the top
+// 3D cartoon clouds (lit puffs, lavender underside, flat bottom), each with a rainbow behind it and twinkling stars
+const CLC={};
+function cloudSprite(w,seed){const key=seed+'_'+Math.round(w/6);if(CLC[key])return CLC[key];
+  const d=Math.min(devicePixelRatio||1,2),cw=Math.ceil(w*1.25),ch=Math.ceil(w*.78),cv=document.createElement('canvas');cv.width=cw*d;cv.height=ch*d;const c=cv.getContext('2d');c.scale(d,d);
+  const ox=cw/2,base=ch*.8;let R=seed*9301+49297;const rnd=()=>{R=(R*233280+49297)%233280;return R/233280};
+  const P=[[-.36,-.08,.17],[.36,-.07,.18],[-.18,-.2,.21],[.16,-.24,.24],[0,-.08,.26],[-.46,.02,.12],[.48,.03,.12],[-.26,.03,.17],[.27,.03,.17]].map(([x,y,r])=>[x+(rnd()-.5)*.04,y+(rnd()-.5)*.03,r*(.95+rnd()*.1)]);
+  const shape=(g,grow=0,dy=0)=>{g.beginPath();for(const [x,y,r] of P){const X=ox+x*w,Y=base+y*w+dy,RR=r*w+grow;g.moveTo(X+RR,Y);g.arc(X,Y,RR,0,7)}};
+  // soft drop shadow + flat bottom
+  c.save();c.beginPath();c.rect(0,0,cw,base+w*.012);c.clip();
+  c.shadowColor='rgba(70,90,170,.35)';c.shadowBlur=w*.06;c.shadowOffsetY=w*.025;c.fillStyle='#d8d2f2';shape(c);c.fill();c.shadowColor='transparent';
+  // one smooth body: white on top, pink-lavender towards the flat bottom
+  const top=base-w*.48,bg=c.createLinearGradient(0,top,0,base);bg.addColorStop(0,'#ffffff');bg.addColorStop(.5,'#fbf1fa');bg.addColorStop(.8,'#e9d9f1');bg.addColorStop(1,'#c9c4ee');c.fillStyle=bg;shape(c);c.fill();
+  // soft light on every puff from the top-left (no hard edges, so the puffs melt together)
+  for(const [x,y,r] of P){const X=ox+x*w,Y=base+y*w,RR=r*w,g=c.createRadialGradient(X-RR*.3,Y-RR*.42,RR*.05,X-RR*.1,Y-RR*.15,RR*.95);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(X,Y,RR,0,7);c.fill()}
+  // a little pink blush where puffs meet
+  for(const [x,y,r] of P.filter(p=>p[1]>-.1)){const X=ox+x*w,Y=base+y*w+r*w*.45,g=c.createRadialGradient(X,Y,0,X,Y,r*w*.7);g.addColorStop(0,'rgba(240,190,225,.28)');g.addColorStop(1,'rgba(240,190,225,0)');c.fillStyle=g;c.beginPath();c.arc(X,Y,r*w*.7,0,7);c.fill()}
+  // lavender underside band and a thin bright rim on the bottom edge
+  const ub=c.createLinearGradient(0,base-w*.12,0,base);ub.addColorStop(0,'rgba(196,195,236,0)');ub.addColorStop(1,'rgba(170,172,228,.75)');c.globalCompositeOperation='source-atop';c.fillStyle=ub;c.fillRect(0,base-w*.12,cw,w*.13);
+  c.globalCompositeOperation='source-over';c.restore();
+  c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(1.5,w*.006);c.beginPath();c.moveTo(ox-w*.5,base);c.lineTo(ox+w*.5,base);c.globalAlpha=.6;c.stroke();c.globalAlpha=1;
+  return CLC[key]={cv,cw,ch,base}}
+function sparkle(x,y,r,col,rot){mx.save();mx.translate(x,y);mx.rotate(rot);mx.fillStyle=col;mx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.28:r;mx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}mx.closePath();mx.fill();mx.restore()}
+function text3d(t,x,y,fs,fill,depth,side){mx.font=`700 ${fs}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';mx.lineJoin='round';
+  for(let d=depth;d>0;d--){mx.fillStyle=side;mx.fillText(t,x+d*.45,y+d)}
+  mx.lineWidth=Math.max(3,fs*.14);mx.strokeStyle='#fff';mx.strokeText(t,x,y);mx.fillStyle=fill;mx.fillText(t,x,y);
+  mx.save();mx.globalAlpha=.55;mx.fillStyle='#fff';mx.beginPath();mx.rect(x-fs*4,y-fs*.6,fs*8,fs*.42);mx.clip();mx.fillText(t,x,y);mx.restore()}
+const RBW=['#ff595e','#ff924c','#ffca3a','#8ac926','#36a2eb','#6a4c93'];
 function drawClouds(T,now){const OZ=openZ();
-  for(let j=NZ;j>=OZ;j--){const p=proj(W/2,cloudY(j)*W,T);if(!p||p.Y<-vh*.4||p.Y>vh*1.4)continue;
-    const w=Math.min(VW*1.15,560)*p.k*(j===OZ?1.25:1),X=p.X+(RM?0:Math.sin(now/2400+j)*6),Y=p.Y+(RM?0:Math.sin(now/1900+j*2)*4);
-    // puffs joining this cloud to the one above
-    if(j<NZ){const q=proj(W/2,cloudY(j+1)*W,T);if(q){mx.fillStyle='rgba(255,255,255,.92)';for(let t=.25;t<.8;t+=.18){const x=X+(q.X-X)*t+Math.sin(t*9+j)*w*.12,y=Y+(q.Y-Y)*t;mx.beginPath();mx.arc(x,y,w*(.13+Math.sin(t*3)*.03),0,7);mx.fill()}}}
-    mx.save();mx.shadowColor='rgba(40,70,110,.35)';mx.shadowBlur=24;mx.shadowOffsetY=10;mx.fillStyle='#fff';cloudShape(X,Y,w,j);mx.fill();mx.restore();
-    mx.fillStyle='rgba(190,215,240,.55)';cloudShape(X,Y+w*.07,w*.92,j+.5);mx.save();mx.clip();mx.fillStyle='#fff';cloudShape(X,Y-w*.02,w*.95,j);mx.fill();mx.restore();
-    const fs=Math.round(Math.max(15,Math.min(26,w*.065)));mx.font=`700 ${fs}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';
-    const ty=Y-w*.27,lab=j<NZ?'🔒 '+ZONES[j]:'❓ ? ? ?';mx.lineWidth=5;mx.strokeStyle='#fff';mx.strokeText(lab,X,ty);mx.fillStyle='#2f4f7a';mx.fillText(lab,X,ty);
-    if(j===OZ&&j<NZ){mx.font=`600 ${Math.round(fs*.62)}px "Varela Round",sans-serif`;mx.fillStyle='#5b7aa3';mx.fillText(`נפתח אחרי תחנה ${OZ*PERZ}`,X,ty+fs*1.05)}}}
+  for(let j=NZ;j>=OZ;j--){const p=proj(W/2,cloudY(j)*W,T);if(!p||p.Y<-vh*.5||p.Y>vh*1.4)continue;
+    const w=Math.min(VW*.9,430)*p.k*(j===OZ?1.15:1),X=p.X+(RM?0:Math.sin(now/2400+j)*6),Y=p.Y+(RM?0:Math.sin(now/1900+j*2)*4),S=cloudSprite(w,j+3);
+    // rainbow rising from behind the cloud
+    const side=j%2?1:-1,rc=X+side*w*.08,rr=w*.5;mx.save();mx.globalAlpha=.82;mx.lineCap='butt';
+    RBW.forEach((col,i)=>{mx.strokeStyle=col;mx.lineWidth=w*.032;mx.beginPath();mx.arc(rc,Y+w*.02,rr-i*w*.03,Math.PI*1.04,Math.PI*1.96);mx.stroke()});mx.restore();
+    // little clouds joining this one to the one above
+    if(j<NZ){const q=proj(W/2,cloudY(j+1)*W,T);if(q)for(let t=.3;t<.8;t+=.22){const pw=w*(.3-Math.abs(t-.55)*.25),ps=cloudSprite(pw,j*7+Math.round(t*10)),x=X+(q.X-X)*t+Math.sin(t*9+j)*w*.14,y=Y+(q.Y-Y)*t;
+      mx.drawImage(ps.cv,x-ps.cw/2,y-ps.base,ps.cw,ps.ch)}}
+    mx.drawImage(S.cv,X-S.cw/2,Y-S.base+w*.1,S.cw,S.ch);
+    // stars and sparkles around the cloud
+    for(let i=0;i<7;i++){const a=i*2.4+j,tw=RM?1:.55+.45*Math.sin(now/(380+i*60)+i*2),sx=X+Math.cos(a)*w*(.42+(i%3)*.07),sy=Y-w*.05+Math.sin(a)*w*.26;
+      sparkle(sx,sy,w*(i%3?.022:.036)*tw,i%2?'rgba(255,255,255,.95)':'#ffd43b',i%2?0:Math.PI/8)}
+    const ty=Y-w*.04;
+    if(j<NZ){const fs=Math.round(Math.max(16,Math.min(30,w*.07)));text3d('🔒 '+ZONES[j],X,ty,fs,'#3a4f8f',Math.max(2,fs*.12),'#8f8bd1');
+      if(j===OZ){mx.font=`600 ${Math.round(fs*.6)}px "Varela Round",sans-serif`;mx.fillStyle='#6a6fa8';mx.fillText(`נפתח אחרי תחנה ${OZ*PERZ}`,X,ty+fs*1.1)}}
+    else{const fs=Math.round(Math.max(42,Math.min(80,w*.2)));
+      ['#ff5d8f','#ffb703','#3a86ff'].forEach((c1,i)=>{const qx=X+(i-1)*fs*.85,qy=ty+(RM?0:Math.sin(now/420+i*1.3)*fs*.08)-fs*.05;
+        mx.save();mx.translate(qx,qy);mx.rotate((i-1)*.12+(RM?0:Math.sin(now/700+i)*.05));
+        const gr=mx.createLinearGradient(0,-fs*.5,0,fs*.5);gr.addColorStop(0,'#fff6a8');gr.addColorStop(.45,c1);gr.addColorStop(1,'#7b2cbf');text3d('?',0,0,fs,gr,Math.round(fs*.14),'#5a189a');mx.restore()})}}}
 function drawMap(tD,sway,now){
   const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);
