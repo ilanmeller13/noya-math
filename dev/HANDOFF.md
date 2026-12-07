@@ -26,11 +26,10 @@
   - The GLBs are not in the repo (26–75MB); download them again with `meshy download --resource image-to-3d --task-id …`.
 
 ## Version 37 (7.12)
-- **Bunny chase, Subway Surfers style:** `drawChase()` draws `kind==='bunny'` only; the bears and the penguin keep the old `runFrame` engine.
-  - Camera behind the runner, which follows the lane partially and tilts when switching lanes. Sky with clouds and hills, a far tree line, a mud path with scrolling bands between grass banks, trees and bushes passing on the sides, mud kicks and speed streaks.
-  - Runner: a boy (`ch_boy`) or a girl (`ch_girl`) according to `st.male`. Each is a 16-frame strip rendered from behind out of Meshy's rigged running animation.
-  - Bunny (`ch_bunny`, 3 frames: straight / turning) with squash-and-stretch hops. Also `ch_rock`, `ch_tree` and `ch_bush` (2 variations each).
-  - The game mechanics (lanes, stones, hearts, levels) are unchanged.
+- **Bunny chase (updated in v38 at Ilan's request):** the original scene is back: the forest photo `run_bg`, the stones `run_rock` and the original perspective.
+  - Only the characters changed: the runner is a boy (`ch_boy`) or a girl (`ch_girl`) according to `st.male`, a 16-frame strip from behind out of Meshy's running animation, in place of the avatar bubble.
+  - The bunny is the 3D one (`ch_bunny`, 3 frames: straight / turning) with squash-and-stretch hops.
+  - The Subway-style scene (sky, side trees, `ch_tree` / `ch_bush` / `ch_rock`) was removed.
 - **The garden "הגן שלי" was removed:** the button, the screen, the build overlay, the `zoo8` achievement and the `zd_*` and `zoo_bg` images. `st.zoo` stays in old saves and is harmless.
 - **The bubble at the bottom of the map was removed** (`mapnote` / `note()`): you open a station by tapping its number, which already went through `hitPlay` → `startLevel`. The hint at the bottom now says so.
 - **Egg:** `img/egg.webp` is a new Meshy 3D render. Hatching is now 16 taps (`EGGT`) instead of a button.

@@ -945,7 +945,7 @@ addEventListener('resize',()=>{if(screen==='mem')layoutMem()});
 /* ---------- bunny chase (prize of station 4): hop between rocks in the mud, 3 lanes ---------- */
 const RUNL=[{dt:540,ch:.72,n:40,ln:3,ex:.35},{dt:470,ch:.78,n:55,ln:4,ex:.2},{dt:410,ch:.84,n:70,ln:5,ex:.08},{dt:360,ch:.9,n:90,ln:6,ex:0}];
 const rc=$('runc'),rx=rc.getContext('2d'),RIM={};let RG=null,rdpr=1;
-function runImgs(){if(RIM.ice)return;for(const [k,f] of [['ice','pz_icebg'],['hole','pz_hole'],['fish','pz_fish'],['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2'],['kboy','ch_boy'],['kgirl','ch_girl'],['cbun','ch_bunny'],['crock','ch_rock'],['ctree','ch_tree'],['cbush','ch_bush']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
+function runImgs(){if(RIM.ice)return;for(const [k,f] of [['ice','pz_icebg'],['hole','pz_hole'],['fish','pz_fish'],['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2'],['kboy','ch_boy'],['kgirl','ch_girl'],['cbun','ch_bunny']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
 function runSize(){rdpr=Math.min(devicePixelRatio||1,2);rc.width=Math.round(innerWidth*rdpr);rc.height=Math.round(innerHeight*rdpr);
   const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px';$('hearts').style.top=(t+30)+'px'}
 function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>❤️</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>🤍</i>`).join('')+(RG.kind==='penguin'?`<span class="fishc">🐟 ${RG.score}</span>`:'')}
@@ -1085,64 +1085,6 @@ function seekFrame(now){
   if(G.hint){const k=(now-G.hint.t0)/3000;if(k>1)G.hint=null;else{sx.lineWidth=6/G.z;sx.strokeStyle=`rgba(255,200,61,${1-k})`;sx.beginPath();sx.arc(G.hint.x,G.hint.y,(150+Math.sin(now/120)*12),0,7);sx.stroke()}}
   G.miss=G.miss.filter(m=>now-m.t0<700);for(const m of G.miss){const a=1-(now-m.t0)/700,r=12/G.z;sx.strokeStyle=`rgba(220,40,60,${a})`;sx.lineWidth=4/G.z;sx.beginPath();sx.moveTo(m.x-r,m.y-r);sx.lineTo(m.x+r,m.y+r);sx.moveTo(m.x+r,m.y-r);sx.lineTo(m.x-r,m.y+r);sx.stroke()}
 }
-/* bunny chase, Subway-Surfers style: camera behind the runner, Meshy 3D sprites (kids run cycle 16 frames, bunny, stones, trees, bushes) */
-const CHH=(k,n)=>{let h=(k*2654435761+n*40503)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return (h%10000)/10000};
-function drawChase(G,now,ff,frac,base,bz,W,H){
-  const ln=G.ln,hy=H*.33,y0=H*.87,lw=Math.min(W*.84/ln,150),K=.36,sc=z=>1/(1+Math.max(-.9,z)*K),c=(ln-1)/2;
-  const camX=(G.lx-c)*.45,roll=(G.lane-G.lx)*.035;
-  const X=(u,z)=>W/2+(u-c-camX)*lw*sc(z),Y=z=>hy+(y0-hy)*sc(z),zAt=y=>((y0-hy)/(y-hy)-1)/K;
-  rx.save();rx.translate(W/2,H*.9);rx.rotate(-roll);rx.translate(-W/2,-H*.9);
-  // sky + distant forest (drifts with the lane)
-  const sky=rx.createLinearGradient(0,-H*.2,0,hy);sky.addColorStop(0,'#4fa8e8');sky.addColorStop(.75,'#a9dcf5');sky.addColorStop(1,'#e3f4fb');rx.fillStyle=sky;rx.fillRect(-W*.2,-H*.2,W*1.4,hy+H*.2+2);
-  rx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<5;i++){const cx=((i*W*.31+now*.008*(1+i%2))%(W*1.6))-W*.3-camX*6,cy=hy*(.25+((i*37)%50)/100);for(const [dx,dy,r] of [[0,0,1],[.9,.15,.8],[-.9,.18,.75],[.4,-.35,.7]]){rx.beginPath();rx.arc(cx+dx*W*.05,cy+dy*W*.05,r*W*.055,0,7);rx.fill()}}
-  rx.fillStyle='#7fb86a';rx.beginPath();rx.moveTo(-W*.2,hy+2);for(let x=-W*.2;x<=W*1.2;x+=W*.05)rx.lineTo(x,hy-H*.03-Math.sin(x/W*7+1)*H*.018-Math.sin(x/W*17)*H*.008);rx.lineTo(W*1.2,hy+2);rx.fill();
-  {const im=RIM.ctree;if(im&&im.naturalWidth){const fw=im.naturalWidth/2,fh=im.naturalHeight;rx.globalAlpha=.9;rx.filter='saturate(.65) brightness(1.15)';for(let i=-14;i<=14;i++){if(Math.abs(i)<2)continue;const r=CHH(i,3),w=W*(.07+r*.05),h=w*fh/fw,x=W/2+i*W*.065-camX*W*.02;rx.drawImage(im,(r>.5?1:0)*fw,0,fw,fh,x-w/2,hy+2-h,w,h)}rx.filter='none';rx.globalAlpha=1}}
-  // ground: scrolling bands from the horizon to the camera (mud river between grass banks)
-  const half=ln/2+.18,cf=ff;
-  for(let y=Math.floor(hy)+1;y<H*1.1;y+=3){const z=zAt(y+1.5),s=sc(z),wz=z+cf,band=Math.floor(wz*2)&1,fog=Math.max(0,Math.min(1,(z-6)/30));
-    const mx0=X(c-half,z),mx1=X(c+half,z);
-    const g1=band?[98,172,60]:[90,163,55],m1=band?[112,72,38]:[103,66,35],fc=[205,232,240];
-    const col=a=>`rgb(${a.map((v,i)=>Math.round(v+(fc[i]-v)*fog)).join(',')})`;
-    rx.fillStyle=col(g1);rx.fillRect(-W*.2,y,W*1.4,3.2);rx.fillStyle=col(m1);rx.fillRect(mx0,y,mx1-mx0,3.2);
-    rx.fillStyle=col([70,48,26]);const e=Math.max(1,lw*.1*s);rx.fillRect(mx0-e,y,e,3.2);rx.fillRect(mx1,y,e,3.2);
-    if(((wz*3)|0)%5===0){rx.fillStyle=`rgba(255,255,255,${.07*(1-fog)})`;rx.fillRect(mx0,y,mx1-mx0,3.2)}}
-  // objects far → near
-  const obj=[];
-  for(let k=base+30;k>=base-2;k--){const z=k-ff;if(z<-1.4||z>32)continue;
-    for(const side of [-1,1]){const r=CHH(k,side+5);if(r<.35)continue;const tree=CHH(k,side+9)<.55,u=c+side*(half+(tree?1.85:.9)+CHH(k,side+13)*1.6);obj.push({z:z+.01,t:tree?'tree':'bush',u,side,r})}
-    const row=G.rows[k];if(row&&k<=G.N+1)for(const l of row)obj.push({z,t:'rock',u:l,k})}
-  obj.push({z:bz,t:'bun'});
-  obj.sort((a,b)=>b.z-a.z);
-  for(const o of obj){const s=sc(o.z),fog=Math.max(0,Math.min(1,(o.z-8)/22));rx.globalAlpha=Math.max(0,Math.min(1,(32-o.z)/4));
-    if(o.t==='tree'||o.t==='bush'){const im=o.t==='tree'?RIM.ctree:RIM.cbush;if(!im||!im.naturalWidth)continue;const fw=im.naturalWidth/2,fh=im.naturalHeight,v=o.r>.7?1:0;
-      const w=(o.t==='tree'?2.3:1.4)*lw*s*(.8+o.r*.4),h=w*fh/fw,x=X(o.u,o.z),y=Y(o.z);rx.save();rx.translate(x,y);if(o.side<0)rx.scale(-1,1);
-      rx.filter=fog>0?`saturate(${1-fog*.5}) brightness(${1+fog*.25})`:'none';rx.drawImage(im,v*fw,0,fw,fh,-w/2,-h*.97,w,h);rx.filter='none';rx.restore()}
-    else if(o.t==='rock'){const im=RIM.crock;const w=lw*.95*s,x=X(o.u,o.z),y=Y(o.z);if(im&&im.naturalWidth){const h=w*im.naturalHeight/im.naturalWidth;rx.drawImage(im,x-w/2,y-h*.6,w,h)}
-      else{rx.fillStyle='#8a8a92';rx.beginPath();rx.ellipse(x,y,w/2,w/5,0,0,7);rx.fill()}}
-    else if(o.t==='bun'){const im=RIM.cbun;if(!im||!im.naturalWidth)continue;const fw=im.naturalWidth/3,fh=im.naturalHeight,d=G.blx-(G.pblx??G.blx);G.pblx=G.blx;
-      const fi=Math.abs(d)<.004?0:d>0?1:2,ph=(now/300)%1,air=Math.sin(ph*Math.PI),sq=ph<.12||ph>.9?.86:1.06;
-      const w=Math.max(lw*1.3,W*.3)*Math.max(s,.3)*1.25,h=w*fh/fw,x=X(G.blx,o.z),y=Y(o.z);
-      rx.fillStyle='rgba(0,0,0,.28)';rx.beginPath();rx.ellipse(x,y,w*.34*(1-air*.3),w*.08,0,0,7);rx.fill();
-      rx.save();rx.translate(x,y-air*h*.32);rx.scale(2-sq,sq);rx.drawImage(im,fi*fw,0,fw,fh,-w/2,-h,w,h);rx.restore()}}
-  rx.globalAlpha=1;
-  // the runner (boy / girl), seen from behind
-  const kid=st.male?RIM.kboy:RIM.kgirl,px=W/2+(G.lx-c-camX)*lw,kh=Math.min(H*.25,lw*2.3);
-  let hop=G.state==='run'?Math.abs(Math.sin(frac*Math.PI))*kh*.07:0,sink=0;
-  if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);sink=k*kh*.55;
-    rx.fillStyle='#5a3a1e';for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.3,d=k*kh*.4;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.3-Math.sin(k*Math.PI)*kh*.18,kh*.035*(1-k*.4),0,7);rx.fill()}}
-  rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0,kh*.2*(1-hop/kh),kh*.05,0,0,7);rx.fill()}
-  if(kid&&kid.naturalWidth){const fw=kid.naturalWidth/16,fh=kid.naturalHeight,kw=kh*fw/fh,fi=G.state==='run'||G.state==='win'?Math.floor(now/42)%16:G.state==='fall'?6:0;
-    rx.save();if(G.state==='fall'){rx.beginPath();rx.rect(-W,-H,W*3,y0+H+2);rx.clip()}rx.translate(px,y0-hop+sink);rx.rotate((G.lane-G.lx)*.22);
-    rx.drawImage(kid,fi*fw,0,fw,fh,-kw/2,-kh,kw,kh);rx.restore()}
-  if(G.state==='fall'){const k=Math.min(1,(now-G.endT)/700);rx.fillStyle='rgba(92,60,30,.92)';rx.beginPath();rx.ellipse(px,y0,kh*.3*(.6+k*.6),kh*.07,0,0,7);rx.fill()}
-  // little mud kicks while running
-  if(G.state==='run'&&Math.floor(now/42)%8===0){G.dust=G.dust||[];G.dust.push({x:px+(Math.random()-.5)*kh*.15,y:y0,vx:(Math.random()-.5)*1.6,vy:-1.5-Math.random(),t:now})}
-  if(G.dust){G.dust=G.dust.filter(d=>now-d.t<500);for(const d of G.dust){const a=(now-d.t)/500;rx.fillStyle=`rgba(110,72,38,${.6*(1-a)})`;rx.beginPath();rx.arc(d.x+d.vx*a*30,d.y+d.vy*a*30+a*a*40,kh*.018,0,7);rx.fill()}}
-  // speed streaks at the sides
-  if(G.state==='run'){rx.strokeStyle='rgba(255,255,255,.22)';rx.lineWidth=2;for(let i=0;i<6;i++){const r=CHH(Math.floor(now/90)+i,7),side=i%2?1:-1,yy=hy+(H-hy)*(.3+r*.6),x0=W/2+side*W*(.36+r*.1);rx.beginPath();rx.moveTo(x0,yy);rx.lineTo(x0+side*W*.12,yy+H*.05);rx.stroke()}}
-  rx.restore();
-  if(G.state==='win'){const k=Math.min(1,(now-G.endT)/900);rx.fillStyle=`rgba(255,240,180,${.25*Math.sin(k*Math.PI)})`;rx.fillRect(0,0,W,H)}
-}
 function runFrame(now){
   if(!RG||screen!=='run')return;requestAnimationFrame(runFrame);
   const G=RG,W=innerWidth,H=innerHeight;
@@ -1165,8 +1107,9 @@ function runFrame(now){
   const rock=RIM.rock,rr=rock&&rock.naturalWidth?rock.naturalHeight/rock.naturalWidth:.7;
   const bz=Math.max(.9,Math.min(6.2,(G.N-ff)*.45+.9))-(G.state==='win'?Math.min(.8,(now-G.endT)/900):0),bl=G.P[Math.min(G.N+4,base+Math.round(bz))]??G.P[0];
   G.blx=G.blx==null?bl:G.blx+(bl-G.blx)*.12;
-  if(G.kind==='bunny'){drawChase(G,now,ff,frac,base,bz,W,H);return}
   const drawBunny=()=>{const s=sc(bz),w=Math.max(lw*1.05,W*.24)*s;rx.fillStyle='rgba(0,0,0,.25)';rx.beginPath();rx.ellipse(X(G.blx,bz),Y(bz),w*.32,w*.08,0,0,7);rx.fill();
+    const cb=RIM.cbun;if(cb&&cb.naturalWidth){const fw=cb.naturalWidth/3,fh=cb.naturalHeight,d=G.blx-(G.pblx??G.blx);G.pblx=G.blx;const fi=Math.abs(d)<.004?0:d>0?1:2,ph=(now/300)%1,air=Math.sin(ph*Math.PI),sq=ph<.12||ph>.9?.86:1.06,bw=w*1.15,bh=bw*fh/fw;
+      rx.save();rx.translate(X(G.blx,bz),Y(bz)-air*bh*.3);rx.scale(2-sq,sq);rx.drawImage(cb,fi*fw,0,fw,fh,-bw/2,-bh,bw,bh);rx.restore();return}
     if(drawAnim(rx,'bunny',now,X(G.blx,bz),Y(bz)-Math.abs(Math.sin(now/140))*8*s,w*1.1))return;
     const im=RIM.bunny;if(!im||!im.naturalWidth)return;const h=w*im.naturalHeight/im.naturalWidth,hop=Math.abs(Math.sin(now/170))*26*s;rx.drawImage(im,X(G.blx,bz)-w/2,Y(bz)-h-hop,w,h)};
   let bunnyDone=G.kind!=='bunny';
@@ -1194,6 +1137,8 @@ function runFrame(now){
   rx.save();if(G.state==='fall'&&G.kind!=='bears'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
   rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0-6,R*.9,R*.28,0,0,7);rx.fill()}
   if(G.kind==='penguin'&&animR('pslide')){const pw=R*2.6,ph=pw/animR('pslide');drawAnim(rx,'pslide',now,px,py+R+4,pw);rx.restore();drawAva(rx,px,py+R+4-ph-R*.35,R*.5,now,true)}
+  else if(G.kind==='bunny'&&(st.male?RIM.kboy:RIM.kgirl)?.naturalWidth){const kid=st.male?RIM.kboy:RIM.kgirl,fw=kid.naturalWidth/16,fh=kid.naturalHeight,kh=R*4.4,kw=kh*fw/fh,fi=G.state==='run'||G.state==='win'?Math.floor(now/42)%16:G.state==='fall'?6:0;
+    rx.save();rx.translate(px,py+R+6);rx.rotate((G.lane-G.lx)*.22);rx.drawImage(kid,fi*fw,0,fw,fh,-kw/2,-kh,kw,kh);rx.restore();rx.restore()}
   else{rx.fillStyle=ACC;rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
   rx.save();rx.beginPath();rx.arc(px,py,R-4,0,7);rx.clip();rx.fillStyle='#fff';rx.fill();if(AV.naturalWidth)rx.drawImage(AV,px-R+4,py-R+4,2*R-8,2*R-8);rx.restore();rx.restore();}
   if(G.state==='fall'&&G.kind==='bears'){const k=(now-G.endT)/900;if(k<1){rx.fillStyle=`rgba(255,40,40,${.28*(1-k)})`;rx.fillRect(0,0,W,H)}}
