@@ -468,7 +468,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 34 · 6.12</div>
+  <div class="sync" id="ver">גרסה 35 · 7.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -486,17 +486,19 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TOTAL=300,PER=5,LEVELS=60;let PROF={a:'noyaMap',l:['noyaMap']};try{const p=JSON.parse(localStorage.getItem('zmProfiles'));if(p&&p.a&&Array.isArray(p.l)&&p.l.includes(p.a))PROF=p}catch(e){}
+const TOTAL=300,PER=5,LEVELS=75;let PROF={a:'noyaMap',l:['noyaMap']};try{const p=JSON.parse(localStorage.getItem('zmProfiles'));if(p&&p.a&&Array.isArray(p.l)&&p.l.includes(p.a))PROF=p}catch(e){}
 const KEY=PROF.a;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const IMG=n=>`img/${n}.webp`;
 
-const PRIZES=[['capy','קפיברה'],['uni','חד קרן'],['dog','כלבלב'],['cat','חתלתול'],['tiger','נמר'],['panda','פנדה'],['bunny','ארנב'],['penguin','פינגווין'],['fox','שועל'],['koala','קואלה']];
+const PRIZES=[['capy','קפיברה'],['uni','חד קרן'],['dog','כלבלב'],['cat','חתלתול'],['tiger','נמר'],['panda','פנדה'],['bunny','ארנב'],['penguin','פינגווין'],['fox','שועל'],['koala','קואלה'],['dolphin','דולפין'],['turtle','צב ים'],['octo','תמנון'],['seahorse','סוסון ים']];
+const SEA0=10; // sea animals: prizes of the reef zone
 const PIMG=i=>IMG('p_'+PRIZES[i][0]);
+const prz=(k,L)=>zoneOf(L==null?st.level:L)===4?SEA0+((k%4)+4)%4:((k%SEA0)+SEA0)%SEA0; // small prize for answer #k
 const AVN=['חתול עם משקפיים','כלב עם לשון','פנדה עם כתר','שועל קורץ','ארנב עם פפיון','דובון עם אוזניות','חזרזיר עם שפם','עופר עם זר פרחים','צפרדע עם משקפי שמש','אריה עם כובע שף','קואלה עם מסטיק','פינגווין עם כובע מסיבה'];
 const AIMG=i=>IMG('a'+(i>=0&&i<12?i:0));
-const ZONES=["שער גן החיות","ספארי הסוואנה","ג'ונגל הקופים","הקוטב הקפוא"];
+const ZONES=["שער גן החיות","ספארי הסוואנה","ג'ונגל הקופים","הקוטב הקפוא","שונית האלמוגים"];
 
 /* ---------- exercises ---------- */
 const ALLOPS=['+','−','×','÷'];
@@ -529,7 +531,7 @@ const fresh=()=>({v:2,name:'',av:-1,male:null,level:1,lv:0,ft:0,stars:{},pool:ma
 let st=null;
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st||st.v!==2||!Array.isArray(st.pool))st=fresh();
-if(st.male==null&&st.name)st.male=guessMale(st.name);
+if(st.male==null&&st.name)st.male=guessMale(st.name);if(Array.isArray(st.coll))while(st.coll.length<PRIZES.length)st.coll.push([0,0]);
 let ref=null,writing=false,pending=false;
 async function push(){if(!ref)return;if(writing){pending=true;return}writing=true;
   try{await ref.set({state:JSON.stringify(st)});$('sync').textContent='ההתקדמות נשמרת בחשבון ☁️ ✓'}catch(e){$('sync').textContent='ההתקדמות נשמרת במכשיר הזה'}
@@ -544,9 +546,11 @@ const PATHS=[
  [[52,72],[57,65],[62,60],[60,55],[53,50],[43,45],[44,40],[50,35],[60,30],[64,25],[61,20],[56,15],[52,10],[53,5],[57,0]],
  [[47,100],[47,95],[45,85],[50,75],[58,65],[59,60],[54,55],[46,50],[41,45],[40,40],[47,35],[56,30],[60,25],[54,20],[47,15],[48,10],[55,5],[54,0]],
  [[47,100],[47,95],[51,85],[55,80],[56,75],[52,70],[46,65],[42,60],[39,55],[43,50],[52,45],[57,40],[58,35],[52,30],[47,25],[52,20],[56,15],[49,10],[48,5],[50,0]],
- [[52,100],[52,95],[50,85],[45,75],[38,65],[36,60],[34,55],[45,50],[53,45],[52,40],[47,35],[41,30],[40,25],[43,20],[42,15],[41,10],[43,5],[42,0]]];
+ [[52,100],[52,95],[50,85],[45,75],[38,65],[36,60],[34,55],[45,50],[53,45],[52,40],[47,35],[41,30],[40,25],[43,20],[42,15],[41,10],[43,5],[42,0]],
+ [[52,100],[51,95],[50,90],[46,80],[40,70],[37,60],[38,55],[42,50],[50,45],[56,40],[57,35],[52,30],[44,25],[39,20],[41,15],[45,10],[50,5],[53,0]]];
+const NZ=PATHS.length;
 const AR=2688/1520,OV=.05,PERZ=15;
-const tileTop=k=>(3-k)*(1-OV)*AR;          // in units of map width
+const tileTop=k=>(NZ-1-k)*(1-OV)*AR;          // in units of map width
 const TOTH=tileTop(0)+AR;
 const toW=(k,[x,y])=>({x:x/100,y:tileTop(k)+y/100*AR});
 // stations: 15 per photo, evenly spaced along the traced path
@@ -558,8 +562,8 @@ PATHS.forEach((pts,k)=>{
     const f=(t-L[j])/(L[j+1]-L[j]||1),a=q[j],b=q[j+1];STN.push(toW(k,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]))}
 });
 // full path (monotonic upward) for walking
-const GP=[];PATHS.forEach((pts,k)=>pts.forEach(p=>{if((k===0||p[1]<=95)&&(k===3||p[1]>=5))GP.push(toW(k,p))}));
-const zoneOf=i=>Math.min(3,Math.floor((Math.max(1,i)-1)/PERZ));
+const GP=[];PATHS.forEach((pts,k)=>pts.forEach(p=>{if((k===0||p[1]<=95)&&(k===NZ-1||p[1]>=5))GP.push(toW(k,p))}));
+const zoneOf=i=>Math.min(NZ-1,Math.floor((Math.max(1,i)-1)/PERZ));
 function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<A.y&&p.y>B.y),B]}
 
 /* =========================================================
@@ -567,7 +571,7 @@ function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<
    ========================================================= */
 const mc=$('mapc'),mv=mc,mx=mc.getContext('2d');let Z=null,ZA=1;
 let W=0,vh=innerHeight,VW=innerWidth,mdpr=1,lastDims='';
-const MAPS=[0,1,2,3].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
+const MAPS=[...Array(NZ).keys()].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
 const PIM=PRIZES.map((_,i)=>{const im=new Image();im.src=PIMG(i);return im});
 let AV=new Image(),avFor=-2,meX=0,meY=0,MK=[],ME={};
 const S3=1.13,D3=1100,TILT=26,MZ=1.85;   // MZ: map zoom - more space between stations
@@ -645,7 +649,7 @@ function drawMap(tD,sway,now){
     const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05)continue;
     const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;if(wy1<=0||wy0>=TW)continue;
     const k=S3/(1-S3*((y0+y1)/2)*sn/D3),dw=W*k,dx=ox-dw/2;
-    for(let q=0;q<4;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
+    for(let q=0;q<NZ;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
       const im=MAPS[q];if(!im.naturalWidth)continue;
       const vm=(v0+v1)/2;let al=1;if(q>0&&vm>.95)al=(1-vm)/.05;if(q===3&&vm<.04)al=vm/.04;if(al<=0)continue;
       const a0=Math.max(0,v0),a1=Math.min(1,v1),ih=im.naturalHeight,f0=(a0-v0)/(v1-v0),f1=(a1-v0)/(v1-v0);
@@ -677,7 +681,7 @@ function frame(now){
     tilt+=(tiltT-tilt)*.05;ry+=(ryT-ry)*.05;
     const breath=RM?0:Math.sin(t*.31)*.6;
     placeMe();drawMap(tilt+breath,0,now);
-    const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<4;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
+    const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<NZ;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
     if(z!==lastZone){lastZone=z;if(screen==='mapui')music('m_zone'+(z+1),.5);$('zoneName').textContent=ZONES[z];$('bg').style.backgroundImage=`url(${IMG('map'+(z+1))})`;fxZone(z)}
   }
   fxDraw(now);
@@ -689,7 +693,7 @@ addEventListener('resize',()=>{const d=innerWidth+'x'+innerHeight;if(d===lastDim
 const fx=$('fx'),cx=fx.getContext('2d');let FZ=-1,parts=[],fdpr=1;
 function fxSize(){fdpr=Math.min(devicePixelRatio||1,1.5);fx.width=(fx.clientWidth||innerWidth)*fdpr;fx.height=(fx.clientHeight||innerHeight)*fdpr}
 fxSize();
-const FXC=[['#ffd3e6','#ffffff','#b9f28a'],['#ffe7a3','#ffd27a','#fff3d6'],['#e9ff9a','#c8ff6a','#fffbcc'],['#ffffff','#eef7ff','#dff1ff']];
+const FXC=[['#ffd3e6','#ffffff','#b9f28a'],['#ffe7a3','#ffd27a','#fff3d6'],['#e9ff9a','#c8ff6a','#fffbcc'],['#ffffff','#eef7ff','#dff1ff'],['#d0f4ff','#ffffff','#a5f3fc']];
 function fxZone(z){if(z===FZ)return;FZ=z;parts=[];if(RM)return;
   for(let i=0;i<46;i++){const near=i<8;parts.push({x:Math.random(),y:Math.random(),d:near?1.6+Math.random()*.6:.35+Math.random()*.5,r:near?(z===3?5:6)+Math.random()*5:1.2+Math.random()*2.4,c:FXC[z][i%3],ph:Math.random()*6,s:.3+Math.random()*.7})}}
 function fxShift(dy){for(const p of parts)p.y+=dy*p.d*.6/innerHeight}
@@ -817,7 +821,7 @@ function animal(pi,slot,big,jump){
 function startLevel(){
   if(st.level>LEVELS||screen==='play'||walk||mode==='zoom')return;if(st.gate){pzPlay(st.gate,st.diff||1,'station');return}if(st.gateP){startSeek(st.diff||1,'station');return}if(st.bearsP){startRun(st.diff||1,'station','bears');return}if(st.chase){startRun(st.diff||1,'station');return}typed='';tries=0;busy=false;
   const z=zoneOf(st.level);$('stbg').style.backgroundImage=`url(${IMG('st'+(z+1))})`;$('scene').innerHTML='';
-  for(let i=0;i<st.lv;i++)animal((st.ok-st.lv+i)%PRIZES.length,i,false,false);
+  for(let i=0;i<st.lv;i++)animal(prz(st.ok-st.lv+i),i,false,false);
   const go=()=>{show('play');mode='play';fxZone(z);$('msg').innerHTML='&nbsp;';renderPlay();placeScene();
     $('play').animate([{opacity:0},{opacity:1}],{duration:RM?1:450})};
   if(mode==='map'){zoomMap(true,go)}else go();
@@ -827,7 +831,7 @@ function renderPlay(){
   $('dots').innerHTML=Array.from({length:PER},(_,i)=>`<i class="${i<st.lv?'ok':i===st.lv?'now':''}"></i>`).join('');
   $('eq').classList.toggle('long',Math.max(x[0],x[2],x[3])>=100);$('eq').innerHTML=`<span>${x[0]}</span><span class="op">${x[1]}</span><span>${x[2]}</span><span>=</span><span class="ans" id="ans">${typed||'?'}</span>`;
   const left=st.level%2?PER*2-st.lv:PER-st.lv;
-  $('prize').textContent=`בתשובה הבאה קופץ: ${PRIZES[st.ok%PRIZES.length][1]} · עוד ${left} לחיה גדולה`;
+  $('prize').textContent=`בתשובה הבאה קופץ: ${PRIZES[prz(st.ok)][1]} · עוד ${left} לחיה גדולה`;
 }
 let actx=null;
 function tone(fs){if(st&&st.snd&&st.snd.s===0)return;try{AC();if(!actx)return;fs.forEach((f,i)=>{const o=actx.createOscillator(),gn=actx.createGain();o.frequency.value=f;const t=actx.currentTime+i*.12;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.16,t+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+.32)})}catch(e){}}
@@ -840,7 +844,7 @@ function check(){
   if(busy||!typed)return;const x=q();
   if(Number(typed)===x[3]){
     busy=true;$('ans').classList.add('ok');$('msg').textContent=praise();
-    const pk=st.ok%PRIZES.length;animal(pk,st.lv,false,true);st.coll[pk][0]++;st.ok++;st.lv++;if(tries===0)st.ft++;st.pi++;
+    const pk=prz(st.ok);animal(pk,st.lv,false,true);st.coll[pk][0]++;st.ok++;st.lv++;if(tries===0)st.ft++;st.pi++;
     if(tries===0){streak++;st.coins=(st.coins||0)+1;if(streak%5===0){st.coins+=3;coinPop(`🔥 ${streak} ברצף! +4 🪙`);setTimeout(()=>tone([784,1047,1319]),250)}else coinPop('+1 🪙')}
     else{streak=0;st.coins=(st.coins||0)+1;coinPop('+1 🪙')}if(streak>(st.bestStreak||0))st.bestStreak=streak;showStreak();fxCorrect();
     if(!sfx('correct'))tone([660,880]);haptic(15);save();badge();
@@ -854,9 +858,9 @@ function check(){
   }
 }
 let doneFrom=0;
-const bigFor=L=>{const b=(L/2-1)%PRIZES.length;return b===1?6:b===6?1:b};
+const bigFor=L=>{if(zoneOf(L)===4)return SEA0+(L/2|0)%4;const b=(L/2-1)%SEA0;return b===1?6:b===6?1:b};
 function levelDone(){lastFan=performance.now();sfx('fanfare');haptic([20,60,20,60,40]);
-  const L=st.level,n=st.ft>=5?3:st.ft>=3?2:1;st.stars[L]=n;let bigTxt='',hero=(st.ok-1)%PRIZES.length;
+  const L=st.level,n=st.ft>=5?3:st.ft>=3?2:1;st.stars[L]=n;let bigTxt='',hero=prz(st.ok-1);
   $('dots').innerHTML=Array.from({length:PER},()=>'<i class="ok"></i>').join('');
   let chaseNow=false,bearsNow=false;
   if(L===4&&!st.runner){hero=6;chaseNow=true;st.chase=1;tone([523,659,784])}
@@ -1196,6 +1200,7 @@ const PZ=[
   {id:'penguin',st:50,n:'פינגווין על הקרח',c:'#1c7ed6',ic:'p_penguin',unit:'דגים'},
   {id:'puzzle',st:55,n:'פאזל תמונות',c:'#ae3ec9',ic:'m9',low:1,unit:'מהלכים'},
   {id:'parade',st:60,n:'המצעד הגדול',c:'#c2255c',ic:'p_uni',unit:'נקודות'},
+  {id:'turtle',st:65,n:'הצב שוחה הביתה',c:'#0ca678',ic:'p_turtle',unit:'פנינים'},
 ];
 for(const p of PZ)GAMEST[p.st]=p.c;
 const pzS=id=>{st.pz=st.pz||{};return st.pz[id]=st.pz[id]||{}};
@@ -1242,7 +1247,7 @@ function drawPet(c,x,ground,now){const P=st.eq&&st.eq.pet;if(!P)return;
 const SHOP=[
   {id:'h_party',t:'hat',n:'כובע מסיבה',p:30},{id:'h_safari',t:'hat',n:'כובע ספארי',p:45},{id:'h_pirate',t:'hat',n:'כובע פיראטים',p:80},{id:'h_wizard',t:'hat',n:'כובע קוסם',p:120},{id:'h_crown',t:'hat',n:'כתר מלכותי',p:180},
   {id:'f_gold',t:'frame',n:'מסגרת זהב',p:50,cl:'#ffc83d'},{id:'f_ice',t:'frame',n:'מסגרת קרח',p:70,cl:'#74c0fc'},{id:'f_rainbow',t:'frame',n:'מסגרת קשת',p:110,cl:'#9775fa'},{id:'f_fire',t:'frame',n:'מסגרת אש',p:160,cl:'#ff922b'},
-  ...PRIZES.map((p,i)=>({id:'p_'+p[0],t:'pet',n:p[1],p:[60,250,60,60,150,120,80,90,110,100][i]})),
+  ...PRIZES.map((p,i)=>({id:'p_'+p[0],t:'pet',n:p[1],p:[60,250,60,60,150,120,80,90,110,100,180,140,160,130][i]})),
 ];
 let shopTab='hat';
 function openShop(){renderShop();$('shopOv').classList.add('on')}
@@ -1517,7 +1522,7 @@ AG.maze={hearts:0,stars:[[40,70,110],[70,110,170],[110,170,250],[160,240,360]],c
 AG.puzzle={hearts:0,stars:[[12,20,40],[24,40,70],[55,85,140],[100,150,240]],coins:(s,l)=>10+l*7,result:A=>A.moves,
   hint:()=>`${g('לחץ','לחצי')} על שני חלקים כדי להחליף ביניהם ו${g('סדר','סדרי')} את התמונה`,
   hudScore:A=>`🔀 ${A.moves} מהלכים`,hudExtra:A=>`<span>✓ ${A.ok}/${A.n*A.n}</span>`,
-  init(A){A.n=[3,4,6,8][A.lvl-1];A.src=choose(['st1','st2','st3','st4','map1','map2','map3','map4']);A.img=seekImg(A.src);const N=A.n*A.n;
+  init(A){A.n=[3,4,6,8][A.lvl-1];A.src=choose(['st1','st2','st3','st4','st5','map1','map2','map3','map4','map5']);A.img=seekImg(A.src);const N=A.n*A.n;
     let t;do{t=shuf([...Array(N).keys()])}while(t.filter((v,i)=>v===i).length>N*.15);A.t=t;A.sel=-1;A.moves=0;A.peeks=[9,3,2,1][A.lvl-1];A.peek=0;A.anim={};A.ok=t.filter((v,i)=>v===i).length},
   layout(A){const aw=A.W-20,ah=A.H-A.top-130,r=1910/1080;A.bw=Math.min(aw,ah/r);A.bh=A.bw*r;A.bx=(A.W-A.bw)/2;A.by=A.top+52;A.pb=[A.W/2-80,A.by+A.bh+14,160,46]},
   tile(A,x,y){if(x<A.bx||y<A.by||x>A.bx+A.bw||y>A.by+A.bh)return-1;return Math.floor((y-A.by)/(A.bh/A.n))*A.n+Math.floor((x-A.bx)/(A.bw/A.n))},
@@ -1551,6 +1556,52 @@ AG.parade={hearts:0,stars:[[10,18,28],[10,18,28],[9,16,25],[8,14,22]],coins:s=>s
     c.font='700 44px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.5)';const q=`${A.x[0]} ${A.x[1]} ${A.x[2]} = ?`;
     c.save();c.direction='ltr';c.strokeText(q,A.W/2,gy+90);c.fillStyle='#fff';c.fillText(q,A.W/2,gy+90);c.restore();
     A.btn.forEach((b,i)=>{c.fillStyle='#fff';rrect(c,b[0],b[1],b[2],b[3],20);c.fill();c.fillStyle=ACC;rrect(c,b[0],b[1]+b[3]-6,b[2],6,3);c.fill();c.fillStyle='#3b2470';c.font='700 32px Fredoka,sans-serif';c.fillText(String(A.opts[i]),b[0]+b[2]/2,b[1]+b[3]/2)})}};
+
+/* ===== 10. the turtle swims home (station 65): pick the pearl with the right answer, dodge jellyfish ===== */
+AG.turtle={hearts:1,stars:[[5,9,13],[6,10,15],[7,12,17],[8,13,19]],coins:s=>s/2,
+  hint:()=>`${g('גע','געי')} למעלה או למטה כדי להזיז את הצב. ${g('אסוף','אספי')} את הפנינה עם התשובה הנכונה ו${g('התחמק','התחמקי')} ממדוזות!`,
+  hudExtra:A=>`<span>🏠 ${Math.max(0,A.goal-A.got)}</span>`,
+  init(A){A.lane=1;A.ty=0;A.items=[];A.got=0;A.goal=[10,12,14,16][A.lvl-1];A.wave=null;A.next=0;A.bub=[];for(const f of ['pz_pearl','pz_jelly','p_turtle','st5','an_w_turtle'])seekImg(f);A.bg=seekImg('st5');AG.turtle.layout(A)},
+  layout(A){const t=A.top+140,b=A.H-60;A.ly=[0,1,2].map(i=>t+(b-t)*(i+.5)/3);A.tx=Math.max(70,A.W*.2);if(!A.ty)A.ty=A.ly[1]},
+  spawn(A,now){const ops=st.ops&&st.ops.length?st.ops:ALLOPS,x=gen(st.diff||2,choose(ops)),r=x[3],L=A.lvl-1;
+    const bad=()=>{let d;do d=r+choose([-10,-5,-3,-2,-1,1,2,3,5,10]);while(d<0||d===r);return d};
+    const lanes=shuf([0,1,2]),jl=Math.random()<[.35,.5,.6,.7][L];const w={x,r,done:false,id:now};
+    A.items.push({k:'p',v:r,ok:1,lane:lanes[0],x:A.W+60,w});
+    A.items.push({k:'p',v:bad(),lane:lanes[1],x:A.W+60+Math.random()*30,w});
+    A.items.push(jl?{k:'j',lane:lanes[2],x:A.W+90+Math.random()*60,w}:{k:'p',v:bad(),lane:lanes[2],x:A.W+60+Math.random()*30,w});
+    if(A.items[2].v===A.items[1].v)A.items[2].v=A.items[1].v+1===r?A.items[1].v+2:A.items[1].v+1;
+    A.wave=w},
+  end(A,now){A.wave.done=true;for(const it of A.items)if(it.w===A.wave&&!it.gone)it.fade=now;A.next=now+450;A.wave=null},
+  step(A,dt,now){const L=A.lvl-1,sp=[120,145,170,195][L]+A.got*3;
+    A.ty+=(A.ly[A.lane]-A.ty)*Math.min(1,dt*10);
+    if(!A.wave&&now>A.next)AG.turtle.spawn(A,now);
+    const cl=A.ly.reduce((b,y,i)=>Math.abs(y-A.ty)<Math.abs(A.ly[b]-A.ty)?i:b,0);
+    for(const it of A.items){it.x-=sp*dt;if(it.gone||it.fade||!A.wave||it.w!==A.wave)continue;
+      if(Math.abs(it.x-A.tx)<40&&it.lane===cl){it.gone=now;
+        if(it.ok){A.got++;sfx('bubble')||sfx('pop');haptic(15);arcGood(1,it.x,A.ly[it.lane]-50);if(A.got>=A.goal){AG.turtle.end(A,now);arcPop('🏠 הגעת הביתה!',A.W/2,A.H*.4,'#96f2d7');arcEnd(true);return}}
+        else{arcHit(it.x,A.ly[it.lane]-50);if(it.k==='j')arcPop('אאוץ׳!',it.x,A.ly[it.lane]-90,'#ffa8a8')}
+        if(A.state==='play')AG.turtle.end(A,now)}
+      else if(it.ok&&it.x<A.tx-60){arcPop('פספסת!',A.tx+40,A.ly[it.lane]-40,'#ffd8a8');A.combo=0;AG.turtle.end(A,now)}}
+    A.items=A.items.filter(it=>it.x>-80&&!(it.fade&&now-it.fade>450)&&!(it.gone&&now-it.gone>300));
+    if(!RM&&Math.random()<dt*6)A.bub.push({x:Math.random()*A.W,y:A.H+10,r:2+Math.random()*5,v:30+Math.random()*50});
+    for(const b of A.bub)b.y-=b.v*dt;A.bub=A.bub.filter(b=>b.y>A.top)},
+  down(A,x,y){const L=A.ly.reduce((b,ly,i)=>Math.abs(ly-y)<Math.abs(A.ly[b]-y)?i:b,0);A.lane=y<A.ty-20?Math.max(0,Math.min(A.lane-1,L)):y>A.ty+20?Math.min(2,Math.max(A.lane+1,L)):A.lane;sfx('whoosh',.35)},
+  swipe(A,d){if(d==='u')A.lane=Math.max(0,A.lane-1);if(d==='d')A.lane=Math.min(2,A.lane+1)},
+  draw(A,c,now){cover(c,A.bg,A.W,A.H,.12);
+    c.fillStyle='rgba(255,255,255,.35)';for(const b of A.bub){c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill()}
+    c.strokeStyle='rgba(255,255,255,.18)';c.setLineDash([8,10]);c.lineWidth=2;for(let i=0;i<2;i++){const y=(A.ly[i]+A.ly[i+1])/2;c.beginPath();c.moveTo(0,y);c.lineTo(A.W,y);c.stroke()}c.setLineDash([]);
+    // home reef at the end of the trip
+    const pr=A.got/A.goal;c.fillStyle='rgba(0,0,0,.3)';rrect(c,20,A.top+108,A.W-40,10,5);c.fill();c.fillStyle='#63e6be';rrect(c,20,A.top+108,(A.W-40)*pr,10,5);c.fill();
+    c.font='22px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🐢',20+(A.W-40)*pr,A.top+100);c.fillText('🏝️',A.W-22,A.top+100);
+    // question
+    if(A.wave){const q=`${A.wave.x[0]} ${A.wave.x[1]} ${A.wave.x[2]} = ?`;c.font='700 40px Fredoka,sans-serif';c.lineWidth=6;c.strokeStyle='rgba(0,40,60,.55)';c.save();c.direction='ltr';c.strokeText(q,A.W/2,A.top+62);c.fillStyle='#fff';c.fillText(q,A.W/2,A.top+62);c.restore()}
+    for(const it of A.items){const y=A.ly[it.lane]+Math.sin(now/300+it.x/50)*6,al=it.fade?Math.max(0,1-(now-it.fade)/450):it.gone?Math.max(0,1-(now-it.gone)/300):1;c.globalAlpha=al;
+      if(it.k==='j'){fit(c,SIM.pz_jelly,it.x-36,y-44,72,84)}
+      else{const s=it.gone&&it.ok?1+(now-it.gone)/300*.6:1,sz=86*s;fit(c,SIM.pz_pearl,it.x-sz/2,y-sz/2-6,sz,sz);
+        c.font='700 32px Fredoka,sans-serif';c.lineWidth=6;c.strokeStyle='rgba(30,20,60,.8)';c.save();c.direction='ltr';c.strokeText(String(it.v),it.x,y+36);c.fillStyle='#fff';c.fillText(String(it.v),it.x,y+36);c.restore()}
+      c.globalAlpha=1}
+    const hit=A.flash&&now-A.flash<500;if(hit)c.globalAlpha=.55+.45*Math.abs(Math.sin(now/40));
+    if(!drawAnim(c,'w_turtle',now,A.tx,A.ty+40,110,false))fit(c,SIM.p_turtle,A.tx-50,A.ty-50,100,100);c.globalAlpha=1}};
 function showDiploma(){const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d'),gold='#c99700';
   const g1=x.createLinearGradient(0,0,0,1440);g1.addColorStop(0,'#fffaf0');g1.addColorStop(1,'#fff1d6');x.fillStyle=g1;x.fillRect(0,0,1080,1440);
   x.strokeStyle=gold;x.lineWidth=18;x.strokeRect(30,30,1020,1380);x.lineWidth=4;x.strokeRect(62,62,956,1316);
@@ -1707,7 +1758,7 @@ function petTap(x,y){if(!PETHIT||Math.hypot(x-PETHIT[0],y-PETHIT[1])>PETHIT[2])r
 
 /* ---------- zone kings (boss battles) ---------- */
 const BOSS=[{id:'boss1',z:0,n:'מלך שער גן החיות',ic:'boss1',end:15,c:'#e8590c',unit:'לבבות',boss:1},{id:'boss2',z:1,n:'מלך הסוואנה',ic:'boss2',end:30,c:'#f08c00',unit:'לבבות',boss:1},
-  {id:'boss3',z:2,n:'מלך הג׳ונגל',ic:'boss3',end:45,c:'#2b8a3e',unit:'לבבות',boss:1},{id:'boss4',z:3,n:'מלך הקוטב',ic:'boss4',end:60,c:'#1c7ed6',unit:'לבבות',boss:1}];
+  {id:'boss3',z:2,n:'מלך הג׳ונגל',ic:'boss3',end:45,c:'#2b8a3e',unit:'לבבות',boss:1},{id:'boss4',z:3,n:'מלך הקוטב',ic:'boss4',end:60,c:'#1c7ed6',unit:'לבבות',boss:1},{id:'boss5',z:4,n:'לווייתן מלך הים',ic:'boss5',end:75,c:'#0c8599',unit:'לבבות',boss:1}];
 function pzP(id){return PZ.find(p=>p.id===id)||BOSS.find(p=>p.id===id)}
 const BOSSG={hearts:1,stars:[[1,2,3],[1,2,3],[1,2,3],[1,2,3]],coins:(s,l)=>s?20+l*15+s*10:3,
   result:A=>A.won?A.hearts:0,hudScore:A=>`👑 ${A.hp}/${A.hpMax}`,
@@ -1732,10 +1783,10 @@ function bossHtml(){return `<div class="secT">👑 מלכי האזורים</div>
 
 /* ---------- achievements ---------- */
 const ACH=[['ans100','💯','100 תרגילים',s=>s.ok>=100],['ans500','🧮','500 תרגילים',s=>s.ok>=500],['ans1000','🏅','1000 תרגילים',s=>s.ok>=1000],['st10','🔥','רצף של 10',s=>(s.bestStreak||0)>=10],['st25','☄️','רצף של 25',s=>(s.bestStreak||0)>=25],
-  ['chest7','🗓️','7 ימים ברצף בתיבה',s=>(s.cdays||0)>=7],['z1','🚪','סיום שער גן החיות',s=>s.level>15],['z2','🦒','סיום הסוואנה',s=>s.level>30],['z3','🐒','סיום הג׳ונגל',s=>s.level>45],['z4','🐧','סיום כל הטיול',s=>s.level>60],
+  ['chest7','🗓️','7 ימים ברצף בתיבה',s=>(s.cdays||0)>=7],['z1','🚪','סיום שער גן החיות',s=>s.level>15],['z2','🦒','סיום הסוואנה',s=>s.level>30],['z3','🐒','סיום הג׳ונגל',s=>s.level>45],['z4','🐧','סיום הקוטב',s=>s.level>60],['z5','🐬','סיום כל הטיול',s=>s.level>75],
   ['stars10','✨','3 כוכבים ב-10 תחנות',s=>Object.values(s.stars||{}).filter(v=>v===3).length>=10],['alb20','📒','20 קלפים באלבום',s=>Object.keys(s.alb||{}).length>=20],['albAll','🌟','האלבום המלא',s=>Object.keys(s.alb||{}).length>=ALLC.length],
   ['gold3','👑','3 קלפי זהב',s=>Object.values(s.alb||{}).filter(v=>v[1]===3).length>=3],['egg3','🥚','3 ביצים בקעו',s=>(s.eggs||0)>=3],['boss1','⚔️','ניצחון על מלך',s=>Object.keys(s.bossW||{}).length>=1],
-  ['boss4','🏰','ניצחון על כל המלכים',s=>Object.keys(s.bossW||{}).length>=4],['shop5','🛍️','5 פריטים מהחנות',s=>(s.own||[]).length>=5],['games','🎮','כל משחקי הפרס',s=>PZ.every(p=>(s.pz||{})[p.id]&&Object.keys(s.pz[p.id].best||{}).length)],
+  ['boss4','🏰','ניצחון על כל המלכים',s=>Object.keys(s.bossW||{}).length>=BOSS.length],['shop5','🛍️','5 פריטים מהחנות',s=>(s.own||[]).length>=5],['games','🎮','כל משחקי הפרס',s=>PZ.every(p=>(s.pz||{})[p.id]&&Object.keys(s.pz[p.id].best||{}).length)],
   ['zoo8','🏡','הגן מלא',s=>Object.keys((s.zoo||{}).s||{}).length>=8],['pet7','🍖','7 ימי האכלה ברצף',s=>(s.petStreak||0)>=7],['han8','🕎','8 נרות חנוכה',s=>((s.han||{}).d||[]).length>=8],
   ['lv5','⭐','רמה 5',s=>xpLv(s.xp||0)>=5],['lv10','🌠','רמה 10',s=>xpLv(s.xp||0)>=10]];
 function achCheck(){const first=!st.ach;st.ach=st.ach||{};let n=0;
@@ -1790,7 +1841,8 @@ $('zooBack').addEventListener('click',()=>{ZOO=null;openMap()});
 /* ---------- tap an animal: each one has its own move ---------- */
 const RX=[{e:'🍊',snd:[392,523,659,523],fx:'none'},{e:'✨',snd:[784,988,1175,1568],fx:'pulse'},{e:'🦴',snd:[523,440,523,440],fx:'hop'},{e:'💕',snd:[659,784,659],fx:'none'},
   {e:'💥',snd:[196,165,147],fx:'shake'},{e:'🎋',snd:[330,392,494,392],fx:'none'},{e:'🥕',snd:[880,1175,1319],fx:'twist'},{e:'❄️',snd:[988,880,988,1175],fx:'hop'},
-  {e:'🍂',snd:[587,698,880,1047],fx:'none'},{e:'💚',snd:[523,659,784,659],fx:'hop'}];
+  {e:'🍂',snd:[587,698,880,1047],fx:'none'},{e:'💚',snd:[523,659,784,659],fx:'hop'},
+  {e:'💦',snd:[880,1175,1568],fx:'hop'},{e:'🫧',snd:[523,392,523,659],fx:'none'},{e:'🌈',snd:[659,784,988,1319],fx:'pulse'},{e:'💫',snd:[1047,880,1175],fx:'twist'}];
 for(const p of PRIZES)ANIM['r_'+p[0]]={n:10,ms:95};
 const RXT={};
 function drawReact(c,i,el,x,y,w,h){const k=PRIZES[i][0],R=RX[i],D=1150;if(el>D||el<0)return false;const a=ANIM['r_'+k],im=seekImg('an_r_'+k),u=el/D;
@@ -1812,7 +1864,7 @@ $('coll').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iOS: keep playing even when the ring/silent switch is on silent
 function SO(){st.snd=st.snd||{m:1,s:1,v:1};return st.snd}
 function AC(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}return actx}
-const SFXN=['correct','wrong','coin','fanfare','tada','pop','bonk','whoosh','splash','boing','chest','crack','punch','roar','munch','camera','levelup',...PRIZES.map(p=>'a_'+p[0])];
+const SFXN=['correct','wrong','coin','fanfare','tada','pop','bonk','whoosh','splash','boing','chest','crack','punch','roar','munch','camera','levelup','bubble',...PRIZES.map(p=>'a_'+p[0])];
 const SB={};let sfxLoading=false,gestured=false,lastFan=0;
 function sfxLoad(){if(sfxLoading)return;const c=AC();if(!c)return;sfxLoading=true;
   for(const n of SFXN)fetch('snd/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{if(buf)SB[n]=buf}).catch(()=>{})}
