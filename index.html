@@ -206,6 +206,12 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .coll img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto}
 .coll .no img{filter:brightness(0);opacity:.18}
 .coll b{display:block;font-size:15px}
+.coll .r3d{position:absolute;top:4px;left:4px;z-index:3;border:0;border-radius:10px;padding:2px 7px;font:700 11px "Varela Round",sans-serif;background:linear-gradient(#4dabf7,#1c7ed6);color:#fff;box-shadow:0 2px 0 #1864ab;cursor:pointer}
+#rotOv{z-index:31}
+#rotOv .box{background:radial-gradient(circle at 50% 40%,#d0f4ff,#4dabf7 70%,#1971c2)}
+#rotOv h2{color:#fff;text-shadow:0 2px 0 #1864ab}#rotOv p{color:#e7f5ff;font-weight:700;margin:6px 0 12px}
+#rotV{width:260px;height:260px;margin:0 auto;background-repeat:no-repeat;background-size:6240px 260px;touch-action:none;cursor:grab;filter:drop-shadow(0 10px 12px #0005)}
+#rotV:active{cursor:grabbing}
 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .links button{border:0;background:#e9f6ff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:44px}
 .xf textarea{width:100%;min-height:76px;font:14px/1.4 monospace;direction:ltr;border:2px solid #cfe9d8;border-radius:14px;padding:8px;user-select:text;-webkit-user-select:text;resize:none;color:var(--ink)}
@@ -456,11 +462,12 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><button class="big-btn" id="whlB">מסובבים!</button><div class="links"><button id="whlClose">סגירה</button></div></div></div>
 <div class="ov" id="famOv"><div class="box"><h2>🏆 טבלת המשפחה</h2><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
 
+<div class="ov" id="rotOv"><div class="box"><h2 id="rotN"></h2><div id="rotV" role="img"></div><p>גוררים עם האצבע כדי לסובב 👆</p><div class="links"><button id="rotX">סגירה</button></div></div></div>
 <div class="ov" id="collOv"><div class="box">
   <h2>האוסף של <span id="cName"></span></h2>
   <p id="cSum"></p>
   <div id="cRank"></div>
-  <div class="sset"><button id="sMus">🎵 מוזיקה</button><button id="sSnd">🔊 צלילים</button><button id="sVib">📳 רטט</button></div>
+  <div class="sset"><button id="sMus">🎵 מוזיקה</button><button id="sSnd">🔊 צלילים</button><button id="sVib">📳 רטט</button><button id="sNar">🗣️ קריין</button></div>
   <button class="cshare" id="cShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> שתף עם חבר</button>
   <div id="cMem"></div>
   <div class="coll" id="coll"></div>
@@ -717,7 +724,7 @@ function fxDraw(now){
    ========================================================= */
 let screen='';
 function applyTheme(m){const b=m===true;document.documentElement.classList.toggle('boy',b);ACC=b?'#3d7bff':'#ff4fa3'}
-function show(id){screen=id;musicFor(id);if(id!=='setup')applyTheme(st.male);for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
+function show(id){if(id!=='play'&&typeof narStop==='function')narStop();screen=id;musicFor(id);if(id!=='setup')applyTheme(st.male);for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
   $('badge').classList.toggle('on',id==='mapui');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'||id==='run'||id==='seek'||id==='arc'||id==='zoo'?'hidden':'visible';badge()}
 function badge(){if(st.coins==null)st.coins=st.ok;$('bAv').src=AIMG(st.av);$('bName').textContent=st.name;$('bInfo').innerHTML=coinify(`🪙 ${st.coins} · תחנה ${Math.min(st.level,LEVELS)}`);xpUi();
   const e=st.eq||{};$('bHat').hidden=!e.hat;if(e.hat)$('bHat').src=IMG(e.hat);$('bAv').style.borderColor={f_gold:'#ffc83d',f_ice:'#74c0fc',f_rainbow:'#9775fa',f_fire:'#ff922b'}[e.frame]||'';$('pCoins').textContent=st.coins}
@@ -828,6 +835,7 @@ function startLevel(){
 }
 function renderPlay(){
   const x=q();$('pTitle').textContent=`תחנה ${st.level}`;
+  {const k=st.level+'|'+st.pi+'|'+x.join(',');if(k!==narKey&&!typed&&gestured){narKey=k;narQ(x)}}
   $('dots').innerHTML=Array.from({length:PER},(_,i)=>`<i class="${i<st.lv?'ok':i===st.lv?'now':''}"></i>`).join('');
   $('eq').classList.toggle('long',Math.max(x[0],x[2],x[3])>=100);$('eq').innerHTML=`<span>${x[0]}</span><span class="op">${x[1]}</span><span>${x[2]}</span><span>=</span><span class="ans" id="ans">${typed||'?'}</span>`;
   const left=st.level%2?PER*2-st.lv:PER-st.lv;
@@ -843,7 +851,7 @@ function party(text){if(performance.now()-lastFan>1500)sfx('tada',.8);
 function check(){
   if(busy||!typed)return;const x=q();
   if(Number(typed)===x[3]){
-    busy=true;$('ans').classList.add('ok');$('msg').textContent=praise();
+    busy=true;$('ans').classList.add('ok');$('msg').textContent=praise();narPraise();
     const pk=prz(st.ok);animal(pk,st.lv,false,true);st.coll[pk][0]++;st.ok++;st.lv++;if(tries===0)st.ft++;st.pi++;
     if(tries===0){streak++;st.coins=(st.coins||0)+1;if(streak%5===0){st.coins+=3;coinPop(`🔥 ${streak} ברצף! +4 🪙`);setTimeout(()=>tone([784,1047,1319]),250)}else coinPop('+1 🪙')}
     else{streak=0;st.coins=(st.coins||0)+1;coinPop('+1 🪙')}if(streak>(st.bestStreak||0))st.bestStreak=streak;showStreak();fxCorrect();
@@ -852,9 +860,9 @@ function check(){
     else setTimeout(()=>{typed='';tries=0;busy=false;$('msg').innerHTML='&nbsp;';renderPlay()},1100);
   }else{
     tries++;streak=0;showStreak();if(!sfx('wrong'))tone([220]);haptic([30,40,30]);const c=$('card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
-    if(tries>=2){busy=true;$('msg').textContent=`התשובה היא ${x[3]}. ננסה תרגיל אחר!`;typed=String(x[3]);renderPlay();st.pi++;save();
+    if(tries>=2){busy=true;$('msg').textContent=`התשובה היא ${x[3]}. ננסה תרגיל אחר!`;narAns(x[3]);typed=String(x[3]);renderPlay();st.pi++;save();
       setTimeout(()=>{typed='';tries=0;busy=false;$('msg').innerHTML='&nbsp;';renderPlay()},2200)}
-    else{$('msg').textContent=g('כמעט! נסה שוב 💪','כמעט! נסי שוב 💪');typed='';renderPlay()}
+    else{$('msg').textContent=g('כמעט! נסה שוב 💪','כמעט! נסי שוב 💪');narRetry();typed='';renderPlay()}
   }
 }
 let doneFrom=0;
@@ -1164,7 +1172,7 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 /* collection */
 function openColl(){
   $('cName').textContent=st.name;$('cSum').innerHTML=coinify(`🪙 ${st.coins||0} מטבעות · ${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:''));
-  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
+  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}">${(s||b)&&ROT3D.includes(p[0])?'<button class="r3d" aria-label="לסובב בתלת מימד">3D 🔄</button>':''}<img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
   $('cMem').innerHTML=(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
@@ -1855,14 +1863,25 @@ function drawReact(c,i,el,x,y,w,h){const k=PRIZES[i][0],R=RX[i],D=1150;if(el>D||
   c.restore();c.font=`${Math.round(Math.max(16,w*.22))}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.globalAlpha=Math.max(0,1-u);
   for(let j=0;j<3;j++){const ang=-Math.PI/2+(j-1)*.75;c.fillText(R.e,x+Math.cos(ang)*w*.55*u,y-h*.65+Math.sin(ang)*h*.45*u)}c.globalAlpha=1;return true}
 function reactGo(key,i){RXT[key]=performance.now();if(!sfx('a_'+PRIZES[i][0]))tone(RX[i].snd);haptic(30)}
+/* 3D turntable: Meshy models rendered to 24-frame sprite strips (img/rot_*.webp); drag to spin */
+const ROT3D=['dolphin','turtle','octo','seahorse'],ROTN=24;let R3=null;
+function open3d(i){const k=PRIZES[i][0],v=$('rotV');$('rotN').textContent=PRIZES[i][1];v.setAttribute('aria-label',PRIZES[i][1]+' בתלת מימד');v.style.backgroundImage=`url(${IMG('rot_'+k)})`;
+  R3={f:0,drag:null,auto:true,last:performance.now()};$('rotOv').classList.add('on');if(!sfx('a_'+k))tone([660]);haptic(20);
+  (function spin(t){if(!R3||!$('rotOv').classList.contains('on'))return;if(R3.auto){R3.f=(R3.f+(t-R3.last)/90)%ROTN}R3.last=t;
+    const W=v.clientWidth;v.style.backgroundSize=`${W*ROTN}px ${W}px`;v.style.backgroundPosition=`${-Math.floor(R3.f)*W}px 0`;requestAnimationFrame(spin)})(performance.now())}
+$('rotV').addEventListener('pointerdown',e=>{if(!R3)return;R3.auto=false;R3.drag=[e.clientX,R3.f];$('rotV').setPointerCapture(e.pointerId)});
+$('rotV').addEventListener('pointermove',e=>{if(!R3||!R3.drag)return;const nf=R3.drag[1]-(e.clientX-R3.drag[0])/12;const was=Math.floor(R3.f);R3.f=((nf%ROTN)+ROTN)%ROTN;if(Math.floor(R3.f)!==was&&Math.floor(R3.f)%6===0)haptic(5)});
+const rotEnd=()=>{if(R3)R3.drag=null};$('rotV').addEventListener('pointerup',rotEnd);$('rotV').addEventListener('pointercancel',rotEnd);
+$('rotX').addEventListener('click',()=>{$('rotOv').classList.remove('on');R3=null});
+$('rotOv').addEventListener('click',e=>{if(e.target.id==='rotOv'){$('rotOv').classList.remove('on');R3=null}});
 function bigTap(x,y){const m=MK.find(m=>m.t==='big'&&m.hit&&Math.hypot(x-m.hit[0],y-m.hit[1])<m.hit[2]);if(!m)return false;reactGo('b'+m.i,m.bk);return true}
-$('coll').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no')||t.querySelector('canvas'))return;const i=+t.dataset.i,img=t.querySelector('img'),c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);
+$('coll').addEventListener('click',e=>{const r3=e.target.closest('.r3d');if(r3){open3d(+r3.parentNode.dataset.i);return}const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no')||t.querySelector('canvas'))return;const i=+t.dataset.i,img=t.querySelector('img'),c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);
   c.className='rxc';c.width=130*d;c.height=120*d;t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo('c'+i,i);
   (function fr(){const el=performance.now()-RXT['c'+i];x.clearRect(0,0,130,120);if(drawReact(x,i,el,65,104,80,80))requestAnimationFrame(fr);else{c.remove();img.style.visibility=''}})()});
 
 /* ---------- sound, music & haptics ---------- */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iOS: keep playing even when the ring/silent switch is on silent
-function SO(){st.snd=st.snd||{m:1,s:1,v:1};return st.snd}
+function SO(){st.snd=st.snd||{m:1,s:1,v:1,n:1};return st.snd}
 function AC(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}return actx}
 const SFXN=['correct','wrong','coin','fanfare','tada','pop','bonk','whoosh','splash','boing','chest','crack','punch','roar','munch','camera','levelup','bubble',...PRIZES.map(p=>'a_'+p[0])];
 const SB={};let sfxLoading=false,gestured=false,lastFan=0;
@@ -1883,13 +1902,36 @@ function music(track,vol){bgmWant=[track,vol];if(!gestured)return;musicNode();if
 function musicFor(id){const zt='m_zone'+(zoneOf(Math.min(st.level,LEVELS))+1);
   if(id==='mapui')music('m_zone'+((lastZone<0?zoneOf(Math.min(st.level,LEVELS)):lastZone)+1),.5);else if(id==='play')music(zt,.2);
   else if(id==='arc'||id==='run'||id==='seek'||id==='mem')music('m_game',.32);else if(id==='zoo')music('m_zone1',.4);else music('m_zone1',.32)}
-document.addEventListener('pointerdown',()=>{AC();if(!gestured){gestured=true;sfxLoad();musicFor(screen)}},{capture:true});
+document.addEventListener('pointerdown',()=>{AC();if(!gestured){gestured=true;sfxLoad();narLoad();musicFor(screen);if(screen==='play'&&!busy&&!typed){narKey='';renderPlay()}}},{capture:true});
 document.addEventListener('click',e=>{if(e.target.closest('button,.memb,.fam,.sit button,#coll [data-i]')){sfx('pop',.45);haptic(10)}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)BGM.pause();else if(bgmCur&&SO().m){AC();BGM.play().catch(()=>{})}});
-function sndUi(){const S=SO();for(const [id,k] of [['sMus','m'],['sSnd','s'],['sVib','v']])$(id).setAttribute('aria-pressed',String(!!S[k]))}
+function sndUi(){const S=SO();for(const [id,k] of [['sMus','m'],['sSnd','s'],['sVib','v']])$(id).setAttribute('aria-pressed',String(!!S[k]));$('sNar').setAttribute('aria-pressed',String(narOn()))}
 $('sMus').addEventListener('click',()=>{const S=SO();S.m=S.m?0:1;save();sndUi();musicFor(screen)});
 $('sSnd').addEventListener('click',()=>{const S=SO();S.s=S.s?0:1;save();sndUi();if(S.s)sfx('pop')});
 $('sVib').addEventListener('click',()=>{const S=SO();S.v=S.v?0:1;save();sndUi();haptic(30)});
+$('sNar').addEventListener('click',()=>{const S=SO();S.n=narOn()?0:1;save();sndUi();if(S.n){narLoad();narSay(['p2'])}else narStop()});
+
+/* ---------- Hebrew narrator (ElevenLabs voice "Shani", clips in snd/v_*.mp3) ---------- */
+// numbers are said in counting (feminine) form; the last part takes the vav: 347 → שלוש מאות ארבעים ושבע
+function narOn(){return SO().n!==0}
+const NB={};let narLoading=false,narTok=0,narSrc=[],narKey='';
+const NARN=[...Array.from({length:21},(_,i)=>'n'+i),...[30,40,50,60,70,80,90,100,200,300,400,500,600,700,800,900,1000].map(i=>'n'+i),
+  ...Array.from({length:19},(_,i)=>'w'+(i+1)),...[20,30,40,50,60,70,80,90].map(i=>'w'+i),'q','plus','minus','times','div','ans','p1','p2','p3','p4','p5','r1','r2'];
+function narLoad(){if(narLoading||!narOn())return;const c=AC();if(!c)return;narLoading=true;
+  for(const n of NARN)fetch('snd/v_'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{if(buf)NB[n]=buf}).catch(()=>{})}
+function numWords(n){if(n<=20||n===1000)return['n'+n];const h=Math.floor(n/100),r=n%100,P=[];if(h)P.push(h*100);
+  if(r){if(r<20)P.push(r);else{P.push(r-r%10);if(r%10)P.push(r%10)}}
+  return P.map((v,i)=>(i===P.length-1&&P.length>1?'w':'n')+v)}
+function narStop(){narTok++;for(const s of narSrc)try{s.stop()}catch(e){}narSrc=[]}
+function narSay(parts,delay=0){if(!narOn())return;narStop();const c=AC();if(!c)return;narLoad();const tok=narTok;
+  setTimeout(()=>{if(tok!==narTok)return;let t=c.currentTime+.05;
+    for(const n of parts){const b=NB[n];if(!b)continue;const s=c.createBufferSource(),gn=c.createGain();s.buffer=b;gn.gain.value=1.1;s.connect(gn).connect(c.destination);s.start(t);narSrc.push(s);t+=b.duration-.03}
+  },delay)}
+const NOPS={'+':'plus','−':'minus','×':'times','÷':'div'};
+function narQ(x){narSay(['q',...numWords(x[0]),NOPS[x[1]],...numWords(x[2])],350)}
+function narPraise(){narSay(['p'+(1+Math.floor(Math.random()*5))],250)}
+function narRetry(){narSay(['r1'],250)}
+function narAns(n){narSay(['ans',...numWords(n),'r2'],250)}
 
 /* ---------- hooks from the game ---------- */
 function fxCorrect(){addXp(10);eggAdd(1);addPts(1);const D=dayState();D.ans++;mis('ans',1);mis('streak',streak,true);

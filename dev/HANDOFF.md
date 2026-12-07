@@ -1,6 +1,6 @@
 # ZooMath: handoff notes for the next working session
 
-## Current state (version 35, 7.12)
+## State in version 35 (7.12)
 - **Zone 5, "שונית האלמוגים":**
   - Stations 61–75. `NZ` = number of map tiles (`PATHS.length`).
   - Assets: `img/map5.webp`, `img/st5.webp`.
@@ -13,21 +13,21 @@
   - Assets: `pz_pearl`, `pz_jelly`, `snd/bubble`.
 - **Placeholder:** `snd/m_zone5.mp3` is a copy of `m_zone3` until real reef music exists.
 
-## Still to do (approved by Ilan on 7.12)
-1. **Hebrew narrator (ElevenLabs).**
-   - Voice: "Shani – Warm, Professional Hebrew" (`nuuc5IxOF8nXjwigOQWK`), model `eleven_v3`.
-   - A numbers take already exists: flow `PoWSJAfRGT3qGN5GDDm2`, generation `E09mwYBsas5d25xQAa91`. It covers 0–20, the tens, the hundreds and 1000, separated by "…".
-   - Still needed:
-     - Vav-prefixed forms: ואחת…ותשע, ועשר…ותשע עשרה, ועשרים…ותשעים.
-     - Words: "כמה זה", ועוד, פחות, כפול, חלקי.
-     - Praise and retry lines, in gender-neutral wording.
-   - Split each take on silences into `snd/v_*.mp3`, then add a narrator toggle (🗣️) next to the music/sound/vibration toggles.
-2. **Reef music (ElevenLabs):** a looping underwater/tropical track that replaces `snd/m_zone5.mp3`.
-3. **Meshy 3D:** dolphin, turtle, octopus and seahorse as 3D models. Render 360° turntable sprite strips for the collection, so kids can rotate an animal with a finger.
-   - Budget: about 30 credits per model, 120 approved.
-   - Sign in with `meshy auth login --device`.
+## Version 36 (7.12): the approved list is done
+- **Hebrew narrator (🗣️ קריין):** ElevenLabs voice "Shani" (`nuuc5IxOF8nXjwigOQWK`, eleven_v3), flow `PoWSJAfRGT3qGN5GDDm2`.
+  - 78 clips in `snd/v_*.mp3`: `v_n*` = numbers (0–20, tens, hundreds, 1000), `v_w*` = vav forms (ו1–ו19, ו20–ו90), and `v_q` (כמה זה), `v_plus/minus/times/div`, `v_ans` (התשובה היא), `v_p1–p5` (praise), `v_r1` (כמעט! עוד ניסיון), `v_r2` (לא נורא, ננסה תרגיל אחר).
+  - `numWords(n)` assembles any number from 0 to 1000; only the last part takes the vav (347 → n300 n40 w7).
+  - Says each new exercise in the station screen (`narQ`), plus praise, retry, and the answer after two mistakes. Stops when leaving the screen.
+  - Toggle `sNar` in the collection; `st.snd.n` (on by default, 0 = off).
+- **Reef music:** `snd/m_zone5.mp3` is now a real ElevenLabs track (music_v2_5), with a 2s crossfade for a seamless loop. The other take (generation `LP9uH7VLMnSfM6bCkvn0` = the one used, `cFXoYihs39Oy3LQCXKlF` = alternative) is on the same flow.
+- **Meshy 3D:** 4 image-to-3d models made from `p_*.webp` (30 credits each, 120 total). Task ids: dolphin `01a2509d-7eb3-7030-b204-36ece338fa35`, turtle `01a2509d-8f45-722a-ab4d-65a6a9cdd90b`, octo `01a2509d-9b24-715c-bc98-85aed62a467d`, seahorse `01a2509d-a837-7137-8c66-eee3e6909ca4`.
+  - Rendered with three.js into 24-frame strips of 256px: `img/rot_*.webp`.
+  - In the collection, an animal already collected gets a "3D 🔄" button that opens `rotOv`: it spins on its own until touched, then drags with a finger. `ROT3D` lists the animals that have a strip.
+  - The GLBs are not in the repo (26–75MB); download them again with `meshy download --resource image-to-3d --task-id …`.
 
-These downloads need network access to `*.meshy.ai`, `*.elevenlabs.io` and `elevenlabsusercontent.com`. On 7.12 the session was blocked.
+## Open ideas (not approved; ask first)
+- The narrator only reads the main station exercises, not the mini-games.
+- 3D for the land animals too (another ~30 credits each).
 
 ## Rules from Ilan
 - Ask before adding anything new or spending credits.
