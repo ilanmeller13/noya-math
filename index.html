@@ -120,7 +120,6 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <style>
 #mapui{position:fixed;inset:0;z-index:5;pointer-events:none}
 .zone{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#ffffffe0;border-radius:14px;padding:4px 18px;font:700 19px Fredoka,"Varela Round",sans-serif;box-shadow:0 4px 12px #0004;white-space:nowrap;transition:opacity .3s}
-.drag{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
 </style>
 <style>
 .share{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;align-items:center;gap:6px;background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px 8px 10px;font:700 15px "Varela Round",sans-serif;box-shadow:0 3px 0 #128c4a,0 4px 12px #0004;pointer-events:auto;min-height:44px;white-space:nowrap}
@@ -132,7 +131,6 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="mapbtns"><button id="shopBtn" aria-label="חנות המזכרות"><img src="img/h_crown.webp" alt=""><small>חנות</small></button><button id="chestBtn" aria-label="תיבת אוצר יומית" hidden><img src="img/pz_chest.webp" alt=""><small>מתנה!</small></button><button id="whlBtn" aria-label="גלגל המזל" hidden><span class="em">🎡</span><small>סיבוב!</small></button><button id="eggBtn" aria-label="ביצת הפתעה"><img src="img/egg.webp" alt=""><small>0/30</small></button></div>
   <div class="mapbtns r"><button id="misBtn" aria-label="משימות יומיות"><span class="em">📋</span><small>0/3</small></button><button id="albBtn" aria-label="האלבום"><span class="em">📒</span><small>אלבום</small></button><button id="famBtn" aria-label="טבלת המשפחה"><span class="em">🏆</span><small>משפחה</small></button><button id="hanBtn" aria-label="חנוכה" hidden><span class="em">🕎</span><small>0/8</small></button></div>
   <div class="zone" id="zoneName"></div>
-  <div class="drag">גוררים כדי לטייל · לוחצים על מספר התחנה כדי לשחק</div>
 </section>
 
 <style>
@@ -193,6 +191,8 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <style>
 .ov{position:fixed;inset:0;z-index:30;background:#0008;display:none;place-items:center;padding:16px}
 .ov.on{display:grid}
+.xbtn{position:sticky;top:0;float:left;z-index:5;width:40px;height:40px;margin:-10px 0 0 -6px;border:0;border-radius:50%;background:#f1f3f5;color:#495057;font:700 20px/40px sans-serif;cursor:pointer;box-shadow:0 2px 6px #0002;padding:0}
+.xbtn:active{transform:scale(.92)}
 .box{background:#fff;border-radius:28px;padding:22px 18px;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 50px #0006;max-height:88vh;overflow:auto}
 .box h2{font:700 30px Fredoka,"Varela Round",sans-serif;margin-bottom:8px}
 .box .hero{width:140px;height:140px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 6px 8px #0004)}
@@ -561,6 +561,10 @@ PATHS.forEach((pts,k)=>{
 // full path (monotonic upward) for walking
 const GP=[];PATHS.forEach((pts,k)=>pts.forEach(p=>{if((k===0||p[1]<=95)&&(k===NZ-1||p[1]>=5))GP.push(toW(k,p))}));
 const zoneOf=i=>Math.min(NZ-1,Math.floor((Math.max(1,i)-1)/PERZ));
+const openZ=()=>st&&st.level>LEVELS?NZ:zoneOf(Math.min(st?st.level:1,LEVELS))+1;   // worlds shown on the map; the rest are clouds
+const CLG=.62;   // world-units (map widths) between the clouds of locked worlds
+const cloudY=j=>(tileTop(openZ()-1)-.03*AR-(j-openZ())*CLG);   // cloud of locked world j (map-width units)
+const mapTop=()=>openZ()>=NZ?0:(cloudY(NZ-1)-.45)*W;
 function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<A.y&&p.y>B.y),B]}
 
 /* =========================================================
@@ -581,7 +585,8 @@ const px=p=>({x:p.x*W,y:p.y*W});
 let pinPos={x:0,y:0},hopY=0;
 function drawMarks(){
   if(!W)return;MK=[];
-  for(let i=1;i<=LEVELS;i++){const p=px(STN[i-1]);MK.push({t:'st',i,x:p.x,y:p.y,s:20});
+  const lastSt=Math.min(LEVELS,openZ()*PERZ);
+  for(let i=1;i<=lastSt;i++){const p=px(STN[i-1]);MK.push({t:'st',i,x:p.x,y:p.y,s:20});
     if(i<st.level&&i%2===0&&!(i===4&&st.chase)){const bk=bigFor(i),side=STN[i-1].x<.5?1:-1;MK.push({t:'big',i,bk,x:p.x+side*W/MZ*.2,y:p.y+6,sz:W/MZ*.19,s:W/MZ*.057})}}
   if(avFor!==st.av){avFor=st.av;AV=new Image();AV.src=AIMG(st.av)}
   placeMe();
@@ -592,7 +597,7 @@ function placeMe(){meX=pinPos.x+36;meY=pinPos.y-10}
 // camera
 let mode='off',camY=0,camT=0,vel=0,tilt=26,tiltT=26,ry=0,ryT=0,walk=null,lastZone=-1;
 const rowY=(Yr,tD=TILT)=>{const T=tD*Math.PI/180;return Yr/(S3*(Math.cos(T)+Yr*Math.sin(T)/D3))};   // screen row (relative to origin) -> world offset
-const clampC=y=>{const oy=vh*.62,lo=-oy-rowY(-oy)-vh*.12,hi=TOTH*W-oy-rowY(vh-oy);return Math.max(lo,Math.min(hi,y))};
+const clampC=y=>{const oy=vh*.62,lo=mapTop()-oy-rowY(-oy)-vh*.12,hi=TOTH*W-oy-rowY(vh-oy);return Math.max(lo,Math.min(hi,y))};
 const camFor=y=>clampC(y-vh*.62);
 let drag=null;
 function hitPlay(cx,cy){const x=cx,y=cy;
@@ -636,23 +641,41 @@ function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-
   mx.shadowColor='rgba(0,0,0,.4)';mx.shadowBlur=14;mx.shadowOffsetY=6;mx.beginPath();mx.arc(X,cy,R,0,7);mx.fill();mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
   drawAva(mx,X,cy,R,now);drawPet(mx,X+R+24,Y-2,now);
   ME.hit=[X,cy,R]}
+// a stack of clouds above the open world: each one carries the name of the next world, the last one at the top
+function cloudShape(X,Y,w,seed){const P=[[0,0,.34],[-.3,.05,.25],[.3,.06,.26],[-.15,-.16,.24],[.17,-.17,.25],[-.47,.14,.16],[.48,.15,.17],[0,.14,.3]];
+  mx.beginPath();for(const [dx,dy,r] of P){const j=1+Math.sin(seed*3.1+dx*7)*.06;mx.moveTo(X+dx*w+r*w*j,Y+dy*w);mx.arc(X+dx*w,Y+dy*w,r*w*j,0,7)}}
+function drawClouds(T,now){const OZ=openZ();
+  for(let j=NZ-1;j>=OZ;j--){const p=proj(W/2,cloudY(j)*W,T);if(!p||p.Y<-vh*.4||p.Y>vh*1.4)continue;
+    const w=Math.min(VW*1.15,560)*p.k*(j===OZ?1.25:1),X=p.X+(RM?0:Math.sin(now/2400+j)*6),Y=p.Y+(RM?0:Math.sin(now/1900+j*2)*4);
+    // puffs joining this cloud to the one above
+    if(j<NZ-1){const q=proj(W/2,cloudY(j+1)*W,T);if(q){mx.fillStyle='rgba(255,255,255,.92)';for(let t=.25;t<.8;t+=.18){const x=X+(q.X-X)*t+Math.sin(t*9+j)*w*.12,y=Y+(q.Y-Y)*t;mx.beginPath();mx.arc(x,y,w*(.13+Math.sin(t*3)*.03),0,7);mx.fill()}}}
+    mx.save();mx.shadowColor='rgba(40,70,110,.35)';mx.shadowBlur=24;mx.shadowOffsetY=10;mx.fillStyle='#fff';cloudShape(X,Y,w,j);mx.fill();mx.restore();
+    mx.fillStyle='rgba(190,215,240,.55)';cloudShape(X,Y+w*.07,w*.92,j+.5);mx.save();mx.clip();mx.fillStyle='#fff';cloudShape(X,Y-w*.02,w*.95,j);mx.fill();mx.restore();
+    const fs=Math.round(Math.max(15,Math.min(26,w*.065)));mx.font=`700 ${fs}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';
+    const ty=Y-w*.27;mx.lineWidth=5;mx.strokeStyle='#fff';mx.strokeText('🔒 '+ZONES[j],X,ty);mx.fillStyle='#2f4f7a';mx.fillText('🔒 '+ZONES[j],X,ty);
+    if(j===OZ){mx.font=`600 ${Math.round(fs*.62)}px "Varela Round",sans-serif`;mx.fillStyle='#5b7aa3';mx.fillText(`נפתח אחרי תחנה ${OZ*PERZ}`,X,ty+fs*1.05)}}}
 function drawMap(tD,sway,now){
   const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);
   // gentle camera sway around the focus point, drawn into the canvas (no CSS transform on the layer)
   mx.setTransform(mdpr,0,0,mdpr,0,0);const sc=1.04;mx.translate(ox,oy);mx.scale(sc,sc);mx.translate(-ox,-oy);
   if(Z){mx.translate(Z.ox,Z.oy);mx.scale(Z.s,Z.s);mx.translate(-Z.ox,-Z.oy)}
+  const OZ=openZ(),UT=OZ>=NZ?-1e9:tileTop(OZ-1)*W;let sky=null;
+  if(OZ<NZ){sky=mx.createLinearGradient(0,-vh*.2,0,vh);sky.addColorStop(0,'#7cc4ef');sky.addColorStop(.6,'#bfe3f7');sky.addColorStop(1,'#e8f6fd')}
   for(let Y=-step*4;Y<vh+step*4;Y+=step){
-    const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05)continue;
-    const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;if(wy1<=0||wy0>=TW)continue;
+    const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05){if(sky){mx.fillStyle=sky;mx.fillRect(-VW,Y,VW*3,step+.7)}continue}
+    const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;
+    if(sky&&wy0<UT+W*.02){mx.fillStyle=sky;mx.fillRect(-VW,Y,VW*3,step+.7)}
+    if(wy1<=0||wy0>=TW)continue;
     const k=S3/(1-S3*((y0+y1)/2)*sn/D3),dw=W*k,dx=ox-dw/2;
-    for(let q=0;q<NZ;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
+    for(let q=0;q<OZ;q++){const top=tileTop(q)*W,v0=(wy0-top)/TH,v1=(wy1-top)/TH;if(v1<=0||v0>=1)continue;
       const im=MAPS[q];if(!im.naturalWidth)continue;
       const vm=(v0+v1)/2;let al=1;if(q>0&&vm>.95)al=(1-vm)/.05;if(q===3&&vm<.04)al=vm/.04;if(al<=0)continue;
       const a0=Math.max(0,v0),a1=Math.min(1,v1),ih=im.naturalHeight,f0=(a0-v0)/(v1-v0),f1=(a1-v0)/(v1-v0);
       mx.globalAlpha=Math.min(1,al)*ZA;mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
   }
   mx.globalAlpha=ZA;
+  if(OZ<NZ)drawClouds(T,now);
   // project markers, draw shadows, then markers back to front
   const vis=[];for(const m of MK){m.p=proj(m.x,m.y,T);m.hit=null;if(m.p&&m.p.Y>-160&&m.p.Y<vh+80)vis.push(m)}
   ME.p=proj(meX,meY,T);
@@ -678,7 +701,7 @@ function frame(now){
     tilt+=(tiltT-tilt)*.05;ry+=(ryT-ry)*.05;
     const breath=RM?0:Math.sin(t*.31)*.6;
     placeMe();drawMap(tilt+breath,0,now);
-    const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<NZ;k++)if(cy<tileTop(k-1)+.02*AR)z=k;
+    const cy=(camY+vh*.55)/W;let z=0;for(let k=1;k<NZ;k++)if(cy<tileTop(k-1)+.02*AR)z=k;z=Math.min(z,openZ()-1);
     if(z!==lastZone){lastZone=z;if(screen==='mapui')music('m_zone'+(z+1),.5);$('zoneName').textContent=ZONES[z];$('bg').style.backgroundImage=`url(${IMG('map'+(z+1))})`;fxZone(z)}
   }
   fxDraw(now);
@@ -1966,6 +1989,9 @@ if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWo
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(screen==='play')pend=true;else location.reload()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
   setInterval(()=>{if(pend&&screen!=='play')location.reload()},2000)}
+/* close buttons: a ✕ in the top-left corner of every panel instead of a "סגירה" button at the bottom */
+for(const b of document.querySelectorAll('.ov .box button')){if(b.textContent.trim()!=='סגירה')continue;const box=b.closest('.box'),par=b.parentElement;
+  b.classList.add('xbtn');b.textContent='✕';b.setAttribute('aria-label','סגירה');box.prepend(b);if(par!==box&&par.classList.contains('links')&&!par.children.length)par.remove()}
 }
 </script>
 </body>

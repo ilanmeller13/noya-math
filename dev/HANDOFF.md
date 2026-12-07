@@ -43,6 +43,14 @@
   - The task ids are in Claude's working folder, not in the repo, and the GLBs are not in the repo either.
   - The kids were rigged after remesh; `running_glb_url` comes with the rigging.
 
+## Version 41 (7.12)
+- **Close buttons:** every "סגירה" button inside `.ov .box` is turned on startup into a ✕ (`.xbtn`) in the top-left corner of the panel (sticky while it scrolls). This is a generic snippet at the end of the script, so a new panel with a "סגירה" button gets it automatically.
+- **The hint line at the bottom of the map was removed** (`.drag`).
+- **Worlds open one at a time:** `openZ()` = how many worlds are open (the world of the current station). Only those worlds are drawn on the map, plus their stations.
+  - Above them is a stack of clouds (`drawClouds`), one per locked world, with a 🔒 and the world name on top. The first cloud also says "נפתח אחרי תחנה N". They are joined by small puffs, and the area behind them is sky.
+  - The camera can scroll up to the last cloud (`mapTop()` inside `clampC`). The world label at the top never passes the last open world.
+  - When the player finishes station 15/30/…, the next world opens automatically, since `openZ` depends on `st.level`.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
