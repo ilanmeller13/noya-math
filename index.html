@@ -422,7 +422,10 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .acard.big{width:170px;margin:0 auto 8px;font-size:17px}
 .albg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px}
 .eggw{width:200px;height:220px;margin:0 auto;display:grid;place-items:center;position:relative;touch-action:manipulation;-webkit-user-select:none;user-select:none}.eggw img{max-width:100%;max-height:100%;-webkit-user-drag:none}
-#eggCr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.eggw.tap{cursor:pointer}.eggw.tap img,.eggw.tap #eggCr{animation:eggIdle 1.6s ease-in-out infinite}
+#eggCr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#eggOv{background:rgba(30,40,80,.22);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1)}
+#eggOv .box{background:none;box-shadow:none;overflow:visible}#eggOv h2,#eggOv p{color:#fff;text-shadow:0 2px 6px #0008}#eggOv p{font-weight:700;font-size:17px}
+#eggOv.on .box{animation:whlPop .55s cubic-bezier(.2,1.6,.4,1) both}#eggOv .eggw img{filter:drop-shadow(0 12px 16px #0006)}.eggw.tap{cursor:pointer}.eggw.tap img,.eggw.tap #eggCr{animation:eggIdle 1.6s ease-in-out infinite}
 .eggw.hit img,.eggw.hit #eggCr{animation:eggHit .28s ease-out}@keyframes eggIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}@keyframes eggHit{0%{transform:scale(1) rotate(0)}30%{transform:scale(.92,1.06) rotate(-7deg)}65%{transform:scale(1.04,.97) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
 .eggbar{height:12px;border-radius:99px;background:#f1f3f5;margin:8px auto 4px;max-width:220px;overflow:hidden}.eggbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd43b,#ff922b);border-radius:99px;transition:width .2s}
 .eggPop{position:absolute;pointer-events:none;font:700 22px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #e8590c,0 0 6px #0004;animation:eggPop .7s ease-out forwards}@keyframes eggPop{to{transform:translateY(-46px) scale(1.3);opacity:0}}
@@ -1799,9 +1802,8 @@ function eggCracks(){const c=$('eggCr'),W=c.clientWidth,H=c.clientHeight,d=Math.
 $('eggW').addEventListener('pointerdown',e=>{const E=$('eggOv');if(E.dataset.st!=='tap')return;e.preventDefault();eggTaps++;
   const w=$('eggW');w.classList.remove('hit');void w.offsetWidth;w.classList.add('hit');
   const r=w.getBoundingClientRect(),pp=document.createElement('b');pp.className='eggPop';pp.textContent=eggTaps%2?'טוק!':'קראק!';pp.style.left=(e.clientX-r.left-24)+'px';pp.style.top=(e.clientY-r.top-20)+'px';w.appendChild(pp);setTimeout(()=>pp.remove(),700);
-  $('eggBar').firstChild.style.width=(eggTaps/EGGT*100)+'%';
   if(eggTaps%2===0){eggCracks();if(!sfx('crack',.4+eggTaps/EGGT*.6,1.25-eggTaps/EGGT*.35))tone([300+eggTaps*20]);haptic([25,40,25])}else{if(!sfx('bonk',.35,1.6))tone([700]);haptic(12)}
-  $('eggP').textContent=eggTaps<EGGT?(eggTaps<6?`עוד ${EGGT-eggTaps} הקשות`:eggTaps<12?`היא נסדקת! עוד ${EGGT-eggTaps}`:`כמעט! עוד ${EGGT-eggTaps}`):'';
+  $('eggP').textContent=eggTaps<EGGT?(eggTaps<6?'טוק טוק... משהו זז בפנים!':eggTaps<12?'היא נסדקת! ממשיכים להקיש 👆':'מה יצא מהביצה? 🤔'):'';
   if(eggTaps>=EGGT)eggHatch()});
 function eggHatch(){const E=$('eggOv');
   E.dataset.st='hatch';$('eggW').className='eggw crack';sfx('crack');haptic([20,80,20,80,20]);$('eggB').hidden=true;$('eggT').textContent='היא בוקעת!';
@@ -1814,7 +1816,7 @@ $('eggOv').addEventListener('click',e=>{if(e.target.id==='eggOv'&&$('eggOv').dat
 for(const b of document.querySelectorAll('.ov .box button')){if(b.textContent.trim()!=='סגירה')continue;const box=b.closest('.box'),par=b.parentElement;
   b.classList.add('xbtn');b.textContent='✕';b.setAttribute('aria-label','סגירה');box.prepend(b);if(par!==box&&par.classList.contains('links')&&!par.children.length)par.remove()}
 function openEgg(){const e=st.egg||0,E=$('eggOv');if(e<EGGN){toast(`🥚 הביצה תבקע אחרי עוד ${EGGN-e} תשובות נכונות`);return}
-  E.dataset.st='tap';eggTaps=0;$('eggW').className='eggw tap';$('eggI').src='img/egg.webp';$('eggT').textContent='הביצה מוכנה לבקוע! 🐣';$('eggP').textContent=`מקישים על הביצה ${EGGT} פעמים כדי לבקוע אותה`;$('eggB').textContent='יש!';$('eggB').hidden=true;$('eggBar').hidden=false;$('eggBar').firstChild.style.width='0';E.classList.add('on');requestAnimationFrame(eggCracks)}
+  E.dataset.st='tap';eggTaps=0;$('eggW').className='eggw tap';$('eggI').src='img/egg.webp';$('eggT').textContent='הביצה מוכנה לבקוע! 🐣';$('eggP').textContent='מקישים על הביצה כדי לבקוע אותה 👆';$('eggB').textContent='יש!';$('eggB').hidden=true;$('eggBar').hidden=true;E.classList.add('on');requestAnimationFrame(eggCracks)}
 
 /* ---------- lucky wheel: free spin every day + a spin for every 3-star station ---------- */
 const WHL=[[10,'c','#ffd43b'],[25,'c','#ff922b'],['card','k','#74c0fc'],[50,'c','#ff6b6b'],[5,'e','#b197fc'],[15,'c','#69db7c'],['card','k','#f783ac'],[100,'c','#ffa94d']],WHW=[16,14,12,10,12,16,12,8];

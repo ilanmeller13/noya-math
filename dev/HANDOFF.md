@@ -67,6 +67,9 @@
   - A rainbow rises from behind every cloud, with twinkling stars around it (`sparkle`). Small clouds join the big ones together.
   - World names use 3D text (`text3d`). The top cloud has three big 3D "?" marks in color gradients that bob gently.
 
+- **v44, the egg:** the egg panel opens like the wheel: a pop over a blurred map, with no white background.
+  - It no longer says how many taps are needed: no counter and no progress bar (`eggBar` stays hidden). The messages change with no numbers, and the egg hatches as a surprise after 16 taps (`EGGT`).
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
