@@ -392,6 +392,12 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .toast{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 60px);transform:translateX(-50%);z-index:45;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 8px 24px #0005;font-size:16px;text-align:center;max-width:92vw;animation:tin 3.3s forwards;pointer-events:none}
 @keyframes tin{0%{opacity:0;transform:translate(-50%,-20px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
 .badge .bwrap{position:relative}
+.badge #bAv{width:46px;height:52px;margin:-16px 0 -4px;border:0;border-radius:0;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 3px 3px #0005);transform-origin:50% 100%;animation:bAvIdle 2.6s ease-in-out infinite}
+.badge:active #bAv,.badge.hop #bAv{animation:bAvHop .6s ease-out}
+@keyframes bAvIdle{0%,100%{transform:translateY(0) scale(1,1)}45%,55%{transform:translateY(-4px) scale(.97,1.03)}}
+@keyframes bAvHop{0%{transform:none}30%{transform:translateY(-14px) scale(.92,1.1)}60%{transform:translateY(0) scale(1.1,.9)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.badge #bAv{animation:none}}
+.badge .bhat{left:9px;top:-24px;width:28px}
 .blv{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;line-height:17px!important;font-size:11px!important;border-radius:9px;background:#7048e8;color:#fff;font:700 12px/20px Fredoka,sans-serif;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
 .bxp{display:block;height:4px;border-radius:3px;background:#0002;margin-top:2px;overflow:hidden;width:100%}.bxp b{display:block;height:100%;background:linear-gradient(90deg,#9775fa,#f783ac);border-radius:3px;width:0}
 .mapbtns.r{left:auto;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
@@ -422,7 +428,11 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .eggPop{position:absolute;pointer-events:none;font:700 22px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #e8590c,0 0 6px #0004;animation:eggPop .7s ease-out forwards}@keyframes eggPop{to{transform:translateY(-46px) scale(1.3);opacity:0}}
 .eggw.wob img{animation:wob 1.2s infinite}.eggw.crack img{animation:wob .18s infinite}.eggw.born img{animation:born .6s}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}@keyframes born{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-#whlC{width:min(300px,78vw);height:min(300px,78vw);display:block;margin:6px auto}
+#whlC{width:min(330px,84vw);height:min(330px,84vw);display:block;margin:6px auto;touch-action:none;cursor:grab}
+#whlOv{background:rgba(30,40,80,.22);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1)}
+#whlOv .box{background:none;box-shadow:none;overflow:visible}#whlOv h2,#whlOv p{color:#fff;text-shadow:0 2px 6px #0008}#whlOv p{font-weight:700;font-size:17px}
+#whlOv.on .box{animation:whlPop .55s cubic-bezier(.2,1.6,.4,1) both}@keyframes whlPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+#whlC.drag{cursor:grabbing}
 .whlw{position:relative}.whlw::before{content:"";position:absolute;left:50%;top:-4px;margin-left:-14px;border:14px solid transparent;border-top:26px solid #e03131;z-index:1;filter:drop-shadow(0 2px 2px #0005)}
 .fam{display:flex;align-items:center;gap:10px;width:100%;border:2px solid #eee;background:#fff;border-radius:18px;padding:8px 10px;margin:6px 0;cursor:pointer;text-align:start;font:inherit}
 .fam.me{border-color:var(--pink);background:var(--pinkL)}.fam.arm{border-color:#fcc419;background:#fff9db}
@@ -449,7 +459,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="hanOv"><div class="box"><h2>🕎 חנוכה בגן החיות</h2><div class="hanuk" id="hanC"></div><p id="hanP"></p><div class="links"><button id="hanClose">סגירה</button></div></div></div>
 <div class="ov" id="albOv"><div class="box"><h2>📒 האלבום שלי</h2><div id="albN"></div><div class="stabs" id="albTabs"></div><div class="albg" id="albG"></div><p style="font-size:13px;opacity:.7;margin:10px 0 0">קלף חדש על כל תחנה, במשימות, בגלגל ובביצים. יש קלפים נוצצים ✨ וקלפי זהב 👑! דף שלם = 100 מטבעות</p><div class="links"><button id="albClose">סגירה</button></div></div></div>
 <div class="ov" id="eggOv"><div class="box"><div class="eggw" id="eggW"><img id="eggI" src="img/egg.webp" alt="" draggable="false"><canvas id="eggCr" aria-hidden="true"></canvas></div><div class="eggbar" id="eggBar" hidden><i></i></div><h2 id="eggT"></h2><p id="eggP"></p><button class="big-btn" id="eggB">לבקוע!</button></div></div>
-<div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><button class="big-btn" id="whlB">מסובבים!</button><div class="links"><button id="whlClose">סגירה</button></div></div></div>
+<div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><div class="links"><button id="whlClose">סגירה</button></div></div></div>
 <div class="ov" id="famOv"><div class="box"><h2>🏆 טבלת המשפחה</h2><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
 
 <div class="ov" id="rotOv"><div class="box"><h2 id="rotN"></h2><div id="rotV" role="img"></div><p>גוררים עם האצבע כדי לסובב 👆</p><div class="links"><button id="rotX">סגירה</button></div></div></div>
@@ -495,6 +505,7 @@ const PIMG=i=>IMG('p_'+PRIZES[i][0]);
 const prz=(k,L)=>zoneOf(L==null?st.level:L)===4?SEA0+((k%4)+4)%4:((k%SEA0)+SEA0)%SEA0; // small prize for answer #k
 const AVN=['חתול עם משקפיים','כלב עם לשון','פנדה עם כתר','שועל קורץ','ארנב עם פפיון','דובון עם אוזניות','חזרזיר עם שפם','עופר עם זר פרחים','צפרדע עם משקפי שמש','אריה עם כובע שף','קואלה עם מסטיק','פינגווין עם כובע מסיבה'];
 const AIMG=i=>IMG('a'+(i>=0&&i<12?i:0));
+const AFIMG=i=>IMG('af'+(i>=0&&i<12?i:0));   // the same avatar as a full-body cut-out (map pin + badge)
 const ZONES=["שער גן החיות","ספארי הסוואנה","ג'ונגל הקופים","הקוטב הקפוא","שונית האלמוגים"];
 
 /* ---------- exercises ---------- */
@@ -564,7 +575,7 @@ const zoneOf=i=>Math.min(NZ-1,Math.floor((Math.max(1,i)-1)/PERZ));
 const openZ=()=>st&&st.level>LEVELS?NZ:zoneOf(Math.min(st?st.level:1,LEVELS))+1;   // worlds shown on the map; the rest are clouds
 const CLG=.62;   // world-units (map widths) between the clouds of locked worlds
 const cloudY=j=>(tileTop(openZ()-1)-.03*AR-(j-openZ())*CLG);   // cloud of locked world j (map-width units)
-const mapTop=()=>openZ()>=NZ?0:(cloudY(NZ-1)-.45)*W;
+const mapTop=()=>(cloudY(NZ)-.45)*W;   // a last cloud ("?") always sits above the top world
 function walkPts(a,b){const A=STN[a-1],B=STN[b-1];return [A,...GP.filter(p=>p.y<A.y&&p.y>B.y),B]}
 
 /* =========================================================
@@ -574,7 +585,7 @@ const mc=$('mapc'),mv=mc,mx=mc.getContext('2d');let Z=null,ZA=1;
 let W=0,vh=innerHeight,VW=innerWidth,mdpr=1,lastDims='';
 const MAPS=[...Array(NZ).keys()].map(k=>{const im=new Image();im.decoding='async';im.src=IMG('map'+(k+1));return im});
 const PIM=PRIZES.map((_,i)=>{const im=new Image();im.src=PIMG(i);return im});
-let AV=new Image(),avFor=-2,meX=0,meY=0,MK=[],ME={};
+let AV=new Image(),AVF=new Image(),avFor=-2,meX=0,meY=0,MK=[],ME={};
 const S3=1.13,D3=1100,TILT=26,MZ=1.85;   // MZ: map zoom - more space between stations
 function layout(){
   VW=innerWidth;vh=innerHeight;W=Math.round(Math.min(VW*1.06,820)*MZ);lastDims=VW+'x'+vh;
@@ -588,7 +599,7 @@ function drawMarks(){
   const lastSt=Math.min(LEVELS,openZ()*PERZ);
   for(let i=1;i<=lastSt;i++){const p=px(STN[i-1]);MK.push({t:'st',i,x:p.x,y:p.y,s:20});
     if(i<st.level&&i%2===0&&!(i===4&&st.chase)){const bk=bigFor(i),side=STN[i-1].x<.5?1:-1;MK.push({t:'big',i,bk,x:p.x+side*W/MZ*.2,y:p.y+6,sz:W/MZ*.19,s:W/MZ*.057})}}
-  if(avFor!==st.av){avFor=st.av;AV=new Image();AV.src=AIMG(st.av)}
+  if(avFor!==st.av){avFor=st.av;AV=new Image();AV.src=AIMG(st.av);AVF=new Image();AVF.src=AFIMG(st.av)}
   placeMe();
 }
 function setPin(i){pinPos=px(STN[Math.min(Math.max(i,1),LEVELS)-1])}
@@ -637,6 +648,10 @@ function drawBig(m,now){const im=PIM[m.bk];if(!im.naturalWidth)return;const {X,Y
   m.hit=[X,Y-h/2,Math.max(w,h)*.6];const rt=RXT['b'+m.i];if(rt){if(drawReact(mx,m.bk,now-rt,X,Y,w*1.2,Math.max(h,w)*1.2))return;delete RXT['b'+m.i]}
   mx.drawImage(im,X-w/2,Y-h-b,w,h)}
 function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-16-R;
+  if(AVF.naturalWidth){const w=Math.min(96,W/MZ*.2),h=w*AVF.naturalHeight/AVF.naturalWidth,land=hopY<1.5,sq=RM?1:land?1-.05*Math.abs(Math.sin(now/180)):1.04,rt=RXT.me;   // full-body avatar, hopping like the animals on the map
+    let dy=0,sc=1;if(rt){const e=(now-rt)/700;if(e<1){dy=Math.sin(e*Math.PI)*28;sc=1+Math.sin(e*Math.PI*3)*.08}else delete RXT.me}
+    mx.save();mx.translate(X,Y-2-hopY-dy);mx.scale(sc*(2-sq),sc*sq);mx.shadowColor='rgba(0,0,0,.35)';mx.shadowBlur=10;mx.shadowOffsetY=5;mx.drawImage(AVF,-w/2,-h,w,h);mx.restore();
+    drawPet(mx,X+w*.5+20,Y-2,now);ME.hit=[X,Y-h/2-hopY,Math.max(w,h)*.55];return}
   mx.fillStyle=ACC;mx.beginPath();mx.moveTo(X-10,cy+R-4);mx.lineTo(X,Y-hopY-2);mx.lineTo(X+10,cy+R-4);mx.fill();
   mx.shadowColor='rgba(0,0,0,.4)';mx.shadowBlur=14;mx.shadowOffsetY=6;mx.beginPath();mx.arc(X,cy,R,0,7);mx.fill();mx.shadowColor='transparent';mx.shadowBlur=0;mx.shadowOffsetY=0;
   drawAva(mx,X,cy,R,now);drawPet(mx,X+R+24,Y-2,now);
@@ -645,23 +660,23 @@ function drawMe(now){const p=ME.p;if(!p)return;const {X,Y}=p,k=1,R=34,cy=Y-hopY-
 function cloudShape(X,Y,w,seed){const P=[[0,0,.34],[-.3,.05,.25],[.3,.06,.26],[-.15,-.16,.24],[.17,-.17,.25],[-.47,.14,.16],[.48,.15,.17],[0,.14,.3]];
   mx.beginPath();for(const [dx,dy,r] of P){const j=1+Math.sin(seed*3.1+dx*7)*.06;mx.moveTo(X+dx*w+r*w*j,Y+dy*w);mx.arc(X+dx*w,Y+dy*w,r*w*j,0,7)}}
 function drawClouds(T,now){const OZ=openZ();
-  for(let j=NZ-1;j>=OZ;j--){const p=proj(W/2,cloudY(j)*W,T);if(!p||p.Y<-vh*.4||p.Y>vh*1.4)continue;
+  for(let j=NZ;j>=OZ;j--){const p=proj(W/2,cloudY(j)*W,T);if(!p||p.Y<-vh*.4||p.Y>vh*1.4)continue;
     const w=Math.min(VW*1.15,560)*p.k*(j===OZ?1.25:1),X=p.X+(RM?0:Math.sin(now/2400+j)*6),Y=p.Y+(RM?0:Math.sin(now/1900+j*2)*4);
     // puffs joining this cloud to the one above
-    if(j<NZ-1){const q=proj(W/2,cloudY(j+1)*W,T);if(q){mx.fillStyle='rgba(255,255,255,.92)';for(let t=.25;t<.8;t+=.18){const x=X+(q.X-X)*t+Math.sin(t*9+j)*w*.12,y=Y+(q.Y-Y)*t;mx.beginPath();mx.arc(x,y,w*(.13+Math.sin(t*3)*.03),0,7);mx.fill()}}}
+    if(j<NZ){const q=proj(W/2,cloudY(j+1)*W,T);if(q){mx.fillStyle='rgba(255,255,255,.92)';for(let t=.25;t<.8;t+=.18){const x=X+(q.X-X)*t+Math.sin(t*9+j)*w*.12,y=Y+(q.Y-Y)*t;mx.beginPath();mx.arc(x,y,w*(.13+Math.sin(t*3)*.03),0,7);mx.fill()}}}
     mx.save();mx.shadowColor='rgba(40,70,110,.35)';mx.shadowBlur=24;mx.shadowOffsetY=10;mx.fillStyle='#fff';cloudShape(X,Y,w,j);mx.fill();mx.restore();
     mx.fillStyle='rgba(190,215,240,.55)';cloudShape(X,Y+w*.07,w*.92,j+.5);mx.save();mx.clip();mx.fillStyle='#fff';cloudShape(X,Y-w*.02,w*.95,j);mx.fill();mx.restore();
     const fs=Math.round(Math.max(15,Math.min(26,w*.065)));mx.font=`700 ${fs}px Fredoka,"Varela Round",sans-serif`;mx.textAlign='center';mx.textBaseline='middle';
-    const ty=Y-w*.27;mx.lineWidth=5;mx.strokeStyle='#fff';mx.strokeText('🔒 '+ZONES[j],X,ty);mx.fillStyle='#2f4f7a';mx.fillText('🔒 '+ZONES[j],X,ty);
-    if(j===OZ){mx.font=`600 ${Math.round(fs*.62)}px "Varela Round",sans-serif`;mx.fillStyle='#5b7aa3';mx.fillText(`נפתח אחרי תחנה ${OZ*PERZ}`,X,ty+fs*1.05)}}}
+    const ty=Y-w*.27,lab=j<NZ?'🔒 '+ZONES[j]:'❓ ? ? ?';mx.lineWidth=5;mx.strokeStyle='#fff';mx.strokeText(lab,X,ty);mx.fillStyle='#2f4f7a';mx.fillText(lab,X,ty);
+    if(j===OZ&&j<NZ){mx.font=`600 ${Math.round(fs*.62)}px "Varela Round",sans-serif`;mx.fillStyle='#5b7aa3';mx.fillText(`נפתח אחרי תחנה ${OZ*PERZ}`,X,ty+fs*1.05)}}}
 function drawMap(tD,sway,now){
   const T=tD*Math.PI/180,c=Math.cos(T),sn=Math.sin(T),ox=VW/2,oy=vh*.62,TW=TOTH*W,TH=AR*W,step=3;
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);
   // gentle camera sway around the focus point, drawn into the canvas (no CSS transform on the layer)
   mx.setTransform(mdpr,0,0,mdpr,0,0);const sc=1.04;mx.translate(ox,oy);mx.scale(sc,sc);mx.translate(-ox,-oy);
   if(Z){mx.translate(Z.ox,Z.oy);mx.scale(Z.s,Z.s);mx.translate(-Z.ox,-Z.oy)}
-  const OZ=openZ(),UT=OZ>=NZ?-1e9:tileTop(OZ-1)*W;let sky=null;
-  if(OZ<NZ){sky=mx.createLinearGradient(0,-vh*.2,0,vh);sky.addColorStop(0,'#7cc4ef');sky.addColorStop(.6,'#bfe3f7');sky.addColorStop(1,'#e8f6fd')}
+  const OZ=openZ(),UT=tileTop(OZ-1)*W;let sky=null;
+  {sky=mx.createLinearGradient(0,-vh*.2,0,vh);sky.addColorStop(0,'#7cc4ef');sky.addColorStop(.6,'#bfe3f7');sky.addColorStop(1,'#e8f6fd')}
   for(let Y=-step*4;Y<vh+step*4;Y+=step){
     const r0=Y-oy,r1=r0+step,d0=c+r0*sn/D3,d1=c+r1*sn/D3;if(d0<=.05){if(sky){mx.fillStyle=sky;mx.fillRect(-VW,Y,VW*3,step+.7)}continue}
     const y0=r0/(S3*d0),y1=r1/(S3*d1),wy0=camY+oy+y0,wy1=camY+oy+y1;
@@ -675,7 +690,7 @@ function drawMap(tD,sway,now){
       mx.globalAlpha=Math.min(1,al)*ZA;mx.drawImage(im,0,a0*ih,im.naturalWidth,Math.max(.5,(a1-a0)*ih),dx,Y+f0*step,dw,(f1-f0)*step+.7)}
   }
   mx.globalAlpha=ZA;
-  if(OZ<NZ)drawClouds(T,now);
+  drawClouds(T,now);
   // project markers, draw shadows, then markers back to front
   const vis=[];for(const m of MK){m.p=proj(m.x,m.y,T);m.hit=null;if(m.p&&m.p.Y>-160&&m.p.Y<vh+80)vis.push(m)}
   ME.p=proj(meX,meY,T);
@@ -739,7 +754,7 @@ let screen='';
 function applyTheme(m){const b=m===true;document.documentElement.classList.toggle('boy',b);ACC=b?'#3d7bff':'#ff4fa3'}
 function show(id){if(id!=='play'&&typeof narStop==='function')narStop();screen=id;musicFor(id);if(id!=='setup')applyTheme(st.male);for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
   $('badge').classList.toggle('on',id==='mapui');fx.style.zIndex=id==='play'?7:3;mv.style.visibility=id==='setup'||id==='lvl'||id==='mem'||id==='run'||id==='seek'||id==='arc'?'hidden':'visible';badge()}
-function badge(){if(st.coins==null)st.coins=st.ok;$('bAv').src=AIMG(st.av);$('bName').textContent=st.name;$('bInfo').innerHTML=coinify(`🪙 ${st.coins} · תחנה ${Math.min(st.level,LEVELS)}`);xpUi();
+function badge(){if(st.coins==null)st.coins=st.ok;$('bAv').src=AFIMG(st.av);$('bName').textContent=st.name;$('bInfo').innerHTML=coinify(`🪙 ${st.coins} · תחנה ${Math.min(st.level,LEVELS)}`);xpUi();
   const e=st.eq||{};$('bHat').hidden=!e.hat;if(e.hat)$('bHat').src=IMG(e.hat);$('bAv').style.borderColor={f_gold:'#ffc83d',f_ice:'#74c0fc',f_rainbow:'#9775fa',f_fire:'#ff922b'}[e.frame]||'';$('pCoins').textContent=st.coins}
 
 /* setup */
@@ -1161,7 +1176,7 @@ function runFrame(now){
     rx.fillStyle=G.kind==='penguin'?'#d8efff':'#5a3a1e';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,d=k*R*1.9;rx.beginPath();rx.arc(px+Math.cos(a)*d,y0-4+Math.sin(a)*d*.35-Math.sin(k*Math.PI)*22,R*.22*(1-k*.4),0,7);rx.fill()}}
   rx.save();if(G.state==='fall'&&G.kind!=='bears'){rx.beginPath();rx.rect(0,0,W,y0-2);rx.clip()}
   rx.fillStyle='rgba(0,0,0,.3)';if(G.state!=='fall'){rx.beginPath();rx.ellipse(px,y0-6,R*.9,R*.28,0,0,7);rx.fill()}
-  if(G.kind==='penguin'&&animR('pslide')){const pw=R*2.6,ph=pw/animR('pslide');drawAnim(rx,'pslide',now,px,py+R+4,pw);rx.restore();drawAva(rx,px,py+R+4-ph-R*.35,R*.5,now,true)}
+  if(G.kind==='penguin'&&animR('pslide')){const pw=R*2.6,ph=pw/animR('pslide');drawAnim(rx,'pslide',now,px,py+R+4,pw);rx.restore()}
   else if((G.kind==='bunny'||G.kind==='bears')&&(st.male?RIM.kboy:RIM.kgirl)?.naturalWidth){const kid=st.male?RIM.kboy:RIM.kgirl,fw=kid.naturalWidth/16,fh=kid.naturalHeight,kh=R*4.4,kw=kh*fw/fh,fi=G.state==='run'||G.state==='win'?Math.floor(now/42)%16:G.state==='fall'?6:0;
     rx.save();rx.translate(px,py+R+6);rx.rotate((G.lane-G.lx)*.22);rx.drawImage(kid,fi*fw,0,fw,fh,-kw/2,-kh,kw,kh);rx.restore();rx.restore()}
   else{rx.fillStyle=ACC;rx.beginPath();rx.arc(px,py,R,0,7);rx.fill();
@@ -1777,15 +1792,24 @@ function drawWheel(){const S=wc.width,R=S/2-8,n=WHL.length;wx.setTransform(1,0,0
     else if(k==='e'){if(WEGG.naturalWidth)wx.drawImage(WEGG,-ic*.42,-R*.7-ic*.5,ic*.84,ic);wx.strokeText('+5',0,-R*.38);wx.fillText('+5',0,-R*.38)}
     else{wx.font=`${Math.round(R*.28)}px sans-serif`;wx.fillText('🃏',0,-R*.6)}wx.restore()}
   wx.beginPath();wx.arc(0,0,R,0,7);wx.lineWidth=10;wx.strokeStyle='#ffd43b';wx.stroke();wx.beginPath();wx.arc(0,0,R*.13,0,7);wx.fillStyle='#fff';wx.fill();wx.strokeStyle='#ffd43b';wx.lineWidth=6;wx.stroke()}
-function openWheel(){$('whlP').innerHTML=spinsLeft()?`יש לך ${spinsLeft()} ${spinsLeft()>1?'סיבובים':'סיבוב'}!`:'אין סיבובים כרגע. סיבוב חינם מחכה מחר, ועוד אחד על כל תחנה עם 3 כוכבים ⭐⭐⭐';
-  $('whlB').disabled=!spinsLeft();drawWheel();WCOIN.onload=WEGG.onload=drawWheel;$('whlOv').classList.add('on')}
-$('whlB').addEventListener('click',()=>{if(wBusy||!spinsLeft())return;wBusy=true;$('whlB').disabled=true;if(st.spinDay!==todayKey())st.spinDay=todayKey();else st.spins--;mis('spin',1);
+const whlMsg=()=>spinsLeft()?`יש לך ${spinsLeft()} ${spinsLeft()>1?'סיבובים':'סיבוב'}! מחליקים על הגלגל כדי לסובב 👆`:'אין סיבובים כרגע. סיבוב חינם מחכה מחר, ועוד אחד על כל תחנה עם 3 כוכבים ⭐⭐⭐';
+function openWheel(){$('whlP').innerHTML=whlMsg();drawWheel();WCOIN.onload=WEGG.onload=drawWheel;$('whlOv').classList.add('on')}
+/* swipe the wheel: it follows the finger, and a fast enough flick spins it (the prize is still drawn by the same weights) */
+let wDrag=null;const wAng=e=>{const r=wc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+wc.addEventListener('pointerdown',e=>{if(wBusy)return;e.preventDefault();wc.setPointerCapture(e.pointerId);wc.classList.add('drag');const a=wAng(e);wDrag={a,v:0,t:performance.now(),r0:wRot}});
+wc.addEventListener('pointermove',e=>{if(!wDrag)return;const a=wAng(e),now=performance.now();let d=a-wDrag.a;d=Math.atan2(Math.sin(d),Math.cos(d));wRot+=d;const dt=Math.max(8,now-wDrag.t);wDrag.v=wDrag.v*.5+d/dt*.5;wDrag.a=a;wDrag.t=now;drawWheel()});
+const wEnd=()=>{if(!wDrag)return;const D=wDrag;wDrag=null;wc.classList.remove('drag');if(performance.now()-D.t>140)D.v=0;
+  if(Math.abs(D.v)>.0035&&spinsLeft())spinWheel(Math.sign(D.v),Math.abs(D.v));
+  else if(Math.abs(D.v)>.0035){$('whlP').innerHTML=whlMsg();tone([300])}};
+wc.addEventListener('pointerup',wEnd);wc.addEventListener('pointercancel',wEnd);
+function spinWheel(dir,speed){if(wBusy||!spinsLeft())return;wBusy=true;if(st.spinDay!==todayKey())st.spinDay=todayKey();else st.spins--;mis('spin',1);haptic(20);
   let r=Math.random()*WHW.reduce((a,b)=>a+b),i=0;while(r>WHW[i]){r-=WHW[i];i++}
-  const n=WHL.length,start=wRot,target=start+Math.PI*2*(5+Math.floor(Math.random()*2))+((-i*2*Math.PI/n)-start%(Math.PI*2)+Math.PI*4)%(Math.PI*2)+(Math.random()-.5)*.5*(2*Math.PI/n),t0=performance.now(),D=RM?10:4200;let last=-1;
-  (function fr(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,4);wRot=start+(target-start)*e;drawWheel();const seg=Math.floor((wRot/(2*Math.PI/n))+.5);if(seg!==last){last=seg;if(k<1)tone([900+Math.random()*80])}
+  const n=WHL.length,TAU=Math.PI*2,start=wRot,turns=Math.min(8,4+Math.floor(speed*250)),want=-i*TAU/n+(Math.random()-.5)*.5*(TAU/n),m=x=>((x%TAU)+TAU)%TAU,
+    target=dir>0?start+TAU*turns+m(want-start):start-TAU*turns-m(start-want),t0=performance.now(),D=RM?10:3200+turns*180;let last=-1;
+  (function fr(now){const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,4);wRot=start+(target-start)*e;drawWheel();const seg=Math.floor((wRot/(TAU/n))+.5);if(seg!==last){last=seg;if(k<1)tone([900+Math.random()*80])}
     if(k<1)requestAnimationFrame(fr);else{const [v,kd]=WHL[i];let msg;
       if(kd==='c'){st.coins=(st.coins||0)+v;msg=`+${v} 🪙`;if(v>=100)party('ג׳קפוט! 💰')}else if(kd==='e'){eggAdd(5);msg='+5 צעדים לביצת ההפתעה 🥚'}else{dropCard();msg='קלף חדש לאלבום! 🃏 (מחכה לך במפה)'}
-      tone([523,659,784,1047]);$('whlP').innerHTML=coinify(`${g('זכית','זכית')}: ${msg}`);save();badge();mapUi();wBusy=false;$('whlB').disabled=!spinsLeft()}})(t0)});
+      tone([523,659,784,1047]);$('whlP').innerHTML=coinify(`${g('זכית','זכית')}: ${msg}`)+(spinsLeft()?'<br>אפשר לסובב שוב 👆':'');save();badge();mapUi();wBusy=false}})(t0)}
 $('whlClose').addEventListener('click',()=>{if(!wBusy)$('whlOv').classList.remove('on')});
 
 /* ---------- hungry pet: feed it once a day ---------- */

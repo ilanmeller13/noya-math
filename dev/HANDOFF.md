@@ -51,6 +51,17 @@
   - The camera can scroll up to the last cloud (`mapTop()` inside `clampC`). The world label at the top never passes the last open world.
   - When the player finishes station 15/30/…, the next world opens automatically, since `openZ` depends on `st.level`.
 
+## Version 42 (7.12)
+- **Lucky wheel:** no button. You swipe a finger across the wheel: it follows the finger, and a fast enough flick spins it in the flick's direction (`spinWheel(dir,speed)`).
+  - The prize is still drawn from the weights in `WHW`. Faster flicks give more turns.
+  - The panel has no white background: the wheel pops up (`whlPop`) over a blurred map (`backdrop-filter`).
+- **Mystery cloud:** a cloud labelled "❓ ? ? ?" always sits at the top of the cloud stack, including when every world is open (`cloudY(NZ)`, `mapTop`).
+- **Penguin:** the avatar is no longer drawn on its head.
+- **Avatars as full-body animals:** `img/af0–af11.webp` were made with Meshy image-to-image (nano-banana-2-lite, 3 credits each, plus a frog redo, 39 in total) from the `a*` portraits plus `p_dog` as the style reference, on magenta that was keyed out.
+  - The map pin (`drawMe`) draws the animal with a hop and a squash, without the circle.
+  - The badge (`#bAv`) shows it with an idle bounce.
+  - The `a*` portraits are still used on the avatar-picker screen and in the certificate.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
