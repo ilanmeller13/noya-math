@@ -30,6 +30,7 @@
   - Only the characters changed: the runner is a boy (`ch_boy`) or a girl (`ch_girl`) according to `st.male`, a 16-frame strip from behind out of Meshy's running animation, in place of the avatar bubble.
   - The bunny is the 3D one (`ch_bunny`, 3 frames: straight / turning) with squash-and-stretch hops.
   - The Subway-style scene (sky, side trees, `ch_tree` / `ch_bush` / `ch_rock`) was removed.
+- **Bear race (v39):** same treatment as the bunny chase. The original scene stays, the runner is the boy/girl (`ch_boy` / `ch_girl`), and the bears are a Meshy 3D bear (`ch_bear`, 3 front-facing angles) that sways and bobs. Made from `bear2`, 30 credits (task 01a250ed-cd8d-7449-9b24-aa48fca3c6a6).
 - **The garden "הגן שלי" was removed:** the button, the screen, the build overlay, the `zoo8` achievement and the `zd_*` and `zoo_bg` images. `st.zoo` stays in old saves and is harmless.
 - **The bubble at the bottom of the map was removed** (`mapnote` / `note()`): you open a station by tapping its number, which already went through `hitPlay` → `startLevel`. The hint at the bottom now says so.
 - **Egg:** `img/egg.webp` is a new Meshy 3D render. Hatching is now 16 taps (`EGGT`) instead of a button.
