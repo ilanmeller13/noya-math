@@ -1759,6 +1759,9 @@ function eggHatch(){const E=$('eggOv');
     $('eggW').className='eggw born';$('eggBar').hidden=true;eggTaps=0;eggCracks();$('eggI').src=IMG(id);$('eggT').textContent=`נולד לך ${cardName(id)}! 🐣`;$('eggP').innerHTML=coinify(`קלף ${RAR[r]} נכנס לאלבום, ועוד 25 🪙. ביצה חדשה כבר מחכה!`);
     $('eggB').textContent='יש!';$('eggB').hidden=false;E.dataset.st='done';party('ביצה בקעה!');tone([523,659,784,1047,1319]);save();badge();mapUi();achCheck()},1700)}
 $('eggOv').addEventListener('click',e=>{if(e.target.id==='eggOv'&&$('eggOv').dataset.st==='tap')$('eggOv').classList.remove('on')});
+/* close buttons: a ✕ in the top-left corner of every panel instead of a "סגירה" button at the bottom */
+for(const b of document.querySelectorAll('.ov .box button')){if(b.textContent.trim()!=='סגירה')continue;const box=b.closest('.box'),par=b.parentElement;
+  b.classList.add('xbtn');b.textContent='✕';b.setAttribute('aria-label','סגירה');box.prepend(b);if(par!==box&&par.classList.contains('links')&&!par.children.length)par.remove()}
 function openEgg(){const e=st.egg||0,E=$('eggOv');if(e<EGGN){toast(`🥚 הביצה תבקע אחרי עוד ${EGGN-e} תשובות נכונות`);return}
   E.dataset.st='tap';eggTaps=0;$('eggW').className='eggw tap';$('eggI').src='img/egg.webp';$('eggT').textContent='הביצה מוכנה לבקוע! 🐣';$('eggP').textContent=`מקישים על הביצה ${EGGT} פעמים כדי לבקוע אותה`;$('eggB').textContent='יש!';$('eggB').hidden=true;$('eggBar').hidden=false;$('eggBar').firstChild.style.width='0';E.classList.add('on');requestAnimationFrame(eggCracks)}
 
@@ -1989,9 +1992,6 @@ if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWo
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl){hadCtl=true;return}if(screen==='play')pend=true;else location.reload()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
   setInterval(()=>{if(pend&&screen!=='play')location.reload()},2000)}
-/* close buttons: a ✕ in the top-left corner of every panel instead of a "סגירה" button at the bottom */
-for(const b of document.querySelectorAll('.ov .box button')){if(b.textContent.trim()!=='סגירה')continue;const box=b.closest('.box'),par=b.parentElement;
-  b.classList.add('xbtn');b.textContent='✕';b.setAttribute('aria-label','סגירה');box.prepend(b);if(par!==box&&par.classList.contains('links')&&!par.children.length)par.remove()}
 }
 </script>
 </body>
