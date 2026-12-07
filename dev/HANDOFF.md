@@ -30,7 +30,10 @@
   - Only the characters changed: the runner is a boy (`ch_boy`) or a girl (`ch_girl`) according to `st.male`, a 16-frame strip from behind out of Meshy's running animation, in place of the avatar bubble.
   - The bunny is the 3D one (`ch_bunny`, 3 frames: straight / turning) with squash-and-stretch hops.
   - The Subway-style scene (sky, side trees, `ch_tree` / `ch_bush` / `ch_rock`) was removed.
-- **Bear race (v39):** same treatment as the bunny chase. The original scene stays, the runner is the boy/girl (`ch_boy` / `ch_girl`), and the bears are a Meshy 3D bear (`ch_bear`, 3 front-facing angles) that sways and bobs. Made from `bear2`, 30 credits (task 01a250ed-cd8d-7449-9b24-aa48fca3c6a6).
+- **Bear race (v39–v40):** the original scene stays and the runner is the boy/girl.
+  - The bears now really run: 4 kinds (brown, polar, black, panda), each a 16-frame run cycle facing the camera. They come from rigged Meshy models (text-to-image A-pose → image-to-3d → remesh → rigging → `running_glb_url`).
+  - One sheet, `img/ch_bears.webp` (16 columns × 4 rows). The kind is chosen by `(k*3+l*5)%4` and every bear has its own animation phase.
+  - Cost: 30 (the first bear, replaced) + 172 for the 4 runners. Rigging task ids: brown 01a250f9-8356-73de-a068-bd2d66903b21, polar 01a250f8-f6f4-717d-8b3e-776d4415dcb6, black 01a250fa-be01-733a-b745-105586d757b7, panda 01a250f8-f925-73a0-9675-2a59b5578a12.
 - **The garden "הגן שלי" was removed:** the button, the screen, the build overlay, the `zoo8` achievement and the `zd_*` and `zoo_bg` images. `st.zoo` stays in old saves and is harmless.
 - **The bubble at the bottom of the map was removed** (`mapnote` / `note()`): you open a station by tapping its number, which already went through `hitPlay` → `startLevel`. The hint at the bottom now says so.
 - **Egg:** `img/egg.webp` is a new Meshy 3D render. Hatching is now 16 taps (`EGGT`) instead of a button.

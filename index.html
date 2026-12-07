@@ -945,7 +945,7 @@ addEventListener('resize',()=>{if(screen==='mem')layoutMem()});
 /* ---------- bunny chase (prize of station 4): hop between rocks in the mud, 3 lanes ---------- */
 const RUNL=[{dt:540,ch:.72,n:40,ln:3,ex:.35},{dt:470,ch:.78,n:55,ln:4,ex:.2},{dt:410,ch:.84,n:70,ln:5,ex:.08},{dt:360,ch:.9,n:90,ln:6,ex:0}];
 const rc=$('runc'),rx=rc.getContext('2d'),RIM={};let RG=null,rdpr=1;
-function runImgs(){if(RIM.ice)return;for(const [k,f] of [['ice','pz_icebg'],['hole','pz_hole'],['fish','pz_fish'],['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2'],['kboy','ch_boy'],['kgirl','ch_girl'],['cbun','ch_bunny'],['cbear','ch_bear']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
+function runImgs(){if(RIM.ice)return;for(const [k,f] of [['ice','pz_icebg'],['hole','pz_hole'],['fish','pz_fish'],['bg','run_bg'],['rock','run_rock'],['bunny','run_bunny'],['bbg','bear_bg'],['b1','bear1'],['b2','bear2'],['kboy','ch_boy'],['kgirl','ch_girl'],['cbun','ch_bunny'],['cbear','ch_bears']]){RIM[k]=new Image();RIM[k].src=IMG(f)}}
 function runSize(){rdpr=Math.min(devicePixelRatio||1,2);rc.width=Math.round(innerWidth*rdpr);rc.height=Math.round(innerHeight*rdpr);
   const t=$('runBack').getBoundingClientRect().bottom;$('rbar').style.top=(t+10)+'px';$('hearts').style.top=(t+30)+'px'}
 function runHearts(lost){$('hearts').innerHTML=[0,1,2].map(i=>i<RG.hearts?'<b>❤️</b>':`<i${lost&&i===RG.hearts?' class="lose"':''}>🤍</i>`).join('')+(RG.kind==='penguin'?`<span class="fishc">🐟 ${RG.score}</span>`:'')}
@@ -1115,8 +1115,8 @@ function runFrame(now){
   let bunnyDone=G.kind!=='bunny';
   const drawBear=(l,z,k,lx)=>{const im=(k+l)%3?RIM.b1:RIM.b2;if(!im||!im.naturalWidth)return;const s=sc(z),w=lw*1.02*s,h=w*im.naturalHeight/im.naturalWidth,bob=Math.abs(Math.sin(now/150+l*1.7+k))*7*s;
     rx.fillStyle='rgba(0,0,0,.22)';rx.beginPath();rx.ellipse(X(lx,z),Y(z),w*.36,w*.09,0,0,7);rx.fill();
-    const cb=RIM.cbear;if(cb&&cb.naturalWidth){const fw=cb.naturalWidth/3,fh=cb.naturalHeight,bw=w*1.18,bh=bw*fh/fw,sw=Math.sin(now/170+l*1.7+k)*.09;
-      rx.save();rx.translate(X(lx,z),Y(z)+w*.03-bob);rx.rotate(sw);if((k+l)%2)rx.scale(-1,1);rx.drawImage(cb,((k*2+l)%3)*fw,0,fw,fh,-bw/2,-bh,bw,bh);rx.restore();return}
+    const cb=RIM.cbear;if(cb&&cb.naturalWidth){const fw=cb.naturalWidth/16,fh=cb.naturalHeight/4,bw=w*1.05,bh=bw*fh/fw,ty=(k*3+l*5)%4,fi=Math.floor((now+(k*7+l*3)*37)/45)%16;   // 4 kinds (brown, polar, black, panda) × 16-frame run cycle
+      rx.save();rx.translate(X(lx,z),Y(z)+w*.03);if((k+l)%2)rx.scale(-1,1);rx.drawImage(cb,fi*fw,ty*fh,fw,fh,-bw/2,-bh,bw,bh);rx.restore();return}
     if(drawAnim(rx,'bear',now+(k*7+l*3)*37,X(lx,z),Y(z)+w*.03-bob*.4,w*1.12,(k+l)%2))return;rx.drawImage(im,X(lx,z)-w/2,Y(z)-h*.96-bob,w,h)};
   for(let k=base+8;k>=base-1;k--){const z=k-ff;if(z<-1.2)continue;if(!bunnyDone&&z<bz){drawBunny();bunnyDone=true}
     const row=G.rows[k];if(!row)continue;
