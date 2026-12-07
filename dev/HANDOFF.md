@@ -70,6 +70,8 @@
 - **v44, the egg:** the egg panel opens like the wheel: a pop over a blurred map, with no white background.
   - It no longer says how many taps are needed: no counter and no progress bar (`eggBar` stays hidden). The messages change with no numbers, and the egg hatches as a surprise after 16 taps (`EGGT`).
 
+- **v45, station animals:** on the exercise screen every animal that came in can be tapped (`.an` gets `pointer-events:auto`). It then plays the same reaction as on the map and in the collection (`drawReact`, `reactGo`: sound, the `an_r_*` animation and emojis) on a canvas laid over it. The animals sit below the keypad, so they don't get in the way of answering.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

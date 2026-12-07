@@ -139,7 +139,8 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 @keyframes kb{from{transform:scale(1.04) translate(1%,1%)}to{transform:scale(1.2) translate(-2%,-3%)}}
 #stwrap{position:absolute;inset:0;overflow:hidden;overflow:clip;transition:transform .4s ease-out}
 #scene{position:absolute;left:0;right:0;bottom:4vh;height:34vh;pointer-events:none;--sh:34vh}
-.an{position:absolute;bottom:0;transform:translateX(-50%)}
+.an{position:absolute;bottom:0;transform:translateX(-50%);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.an canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);pointer-events:none}
 .an img{display:block;width:100%;filter:drop-shadow(0 8px 8px #0007);transform-origin:50% 100%}
 .an::before{content:"";position:absolute;left:15%;right:15%;bottom:2%;height:9%;border-radius:50%;background:#0005;filter:blur(4px)}
 .an.idle img{animation:idle 2.6s ease-in-out infinite}
@@ -876,7 +877,7 @@ addEventListener('resize',()=>{if(screen==='play')placeScene()});
 function animal(pi,slot,big,jump){
   const el=document.createElement('div');el.className='an';const sz=big?'min(clamp(180px,54vw,300px),calc(var(--sh) * 1.1))':'min(clamp(90px,28vw,150px),calc(var(--sh) * .75))';
   const [x,b]=big?[50,7]:SLOTS[slot%5];el.style.cssText=`left:${x}%;bottom:${big?b+10:b}px;width:${sz};z-index:${big?1:3+slot}`;
-  el.innerHTML=`<img src="${PIMG(pi)}" alt="${PRIZES[pi][1]}">`;$('scene').appendChild(el);
+  el.dataset.pi=pi;el.innerHTML=`<img src="${PIMG(pi)}" alt="${PRIZES[pi][1]}" draggable="false">`;$('scene').appendChild(el);
   if(!jump||RM){el.classList.add('idle');return}
   const side=x<50||(x===50&&Math.random()<.5)?-1:1,dx=side*(innerWidth*.6),n=big?4:3,kf=[];
   for(let i=0;i<=n*2;i++){const f=i/(n*2);kf.push({transform:`translate(calc(-50% + ${dx*(1-f)}px),${i%2?-(big?120:90)*(1-f*.5):0}px) scale(${i%2?1:1.06},${i%2?1:.92})`,easing:i%2?'ease-in':'ease-out'})}
@@ -1939,6 +1940,12 @@ $('rotV').addEventListener('pointermove',e=>{if(!R3||!R3.drag)return;const nf=R3
 const rotEnd=()=>{if(R3)R3.drag=null};$('rotV').addEventListener('pointerup',rotEnd);$('rotV').addEventListener('pointercancel',rotEnd);
 $('rotX').addEventListener('click',()=>{$('rotOv').classList.remove('on');R3=null});
 $('rotOv').addEventListener('click',e=>{if(e.target.id==='rotOv'){$('rotOv').classList.remove('on');R3=null}});
+/* station screen: tap an animal that came in and it plays its reaction (same as on the map and in the collection) */
+let anN=0;
+$('scene').addEventListener('pointerdown',e=>{const t=e.target.closest('.an');if(!t||t.querySelector('canvas'))return;e.preventDefault();
+  const i=+t.dataset.pi,img=t.querySelector('img'),w=img.clientWidth,h=img.clientHeight,d=Math.min(devicePixelRatio||1,2),cw=w*1.6,ch=h*1.55,c=document.createElement('canvas'),key='s'+(anN++);
+  c.width=cw*d;c.height=ch*d;c.style.width=cw+'px';c.style.height=ch+'px';t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo(key,i);
+  (function fr(){const el=performance.now()-RXT[key];x.clearRect(0,0,cw,ch);if(t.isConnected&&drawReact(x,i,el,cw/2,ch,w,h))requestAnimationFrame(fr);else{c.remove();img.style.visibility='';delete RXT[key]}})()});
 function bigTap(x,y){const m=MK.find(m=>m.t==='big'&&m.hit&&Math.hypot(x-m.hit[0],y-m.hit[1])<m.hit[2]);if(!m)return false;reactGo('b'+m.i,m.bk);return true}
 $('coll').addEventListener('click',e=>{const r3=e.target.closest('.r3d');if(r3){open3d(+r3.parentNode.dataset.i);return}const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no')||t.querySelector('canvas'))return;const i=+t.dataset.i,img=t.querySelector('img'),c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);
   c.className='rxc';c.width=130*d;c.height=120*d;t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo('c'+i,i);
