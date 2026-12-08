@@ -80,6 +80,14 @@
   - The separate 3D window (`#rotOv`, `open3d`) and the "3D" button are gone.
   - The 10 new turntables were made with Meshy image-to-3d (30 credits each, 300 in total) from the `p_*` images, then rendered with `shoot.py`.
 
+- **v47:**
+  - **Album bug:** tapping a prize card in the album made its whole row stretch, and the animal played its trick at the bottom of the stretched row. The trick canvas had no `position:absolute` outside `.coll`; fixed with `.acard .rxc`.
+  - **Diploma at the last station:** the champion diploma comes when the player finishes the last station (`LEVELS`, now 75), on "continue" in the done panel (`st.dip` so it's shown once). It is no longer tied to the parade at station 60.
+    - The parade is still the station 60 prize game. Its "🏆 my diploma" button only shows after the game is finished.
+    - A "🏆 תעודת האלוף שלי" button sits at the top of the collection once the game is finished.
+    - The diploma overlay (`#dipOv`) is z-index 34, so it opens above the collection.
+    - The 14 prize animals on the diploma are drawn in two rows; in one row they ran off the page.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
