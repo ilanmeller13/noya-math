@@ -109,6 +109,25 @@
   - **Tests:** a live Playwright test against the real project, with two browser contexts, passed. Both sides agreed on every question, and transfer and claim worked, including a wrong secret being refused.
   - The artifact copy probably can't reach Firebase, because it runs on Claude's sandbox origin. There the panels show "צריך חיבור לאינטרנט".
 
+- **v49: moved online features from Firestore to the Realtime Database** (`zoomath-1273b-default-rtdb`, europe-west1). Firestore was too slow for live play, and duels got stuck.
+  - **Rules:** in `dev/database.rules.json`, published in console → Realtime Database → Rules (CodeMirror `cmView`). The Firestore database still exists but is unused.
+  - **SDK:** `fbInit` loads app + auth + database and warms up about 1.5 s after start. `svOff` comes from `.info/serverTimeOffset`.
+  - **Tree:**
+    - `players/$pid`: the public row, indexed on pts/ds/ws.
+    - `own/$pid/$uid` and `sec/$pid`: owners, and a secret nobody can read.
+    - `claims/$uid/$pid`: a new phone proves the secret here before becoming an owner.
+    - `codes/$code`: 5-digit invite codes, valid 30 minutes.
+    - `duels/$id`: `h`, `g`, `q`, `s`, `t`, `t0`, `w/$i`, `x/$side/$i`, `on/$side`.
+  - **Leaderboard panel (`lbOv`):** tabs היום/השבוע/כל הזמנים only. It shows the cached table at once (`zmLbCache`), then refreshes. Rank outside the top 50 comes from a `startAt` query, capped at 500.
+  - **Players on this phone:** the former "family" tab is now `famOv` "👥 השחקנים בטלפון הזה", opened from a button at the top of the collection. It handles switching and adding players.
+  - **Head-to-head:**
+    - The invite creates `codes/` + `duels/`, then shows the code and a real `<a href=wa.me>` link. It no longer uses `window.open` before the write.
+    - The friend joins by link or by typing the code in ⚔️ (`h2hByCode`).
+    - Link opened in a browser with no player (iPhone home-screen app, other browser): a guest screen with name + avatar (`zmGuest`) and a hint to type the code in the installed app. No new player is created, and guests get no coins.
+    - Presence `on/h|g`: `onDisconnect` plus `visibilitychange`. The host writes `t0` only when both are present. Both count down to `t0 + 3.5 s` by server time.
+    - A question is won by a transaction on `w/i` (first correct). Wrong answers and timeouts set `x/side/i`. Timeout is 12 s, with a safety reveal at 17 s. An opponent away for more than 15 s means a technical win.
+  - **Live test:** a question resolves in about 0.2 s on both phones, the table opens in 0.3–0.5 s, and code join and link-guest both worked.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

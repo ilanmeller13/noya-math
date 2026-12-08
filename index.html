@@ -441,10 +441,14 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .fam{display:flex;align-items:center;gap:10px;width:100%;border:2px solid #eee;background:#fff;border-radius:18px;padding:8px 10px;margin:6px 0;cursor:pointer;text-align:start;font:inherit}
 .fam.me{border-color:var(--pink);background:var(--pinkL)}.fam.arm{border-color:#fcc419;background:#fff9db}
 .fam img{width:46px;height:46px;border-radius:50%}.fam .fm{font-size:24px;width:30px;text-align:center}.fam .fn{flex:1}.fam .fn b{display:block}.fam .fn small{opacity:.7;font-size:12px}
-.lbT{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--pinkXL);border-radius:14px;padding:4px;margin:4px 0 8px}
+.lbT{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pinkXL);border-radius:14px;padding:4px;margin:4px 0 8px}
 .lbT button{border:0;border-radius:11px;background:none;font:700 14px "Varela Round",sans-serif;color:var(--ink);padding:8px 2px;cursor:pointer}.lbT button[aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:0 2px 6px var(--glow)}
 .lbLoad{padding:22px 8px;text-align:center;opacity:.75}.lbGap{text-align:center;opacity:.6;font-size:13px;margin:4px 0}div.fam{cursor:default}
 #h2hOv .lv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}#h2hOv .lv button{padding:6px}#h2hOv .lv b{font-size:16px}#h2hOv .ops button{min-height:54px}#h2hOv .ops button span{font-size:22px}
+.h2hJ{display:flex;gap:8px}.h2hJ input{flex:1;min-width:0;font:700 24px Fredoka,sans-serif;letter-spacing:6px;text-align:center;border:3px solid var(--pinkB);border-radius:16px;padding:8px}.h2hJ button{border:0;border-radius:16px;background:var(--pink);color:#fff;font:700 17px "Varela Round",sans-serif;padding:0 18px;cursor:pointer}
+.duCode{font:700 44px Fredoka,sans-serif;letter-spacing:8px;color:var(--pink);margin:8px 0 0}a.duWa{display:block;text-align:center;text-decoration:none;background:#25d366;box-shadow:0 5px 0 #128c4a}
+.duGuest{text-align:center;background:var(--pinkXL);border-radius:16px;padding:10px}.duGuest small{display:block;font-size:13px;margin-bottom:8px;line-height:1.5}.duGuest input{width:100%;font:700 18px "Varela Round",sans-serif;border:3px solid var(--pinkB);border-radius:14px;padding:8px;text-align:center}
+.duGA{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.duGA button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer}.duGA button[aria-pressed=true]{border-color:var(--pink)}.duGA img{width:100%;aspect-ratio:1;border-radius:50%;display:block}
 .h2hMsg{min-height:18px;font-size:13px;color:#e03131;margin-top:6px}
 .duBox{min-height:min(560px,80vh);display:flex;flex-direction:column;gap:10px;justify-content:center}
 .duMsg{text-align:center;font-size:18px;line-height:1.5}.duMsg small{display:block;font-size:13px;opacity:.7;margin-top:6px}.duMsg b{color:var(--pink)}
@@ -482,10 +486,11 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="albOv"><div class="box"><h2>📒 האלבום שלי</h2><div id="albN"></div><div class="stabs" id="albTabs"></div><div class="albg" id="albG"></div><p style="font-size:13px;opacity:.7;margin:10px 0 0">קלף חדש על כל תחנה, במשימות, בגלגל ובביצים. יש קלפים נוצצים ✨ וקלפי זהב 👑! דף שלם = 100 מטבעות</p><div class="links"><button id="albClose">סגירה</button></div></div></div>
 <div class="ov" id="eggOv"><div class="box"><div class="eggw" id="eggW"><img id="eggI" src="img/egg.webp" alt="" draggable="false"><canvas id="eggCr" aria-hidden="true"></canvas></div><div class="eggbar" id="eggBar" hidden><i></i></div><h2 id="eggT"></h2><p id="eggP"></p><button class="big-btn" id="eggB">לבקוע!</button></div></div>
 <div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><div class="links"><button id="whlClose">סגירה</button></div></div></div>
-<div class="ov" id="famOv"><div class="box"><h2>🏆 טבלת השיאים</h2><div class="lbT" id="lbT" role="tablist"><button data-t="fam" aria-pressed="true">משפחה</button><button data-t="day" aria-pressed="false">היום</button><button data-t="week" aria-pressed="false">השבוע</button><button data-t="all" aria-pressed="false">כל הזמנים</button></div><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
+<div class="ov" id="lbOv"><div class="box"><h2>🏆 טבלת השיאים</h2><div class="lbT" id="lbT" role="tablist"><button data-t="day" aria-pressed="true">היום</button><button data-t="week" aria-pressed="false">השבוע</button><button data-t="all" aria-pressed="false">כל הזמנים</button></div><p id="lbP" style="font-size:14px"></p><div id="lbL"></div><div class="links"><button id="lbClose">סגירה</button></div></div></div>
+<div class="ov" id="famOv"><div class="box"><h2>👥 השחקנים בטלפון הזה</h2><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
 <div class="ov" id="h2hOv"><div class="box"><h2>⚔️ ראש בראש</h2><p style="font-size:14px">קרב חשבון מול חבר או חברה, כל אחד בטלפון שלו: 10 תרגילים לשניכם באותו זמן. מי שעונה נכון ראשון מקבל נקודה, ומי שטועה ננעל לאותו תרגיל. המנצח מקבל 40 🪙</p>
 <div class="secT">רמת הקושי</div><div class="lv" id="h2hLv" role="group" aria-label="רמת הקושי"></div><div class="secT">אילו תרגילים?</div><div class="ops" id="h2hOps" role="group" aria-label="סוגי תרגילים"></div>
-<button class="big-btn" id="h2hInv">הזמן חבר/ה לראש בראש</button><p class="h2hMsg" id="h2hMsg"></p><div class="links"><button id="h2hClose">סגירה</button></div></div></div>
+<button class="big-btn" id="h2hInv">הזמן חבר/ה לראש בראש</button><p class="h2hMsg" id="h2hMsg"></p><div class="secT">קיבלת קוד הזמנה?</div><div class="h2hJ"><input id="h2hCode" inputmode="numeric" maxlength="5" placeholder="5 ספרות" dir="ltr" autocomplete="off"><button id="h2hJoin">הצטרפות</button></div><div class="links"><button id="h2hClose">סגירה</button></div></div></div>
 <div class="ov" id="duelOv"><div class="box duBox" id="duelB"></div></div>
 
 <div class="ov" id="collOv"><div class="box">
@@ -1260,14 +1265,14 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 function openColl(){
   $('cName').textContent=st.name;$('cSum').innerHTML=coinify(`🪙 ${st.coins||0} מטבעות · ${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:''));
   $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
-  $('cMem').innerHTML=(st.level>LEVELS?`<button class="memb" id="cDipB"><span class="mini" style="display:grid;place-items:center;font-size:30px">🏆</span><span>תעודת האלוף שלי<small>${g('סיימת','סיימת')} את כל ${LEVELS} התחנות · אפשר לשתף ולשמור</small></span></button>`:'')+(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
+  $('cMem').innerHTML=`<button class="memb" id="cFamB"><span class="mini" style="display:grid;place-items:center;font-size:30px">👥</span><span>השחקנים בטלפון הזה<small>החלפת שחקן או הוספת שחקן חדש</small></span></button>`+(st.level>LEVELS?`<button class="memb" id="cDipB"><span class="mini" style="display:grid;place-items:center;font-size:30px">🏆</span><span>תעודת האלוף שלי<small>${g('סיימת','סיימת')} את כל ${LEVELS} התחנות · אפשר לשתף ולשמור</small></span></button>`:'')+(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
     +(st.seek?`<button class="memb" id="cSeekB"><span class="mini seek"></span><span>איפה השומר?<small>הפרס שלך מהשער לסוואנה · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.gateP?'השער לסוואנה נעול! מחפשים את השומר מהמפה':'פרס מחכה בסוף תחנה 15: איפה השומר?'}</div>`)+pzCollHtml();
   $('cRank').innerHTML=rankHtml();sndUi();$('cMem').innerHTML+=bossHtml();$('cAch').innerHTML=achHtml();$('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
-$('cMem').addEventListener('click',e=>{if(e.target.closest('#cDipB')){showDiploma();return}const z=e.target.closest('[data-pz]');if(z){$('collOv').classList.remove('on');openMemLevel('pz:'+z.dataset.pz);return}const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
+$('cMem').addEventListener('click',e=>{if(e.target.closest('#cFamB')){$('collOv').classList.remove('on');openFam();return}if(e.target.closest('#cDipB')){showDiploma();return}const z=e.target.closest('[data-pz]');if(z){$('collOv').classList.remove('on');openMemLevel('pz:'+z.dataset.pz);return}const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
 $('cShop').addEventListener('click',()=>{$('collOv').classList.remove('on');openShop()});
 $('cAlb').addEventListener('click',()=>{$('collOv').classList.remove('on');openAlb()});
 $('cFam').addEventListener('click',()=>{$('collOv').classList.remove('on');openFam()});
@@ -1922,9 +1927,9 @@ function achHtml(){const a=st.ach||{};return `<div class="secT">🏅 הישגי�
 function profSave(){try{localStorage.setItem('zmProfiles',JSON.stringify(PROF))}catch(e){}}
 function profLoad(k){if(k===KEY)return st;try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 let famArm=null;
-function openFam(){famArm=null;lbTab='fam';lbTabs();const w=wkKey(),rows=PROF.l.map(k=>{const s=profLoad(k);return s&&s.name?{k,s,wp:s.wk&&s.wk.w===w?s.wk.p:0}:null}).filter(Boolean).sort((a,b)=>b.wp-a.wp||(b.s.xp||0)-(a.s.xp||0));
+function openFam(){famArm=null;const w=wkKey(),rows=PROF.l.map(k=>{const s=profLoad(k);return s&&s.name?{k,s,wp:s.wk&&s.wk.w===w?s.wk.p:0}:null}).filter(Boolean).sort((a,b)=>b.wp-a.wp||(b.s.xp||0)-(a.s.xp||0));
   $('famL').innerHTML=rows.map((r,i)=>`<button class="fam${r.k===KEY?' me':''}" data-k="${r.k}"><span class="fm">${['🥇','🥈','🥉'][i]||i+1}</span><img src="${AIMG(r.s.av)}" alt=""><span class="fn"><b>${esc(r.s.name)}${i===0&&r.wp>0&&rows.length>1?' 👑':''}</b><small>${ttl(xpLv(r.s.xp||0),r.s)} · רמה ${xpLv(r.s.xp||0)} · תחנה ${Math.min(r.s.level,LEVELS)}</small></span><span class="fp">${r.wp}<small>נק׳ השבוע</small></span></button>`).join('');
-  $('famP').textContent=rows.length>1?'מי יוביל השבוע? כל תשובה נכונה = נקודה, וכל כוכב = 5 נקודות. הטבלה מתאפסת בכל יום ראשון.':'כל ילד במשפחה יכול לשחק במכשיר הזה עם שחקן משלו, ואז מתחרים כאן מי צובר יותר נקודות בשבוע!';$('famOv').classList.add('on')}
+  $('famP').textContent=rows.length>1?'כל ילד במשפחה משחק עם שחקן משלו. לוחצים פעמיים על שחקן כדי לעבור אליו.':'כל ילד במשפחה יכול לשחק במכשיר הזה עם שחקן משלו.';$('famOv').classList.add('on')}
 $('famL').addEventListener('click',e=>{const b=e.target.closest('.fam');if(!b||b.dataset.k===KEY)return;
   if(famArm!==b.dataset.k){famArm=b.dataset.k;for(const x of $('famL').children)x.classList.toggle('arm',x===b);toast('לחיצה נוספת תעבור לשחקן הזה');return}
   save();PROF.a=b.dataset.k;profSave();location.reload()});
@@ -2067,7 +2072,7 @@ function fxMap(){mapT=performance.now();dayState();
   st.bossSeen=st.bossSeen||{};for(const B of BOSS)if(st.level>B.end&&!st.bossSeen[B.id]){st.bossSeen[B.id]=1;fxPush({img:IMG(B.ic),t:`${B.n} מאתגר אותך! ⚔️`,p:`${g('סיימת','סיימת')} את האזור, ועכשיו המלך רוצה קרב חשבון! עונים נכון ומהר, ופוגעים בו עד שהוא נופל.`,b:'לקרב!',go:()=>openMemLevel('pz:'+B.id)})}
   if(hanOn()&&!st.hanSeen){st.hanSeen=1;fxPush({img:'img/sufgan.webp',t:'חנוכה שמח! 🕎',p:'בכל יום של חנוכה: פותרים 10 תרגילים ומדליקים נר. מי שמדליק את כל 8 הנרות מקבל כובע סביבון מיוחד!',b:'מעולה!',go:openHan})}}
 $('misBtn').addEventListener('click',openMis);$('eggBtn').addEventListener('click',openEgg);$('whlBtn').addEventListener('click',openWheel);$('hanBtn').addEventListener('click',openHan);
-$('albBtn').addEventListener('click',()=>openAlb());$('famBtn').addEventListener('click',openFam);
+$('albBtn').addEventListener('click',()=>openAlb());$('famBtn').addEventListener('click',()=>openLb());
 
 /* transfer code: move progress between devices / versions */
 const b64e=t=>{const u=new TextEncoder().encode(t);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -2093,67 +2098,82 @@ document.addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closes
 document.addEventListener('gesturestart',e=>e.preventDefault());
 for(const el of [mv,$('play'),$('stwrap'),document.scrollingElement])el.addEventListener('scroll',()=>{if(el.scrollLeft||el.scrollTop){el.scrollLeft=0;el.scrollTop=0}},{passive:true});
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true});
-/* ===== online: Firebase — world leaderboards (day / week / all time) + head-to-head duels ===== */
-const FBV='13.4.0',FBC={apiKey:'AIzaSyCfe57AiWpgUy8nvWkUdFA5SM3EKoi2uLc',authDomain:'zoomath-1273b.firebaseapp.com',projectId:'zoomath-1273b',storageBucket:'zoomath-1273b.firebasestorage.app',messagingSenderId:'958333715220',appId:'1:958333715220:web:fd805c9942b6213ca1b801'};
-let FB=null,fbP=null;
+/* ===== online: Firebase Realtime Database — world leaderboards (day / week / all time) + head-to-head duels ===== */
+const FBV='13.4.0',FBC={apiKey:'AIzaSyCfe57AiWpgUy8nvWkUdFA5SM3EKoi2uLc',authDomain:'zoomath-1273b.firebaseapp.com',projectId:'zoomath-1273b',databaseURL:'https://zoomath-1273b-default-rtdb.europe-west1.firebasedatabase.app',appId:'1:958333715220:web:fd805c9942b6213ca1b801'};
+let FB=null,fbP=null,svOff=0;
 function fbInit(){if(FB)return Promise.resolve(FB);if(fbP)return fbP;
-  fbP=(async()=>{const B=`https://www.gstatic.com/firebasejs/${FBV}/firebase-`;const [A,U,F]=await Promise.all(['app','auth','firestore'].map(m=>import(B+m+'.js')));
+  fbP=(async()=>{const B=`https://www.gstatic.com/firebasejs/${FBV}/firebase-`;const [A,U,R]=await Promise.all(['app','auth','database'].map(m=>import(B+m+'.js')));
     const app=A.initializeApp(FBC),auth=U.getAuth(app);await auth.authStateReady();if(!auth.currentUser)await U.signInAnonymously(auth);
-    FB={F,db:F.getFirestore(app),uid:auth.currentUser.uid};return FB})();
+    const db=R.getDatabase(app);R.onValue(R.ref(db,'.info/serverTimeOffset'),s=>{svOff=s.val()||0});
+    FB={R,db,uid:auth.currentUser.uid,ref:p=>R.ref(db,p)};return FB})();
   fbP.catch(e=>{console.warn('firebase',e);fbP=null});return fbP}
+const svNow=()=>Date.now()+svOff;   // the server's clock
 function rid(n){const a='abcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(n));let s='';for(const x of r)s+=a[x%a.length];return s}
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 /* days and weeks by Israel time; weeks start on Sunday (1 Jan 1970 was a Thursday) */
-function ilDay(){const [y,m,d]=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'}).split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)}
+function ilDay(){const [y,m,d]=new Date(svNow()).toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'}).split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)}
 const ilWeek=dn=>Math.floor((dn+4)/7);
-const BADW=['זונה','שרמוט','מניאק','זין','חרא','מזדיי','כוס ','קוקסינל','הומו','נאצי','היטלר','fuck','shit','bitch','dick','porn','sex','nazi','hitler','ass'];
+const BADW=['זונה','שרמוט','מניאק','זין','חרא','מזדיי','כוס ','קוקסינל','הומו','נאצי','היטלר','fuck','shit','bitch','dick','porn','sex','nazi','hitler'];
 function cleanName(n,m){n=String(n||'').replace(/[<>]/g,'').trim().slice(0,16);const l=n.toLowerCase()+' ';return !n||BADW.some(w=>l.includes(w))?(m?'שחקן':'שחקנית'):n}
 /* leaderboard points: the XP the player earns, times the difficulty */
 const LBM=[1,1.5,2,2.5];
 function lbAdd(n){if(!st||!st.name)return;const v=Math.round(n*(LBM[(st.diff||1)-1]||1));if(v<=0)return;const L=st.lb=st.lb||{p:0};L.p=(L.p||0)+v;lbSoon()}
 let lbTm=null,lbBusy=null;
-function lbSoon(ms=20000){if(lbTm)return;lbTm=setTimeout(()=>{lbTm=null;lbSync()},ms)}
+function lbSoon(ms=15000){if(lbTm)return;lbTm=setTimeout(()=>{lbTm=null;lbSync()},ms)}
 function lbSync(){if(lbBusy)return lbBusy;lbBusy=lbDo().finally(()=>{lbBusy=null});return lbBusy}
-async function lbDo(){if(!st||!st.name||navigator.onLine===false)return;try{const {F,db,uid}=await fbInit();
-  if(!st.pid){st.pid=rid(20);st.pk=rid(16);save()}if(!st.pk){st.pk=rid(16);save()}
-  const ref=F.doc(db,'players',st.pid),L=st.lb=st.lb||{p:0},dn=ilDay(),wn=ilWeek(dn),snap=await F.getDoc(ref);
-  const base={n:cleanName(st.name,st.male),av:st.av|0,m:!!st.male,xl:Math.min(100,xpLv(st.xp||0)),t:F.serverTimestamp()};
-  if(!snap.exists()){await F.setDoc(ref,{...base,o:[uid],kh:await sha(st.pk),pts:0,dn,dp:0,wn,wp:0,ds:dn*1e6,ws:wn*1e6});L.s={pts:0,dn,dp:0,wn,wp:0};save();if(L.p)lbSoon(12000);return}
-  let d=snap.data();
-  if(!d.o.includes(uid)){   // a new phone with a transferred profile: prove the secret, then join the owners
-    await F.setDoc(F.doc(db,'claims',uid),{pid:st.pid,pk:st.pk});await F.updateDoc(ref,{o:F.arrayUnion(uid)});d=(await F.getDoc(ref)).data()}
-  const age=(Date.now()-(d.t?d.t.toMillis():0))/1000,same=d.n===base.n&&d.av===base.av&&d.m===base.m&&d.xl===base.xl;
+async function lbDo(){if(!st||!st.name||navigator.onLine===false)return;try{const {R,ref,uid}=await fbInit();
+  if(!st.pid||!st.pk){st.pid=st.pid||rid(20);st.pk=st.pk||rid(16);save()}
+  const pid=st.pid,L=st.lb=st.lb||{p:0},dn=ilDay(),wn=ilWeek(dn);
+  const base={n:cleanName(st.name,st.male),av:st.av|0,m:!!st.male,xl:Math.max(1,Math.min(100,xpLv(st.xp||0))),t:R.serverTimestamp()};
+  if(!(await R.get(ref(`own/${pid}/${uid}`)).catch(()=>null)||{exists:()=>false}).exists()){
+    const ex=(await R.get(ref('players/'+pid))).exists();
+    if(!ex){await R.update(ref(),{[`own/${pid}/${uid}`]:true,[`sec/${pid}`]:st.pk,[`players/${pid}`]:{...base,pts:0,dn,dp:0,wn,wp:0,ds:dn*1e6,ws:wn*1e6}});
+      L.s={pts:0,dn,dp:0,wn,wp:0,t:svNow()};save();if(L.p)lbSoon(11000);return}
+    // a transferred profile on a new phone: prove the secret, then become an owner
+    await R.set(ref(`claims/${uid}/${pid}`),st.pk);await R.set(ref(`own/${pid}/${uid}`),true)}
+  const d=(await R.get(ref('players/'+pid))).val();if(!d)return;
+  const age=(svNow()-d.t)/1000,same=d.n===base.n&&d.av===base.av&&d.m===base.m&&d.xl===base.xl;
   if(!L.p&&same){L.s={pts:d.pts,dn:d.dn,dp:d.dp,wn:d.wn,wp:d.wp};return}
-  if(age<11){lbSoon(Math.ceil(11.5-age)*1000);return}
+  if(age<10.5){lbSoon(Math.ceil(11-age)*1000);return}
   const p=Math.max(0,Math.min(L.p||0,4000,Math.floor(20*age+600))),dp=(d.dn===dn?d.dp:0)+p,wp=(d.wn===wn?d.wp:0)+p;
-  await F.updateDoc(ref,{...base,pts:d.pts+p,dn,dp,wn,wp,ds:dn*1e6+dp,ws:wn*1e6+wp});
-  L.p=(L.p||0)-p;L.s={pts:d.pts+p,dn,dp,wn,wp};save();if(L.p>0)lbSoon(12000)
+  await R.set(ref('players/'+pid),{...base,pts:d.pts+p,dn,dp,wn,wp,ds:dn*1e6+dp,ws:wn*1e6+wp});
+  L.p=(L.p||0)-p;L.s={pts:d.pts+p,dn,dp,wn,wp};save();if(L.p>0)lbSoon(11000)
 }catch(e){console.warn('lb',e);lbSoon(60000)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&st&&st.lb&&st.lb.p)lbSync()});
-setTimeout(()=>{if(st&&st.name)lbSync()},4000);
-/* the leaderboard panel: family (this phone) + the whole world today / this week / all time */
-let lbTab='fam';
-function lbTabs(){for(const b of $('lbT').children)b.setAttribute('aria-pressed',b.dataset.t===lbTab);$('famAdd').hidden=lbTab!=='fam'}
-$('lbT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===lbTab)return;lbTab=b.dataset.t;lbTabs();lbTab==='fam'?openFam():lbWorld(lbTab)});
-function lbRow(r,i,me,unit){return `<div class="fam${me?' me':''}"><span class="fm">${['🥇','🥈','🥉'][i]||i+1}</span><img src="${AIMG(Math.max(0,Math.min(11,r.av|0)))}" alt=""><span class="fn"><b>${esc(cleanName(r.n,r.m))}${me?' (אני)':''}</b><small>רמה ${r.xl|0}</small></span><span class="fp">${(r.v|0).toLocaleString('he-IL')}<small>${unit}</small></span></div>`}
-async function lbWorld(kind){const t0=lbTab;$('famP').textContent='כל השחקנים בעולם. הנקודות הן נקודות הניסיון כפול רמת הקושי: קל ×1 · בינוני ×1.5 · קשה ×2 · בלתי אפשרית ×2.5';
-  $('famL').innerHTML='<div class="lbLoad">טוען את הטבלה… 🌍</div>';
-  try{await lbSync();const {F,db}=await fbInit(),f={all:'pts',day:'ds',week:'ws'}[kind],dn=ilDay(),wn=ilWeek(dn),min=kind==='day'?dn*1e6:kind==='week'?wn*1e6:0,C=F.collection(db,'players');
-    const docs=(await F.getDocs(F.query(C,F.orderBy(f,'desc'),F.limit(50)))).docs.map(x=>({id:x.id,...x.data()})).filter(r=>r[f]>min).map(r=>({...r,v:r[f]-min}));
-    if(lbTab!==t0)return;const unit=kind==='day'?'היום':kind==='week'?'השבוע':'נקודות';
-    let h=docs.map((r,i)=>lbRow(r,i,r.id===st.pid,unit)).join('');
-    const L=st.lb&&st.lb.s,mine=L?(kind==='all'?L.pts:kind==='day'?(L.dn===dn?L.dp:0):(L.wn===wn?L.wp:0)):0;
-    if(!docs.some(r=>r.id===st.pid)&&mine>0){const n=(await F.getCountFromServer(F.query(C,F.where(f,'>',min+mine)))).data().count;
-      h+=`<div class="lbGap">⋯</div>`+lbRow({n:st.name,m:st.male,av:st.av,xl:xpLv(st.xp||0),v:mine},n,true,unit).replace(/<span class="fm">[^<]*<\/span>/,`<span class="fm">${n+1}</span>`)}
-    if(lbTab!==t0)return;
-    $('famL').innerHTML=h||`<div class="lbLoad">${kind==='day'?'עוד אף אחד לא צבר נקודות היום. זה הזמן להיות ראשון! 🚀':kind==='week'?'השבוע רק התחיל. זה הזמן להיות ראשון! 🚀':'עוד אין שחקנים בטבלה'}</div>`;
-    if(mine<=0)$('famL').insertAdjacentHTML('beforeend',`<div class="lbGap">${g('פתור','פתרי')} תרגילים כדי להיכנס לטבלה ${kind==='day'?'של היום':kind==='week'?'של השבוע':''} ✏️</div>`)}
-  catch(e){console.warn(e);if(lbTab===t0)$('famL').innerHTML='<div class="lbLoad">צריך חיבור לאינטרנט כדי לראות את הטבלה העולמית 📶</div>'}}
+/* warm up the connection soon after start, so the tables and duels open fast */
+setTimeout(()=>{if(navigator.onLine===false)return;fbInit().then(()=>{if(st&&st.name)lbSync()}).catch(()=>{})},1500);
+/* the world leaderboard panel: today / this week / all time */
+let lbTab='day';const LBC={};
+try{Object.assign(LBC,JSON.parse(localStorage.getItem('zmLbCache'))||{})}catch(e){}
+function openLb(){lbTab=lbTab||'day';lbTabs();$('lbOv').classList.add('on');lbWorld(lbTab)}
+function lbTabs(){for(const b of $('lbT').children)b.setAttribute('aria-pressed',b.dataset.t===lbTab)}
+$('lbT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===lbTab)return;lbTab=b.dataset.t;lbTabs();lbWorld(lbTab)});
+$('lbClose').addEventListener('click',()=>$('lbOv').classList.remove('on'));
+function lbRow(r,i,me,unit,rank){return `<div class="fam${me?' me':''}"><span class="fm">${rank||['🥇','🥈','🥉'][i]||i+1}</span><img src="${AIMG(Math.max(0,Math.min(11,r.av|0)))}" alt=""><span class="fn"><b>${esc(cleanName(r.n,r.m))}${me?' (אני)':''}</b><small>רמה ${r.xl|0}</small></span><span class="fp">${(r.v|0).toLocaleString('he-IL')}<small>${unit}</small></span></div>`}
+function lbMine(kind){const L=st.lb&&st.lb.s,dn=ilDay(),wn=ilWeek(dn),p=(st.lb&&st.lb.p)||0;if(!L)return p;return (kind==='all'?L.pts:kind==='day'?(L.dn===dn?L.dp:0):(L.wn===wn?L.wp:0))+p}
+function lbDraw(kind,rows,rank){const unit=kind==='day'?'היום':kind==='week'?'השבוע':'נקודות',mine=lbMine(kind);
+  rows=rows.map(r=>r.id===st.pid?{...r,v:Math.max(r.v,mine)}:r).sort((a,b)=>b.v-a.v);
+  let h=rows.map((r,i)=>lbRow(r,i,r.id===st.pid,unit)).join('');
+  if(mine>0&&!rows.some(r=>r.id===st.pid))h+=`<div class="lbGap">⋯</div>`+lbRow({n:st.name,m:st.male,av:st.av,xl:xpLv(st.xp||0),v:mine},99,true,unit,rank?rank+'':'50+');
+  if(!h)h=`<div class="lbLoad">${kind==='day'?'עוד אף אחד לא צבר נקודות היום. זה הזמן להיות ראשון! 🚀':kind==='week'?'השבוע רק התחיל. זה הזמן להיות ראשון! 🚀':'עוד אין שחקנים בטבלה'}</div>`;
+  if(mine<=0)h+=`<div class="lbGap">${g('פתור','פתרי')} תרגילים כדי להיכנס לטבלה ${kind==='day'?'של היום':kind==='week'?'של השבוע':''} ✏️</div>`;
+  $('lbL').innerHTML=h}
+async function lbWorld(kind){const t0=kind;$('lbP').textContent='כל השחקנים בעולם. הנקודות הן נקודות הניסיון כפול רמת הקושי: קל ×1 · בינוני ×1.5 · קשה ×2 · בלתי אפשרית ×2.5';
+  const dn=ilDay(),wn=ilWeek(dn),min=kind==='day'?dn*1e6:kind==='week'?wn*1e6:0,f={all:'pts',day:'ds',week:'ws'}[kind],C=LBC[kind];
+  if(C&&C.min===min)lbDraw(kind,C.rows);else $('lbL').innerHTML='<div class="lbLoad">טוען את הטבלה… 🌍</div>';   // show the last table at once, then refresh
+  if(st.lb&&st.lb.p)lbSync();
+  try{const {R,ref}=await fbInit(),q=await R.get(R.query(ref('players'),R.orderByChild(f),R.limitToLast(50)));
+    const rows=[];q.forEach(c=>{const v=c.val();if(v&&v[f]>min)rows.push({id:c.key,n:v.n,m:v.m,av:v.av,xl:v.xl,v:v[f]-min})});rows.reverse();
+    LBC[kind]={min,rows};try{localStorage.setItem('zmLbCache',JSON.stringify(LBC))}catch(e){}
+    if(lbTab!==t0||!$('lbOv').classList.contains('on'))return;lbDraw(kind,rows);
+    const mine=lbMine(kind);if(mine>0&&!rows.some(r=>r.id===st.pid)&&rows.length>=50){
+      const above=await R.get(R.query(ref('players'),R.orderByChild(f),R.startAt(min+mine+1),R.limitToFirst(500)));
+      if(lbTab===t0)lbDraw(kind,rows,above.size>=500?'500+':above.size+1)}}
+  catch(e){console.warn(e);if(lbTab===t0&&!(C&&C.min===min))$('lbL').innerHTML='<div class="lbLoad">צריך חיבור לאינטרנט כדי לראות את הטבלה העולמית 📶</div>'}}
 
 /* ===== head-to-head ===== */
 let h2hLvPick=2,h2hOpPick=null,DU=null;
-const H2HQ=10,H2HT=15000,H2HWIN=40,H2HLOSE=10,H2HTIE=20,H2HCAP=5;
-function openH2h(){h2hLvPick=st.diff||2;h2hOpPick=[...(st.ops&&st.ops.length?st.ops:ALLOPS)];h2hDraw();$('h2hMsg').textContent='';$('h2hOv').classList.add('on');fbInit().catch(()=>{$('h2hMsg').textContent='צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶'})}
+const H2HQ=10,H2HT=12000,H2HWIN=40,H2HLOSE=10,H2HTIE=20,H2HCAP=5;
+function openH2h(){h2hLvPick=st.diff||2;h2hOpPick=[...(st.ops&&st.ops.length?st.ops:ALLOPS)];h2hDraw();$('h2hMsg').textContent='';$('h2hCode').value='';$('h2hOv').classList.add('on');fbInit().catch(()=>{$('h2hMsg').textContent='צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶'})}
 function h2hDraw(){$('h2hLv').innerHTML=LV.map((l,i)=>`<button data-i="${i+1}" aria-pressed="${h2hLvPick===i+1}"><b>${l.n}</b><span class="ex">${l.ex}</span></button>`).join('');
   $('h2hOps').innerHTML=OPS.map(([o,n])=>`<button data-o="${o}" aria-pressed="${h2hOpPick.includes(o)}"><span>${o}</span>${n}</button>`).join('')}
 $('h2hLv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;h2hLvPick=+b.dataset.i;h2hDraw()});
@@ -2162,82 +2182,110 @@ $('h2hClose').addEventListener('click',()=>$('h2hOv').classList.remove('on'));
 function h2hQs(L,ops){const out=[],seen=new Set();let k=0;while(out.length<H2HQ&&k<500){k++;const x=gen(L,ops[out.length%ops.length]),key=x.join();if(seen.has(key))continue;seen.add(key);
   const r=x[3],o=new Set([r]);while(o.size<4){const d=r+choose([-10,-5,-3,-2,-1,1,2,3,5,10]);if(d>=0)o.add(d)}out.push({x:`${x[0]} ${x[1]} ${x[2]}`,r,c:shuf([...o])})}return shuf(out)}
 const duelUrl=id=>GAME_URL+'?duel='+id;
-function waText(){return `${st.name} ${g('מזמין','מזמינה')} אותך לראש בראש ב-ZooMath! ⚔️ 10 תרגילים חשבון, מי יותר מהיר? 🦁\n`}
-$('h2hInv').addEventListener('click',()=>{if(!FB){$('h2hMsg').textContent='מתחברים… רגע ולוחצים שוב';fbInit().then(()=>$('h2hMsg').textContent='').catch(()=>$('h2hMsg').textContent='צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶');return}
-  const {F,db,uid}=FB,ref=F.doc(F.collection(db,'duels')),ops=OPS.map(o=>o[0]).filter(o=>h2hOpPick.includes(o));
-  window.open('https://wa.me/?text='+encodeURIComponent(waText()+duelUrl(ref.id)),'_blank');   // open WhatsApp right away, inside the tap
-  const tw=Date.now();
-  F.setDoc(ref,{h:st.pid||'',hu:uid,hn:cleanName(st.name,st.male),ha:st.av|0,hm:!!st.male,lv:h2hLvPick,ops:ops.join(''),q:h2hQs(h2hLvPick,ops),s:'wait',hr:true,ah:{},ag:{},t:F.serverTimestamp()})
-    .then(()=>{$('h2hOv').classList.remove('on');duelOpen(ref.id,'h',tw)}).catch(e=>{console.warn(e);$('h2hMsg').textContent='משהו השתבש. נסו שוב 🙏'})});
+const me0=()=>({n:cleanName(st.name||guestN(),st.name?st.male:false),a:(st.name?st.av:guestA())|0,m:st.name?!!st.male:false,pid:st.pid||''});
+function waText(D){return `${cleanName(st.name,st.male)} ${g('מזמין','מזמינה')} אותך לראש בראש ב-ZooMath! ⚔️ 10 תרגילי חשבון, מי יותר מהיר? 🦁\nלוחצים על הקישור: ${duelUrl(D.id)}\nאו פותחים את ZooMath ← ⚔️ ראש בראש ← מקלידים את הקוד: ${D.code}`}
+$('h2hInv').addEventListener('click',async()=>{const b=$('h2hInv');if(b.disabled)return;b.disabled=true;$('h2hMsg').textContent='יוצרים הזמנה… ⚔️';
+  try{const {R,ref,uid}=await fbInit(),id=R.push(ref('duels')).key,ops=OPS.map(o=>o[0]).filter(o=>h2hOpPick.includes(o));let code='';
+    for(let k=0;k<6&&!code;k++){const c=String(10000+Math.floor(Math.random()*90000));try{await R.set(ref('codes/'+c),{id,t:R.serverTimestamp()});code=c}catch(e){}}
+    if(!code)throw new Error('no code');
+    await R.set(ref('duels/'+id),{h:{...me0(),uid},lv:h2hLvPick,ops:ops.join(''),q:h2hQs(h2hLvPick,ops),code,s:'wait',t:R.serverTimestamp()});
+    $('h2hOv').classList.remove('on');$('h2hMsg').textContent='';duelOpen(id,'h')}
+  catch(e){console.warn(e);$('h2hMsg').textContent=navigator.onLine===false?'צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶':'משהו השתבש. נסו שוב 🙏'}finally{b.disabled=false}});
+$('h2hJoin').addEventListener('click',()=>h2hByCode($('h2hCode').value));
+$('h2hCode').addEventListener('keydown',e=>{if(e.key==='Enter')h2hByCode($('h2hCode').value)});
+async function h2hByCode(v){const c=String(v||'').replace(/\D/g,'');if(c.length!==5){$('h2hMsg').textContent='הקוד הוא 5 ספרות';return}$('h2hMsg').textContent='מחפשים את ההזמנה… 🔎';
+  try{const {R,ref}=await fbInit(),s=(await R.get(ref('codes/'+c))).val();if(!s||svNow()-s.t>30*60e3){$('h2hMsg').textContent='לא מצאנו הזמנה עם הקוד הזה. בודקים את הספרות 🙏';return}
+    $('h2hOv').classList.remove('on');duelArrive(s.id)}catch(e){$('h2hMsg').textContent='צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶'}}
+/* guests that opened the link in a browser with no player (e.g. the game is installed on the home screen of an iPhone) */
+function guestN(){try{return (JSON.parse(localStorage.getItem('zmGuest'))||{}).n||''}catch(e){return ''}}
+function guestA(){try{return (JSON.parse(localStorage.getItem('zmGuest'))||{}).a|0}catch(e){return 0}}
 /* the duel screen */
-function duelOpen(id,me,tw){if(DU)duelStop();const {F,db}=FB,ref=F.doc(db,'duels',id);
-  DU={id,ref,me,op:me==='h'?'g':'h',d:null,qi:-1,start:0,off:null,tw:tw||0,shown:0,rev:-1,done:false,tmr:null,ans:{}};
-  DU.un=F.onSnapshot(ref,s=>{if(!DU||DU.id!==id)return;if(!s.exists()){duelMsg('ההזמנה לא נמצאה 🤔');return}DU.d=s.data();duelTick()},e=>{console.warn(e);duelMsg('אין חיבור. בודקים את האינטרנט 📶')});
-  $('duelOv').classList.add('on');duelTick()}
-function duelStop(){if(!DU)return;try{DU.un&&DU.un()}catch(e){}clearInterval(DU.tmr);DU=null;$('duelOv').classList.remove('on')}
-function duelMsg(h,btns){$('duelB').innerHTML=`<div class="duMsg">${h}</div>${btns||'<button class="ghost" id="duX">סגירה</button>'}`}
-const duWho=(d,k)=>({n:d[k+'n']||'',a:d[k+'a']|0,m:!!d[k+'m']});
-/* who won question i: only answers already stamped by the server count, so both phones always agree */
-function duelRes(i){const d=DU.d,c=v=>v&&v.t&&v.t.toMillis?v:null,a=c((d.ah||{})[i]),b=c((d.ag||{})[i]),T=v=>v.t.toMillis();
-  if(a&&a.k&&b&&b.k)return T(a)<=T(b)?'h':'g';if(a&&a.k)return 'h';if(b&&b.k)return 'g';if(a&&b)return '-';return null}
+function duelArrive(id){$('duelOv').classList.add('on');duelMsg('טוען את ההזמנה… ⚔️','');
+  fbInit().then(async({R,ref,uid})=>{const d=(await R.get(ref('duels/'+id))).val();
+    if(!d){duelMsg('ההזמנה לא נמצאה 🤔');return}
+    if(d.h&&d.h.uid===uid){duelOpen(id,'h');return}
+    if(d.g&&d.g.uid===uid){duelOpen(id,'g');return}
+    if(d.s!=='wait'||svNow()-d.t>30*60e3){duelMsg(d.s==='x'?'ההזמנה בוטלה 🙏':'ההזמנה הזו כבר לא בתוקף. אפשר לבקש מהחבר או מהחברה לשלוח חדשה 🙏');return}
+    duelOpen(id,'g')}).catch(e=>{console.warn(e);duelMsg('צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶')})}
+function duelOpen(id,me){if(DU)duelStop(true);const {R,ref}=FB;
+  const D=DU={id,me,op:me==='h'?'g':'h',d:null,qi:-1,start:0,shown:0,rev:-1,done:false,res:[],ans:{},view:'',offSince:0};
+  D.un=R.onValue(ref('duels/'+id),s=>{if(DU!==D)return;D.d=s.val();duelTick()},e=>{console.warn(e);duelMsg('אין חיבור. בודקים את האינטרנט 📶')});
+  D.tmr=setInterval(duelTick,100);$('duelOv').classList.add('on');duelPres(true)}
+function duelPres(on){const D=DU;if(!D||!FB)return;const {R,ref}=FB,r=ref(`duels/${D.id}/on/${D.me}`);
+  if(D.me==='g'&&!(D.d&&D.d.g&&D.d.g.uid===FB.uid))return;   // the guest is "present" only after joining
+  R.set(r,on).catch(()=>{});if(on&&!D.disc){D.disc=1;R.onDisconnect(r).set(false).catch(()=>{})}}
+document.addEventListener('visibilitychange',()=>{if(DU&&!DU.done)duelPres(document.visibilityState==='visible')});
+function duelStop(keep){const D=DU;if(!D)return;try{D.un&&D.un()}catch(e){}clearInterval(D.tmr);if(FB&&!D.done)duelPres(false);DU=null;if(!keep)$('duelOv').classList.remove('on')}
+function duelMsg(h,btns){$('duelB').innerHTML=`<div class="duMsg">${h}</div>${btns!=null?btns:'<button class="ghost" id="duX">סגירה</button>'}`}
+const duWho=p=>({n:cleanName(p&&p.n,p&&p.m),a:(p&&p.a)|0,m:!!(p&&p.m)});
+/* who won question i: the first correct answer wins it (a transaction on w/i); both wrong = nobody */
+function duelRes(i){const d=DU.d,w=d.w&&d.w[i];if(w)return w;const x=d.x||{},a=x.h&&x.h[i],b=x.g&&x.g[i];if(a&&b)return '-';return null}
 function duelScore(k){let n=0;for(let i=0;i<=DU.rev;i++)if(DU.res[i]===k)n++;return n}
-function duelTick(){const D=DU;if(!D)return;const d=D.d;if(!d){duelMsg('טוען… ⚔️','');return}
-  if(D.off==null&&D.tw){const ts=D.me==='h'?d.t:d.t0;if(ts&&ts.toMillis)D.off=ts.toMillis()-D.tw}   // server clock vs this phone's clock
-  if(d.s==='x'){duelMsg(`${D.me==='h'?'ביטלת את ההזמנה':esc(d.hn)+' '+(d.hm?'ביטל':'ביטלה')+' את ההזמנה'}`);return}
-  if(d.s==='wait'){if(D.me==='h'){if(D.view!=='wait'){D.view='wait';$('duelB').innerHTML=`<div class="duMsg"><div class="duSpin">⚔️</div>מחכים שהחבר או החברה ${g('שהזמנת','שהזמנת')} יצטרפו…<small>ההזמנה בתוקף 30 דקות. אפשר להשאיר את המסך הזה פתוח</small></div>
-      <button class="big-btn" id="duWa">שליחה שוב בוואטסאפ</button><button class="ghost" id="duCp">העתקת הקישור</button><button class="ghost" id="duCancel">ביטול ההזמנה</button>`}}
-    else if(D.view!=='inv'){D.view='inv';const h=duWho(d,'h');$('duelB').innerHTML=`<div class="duMsg"><img class="duAv" src="${AIMG(h.a)}" alt=""><b>${esc(cleanName(h.n,h.m))}</b> ${h.m?'מזמין':'מזמינה'} אותך לראש בראש! ⚔️<small>רמה: ${LV[(d.lv|0)-1]?LV[(d.lv|0)-1].n:''} · תרגילים: ${esc(d.ops||'')}<br>10 תרגילים, מי שעונה נכון ראשון מקבל נקודה. מי שטועה ננעל לאותו תרגיל!</small></div>
+function duelTick(){const D=DU;if(!D)return;const d=D.d;if(!d){if(D.view!=='load'){D.view='load';duelMsg('טוען… ⚔️','')}return}const {R,ref}=FB;
+  if(d.s==='x'){if(D.view!=='x'){duelMsg(D.me==='h'?'ביטלת את ההזמנה':`${esc(duWho(d.h).n)} ${d.h.m?'ביטל':'ביטלה'} את ההזמנה`);D.view='x'}return}
+  if(d.s==='wait'){
+    if(D.me==='h'){if(D.view!=='wait'){D.view='wait';$('duelB').innerHTML=`<div class="duMsg"><div class="duSpin">⚔️</div>מחכים לחבר או לחברה…<div class="duCode" dir="ltr">${d.code}</div><small>זה קוד ההזמנה. שולחים את הקישור בוואטסאפ, או אומרים את הקוד והחבר מקליד אותו ב־⚔️ ראש בראש. ההזמנה בתוקף 30 דקות</small></div>
+      <a class="big-btn duWa" id="duWa" href="https://wa.me/?text=${encodeURIComponent(waText({id:D.id,code:d.code}))}" target="_blank" rel="noopener">שליחה בוואטסאפ 💬</a><button class="ghost" id="duCp">העתקת הקישור</button><button class="ghost" id="duCancel">ביטול ההזמנה</button>`}}
+    else if(D.view!=='inv'){D.view='inv';const h=duWho(d.h),lv=LV[(d.lv|0)-1];
+      $('duelB').innerHTML=`<div class="duMsg"><img class="duAv" src="${AIMG(h.a)}" alt=""><b>${esc(h.n)}</b> ${h.m?'מזמין':'מזמינה'} אותך לראש בראש! ⚔️<small>רמה: ${lv?lv.n:''} · תרגילים: <span dir="ltr">${esc(d.ops||'')}</span><br>10 תרגילים, מי שעונה נכון ראשון מקבל נקודה. מי שטועה ננעל לאותו תרגיל!</small></div>
+      ${st.name?'':`<div class="duGuest"><small>כבר יש לך את ZooMath מותקן? פתח/י אותו ← ⚔️ ראש בראש, והקלד/י את הקוד <b dir="ltr">${d.code}</b> כדי לשחק עם השחקן שלך.<br>או שחקו מכאן כאורחים:</small><input id="duGN" maxlength="14" placeholder="איך קוראים לך?" value="${esc(guestN())}"><div class="duGA">${[...Array(12)].map((_,i)=>`<button data-ga="${i}" aria-pressed="${i===guestA()}"><img src="${AIMG(i)}" alt=""></button>`).join('')}</div></div>`}
       <button class="big-btn" id="duJoin">יאללה, מתחילים! ⚔️</button><button class="ghost" id="duX">לא עכשיו</button>`}return}
-  if(d.s==='go'||d.s==='end'){if(!D.start){const t0=d.t0&&d.t0.toMillis?d.t0.toMillis():0;if(!t0)return;if(D.off==null)D.off=0;D.start=t0-D.off+3800;D.res=[];
-      if(D.start-Date.now()>6000||D.start<Date.now()-2000)D.start=Date.now()+3500;D.tmr=setInterval(duelLoop,100)}duelLoop()}}
-function duelLoop(){const D=DU;if(!D||!D.start)return;const now=Date.now(),d=D.d;
-  if(now<D.start){const n=Math.ceil((D.start-now)/1000);if(D.view!=='cd'+n){D.view='cd'+n;const h=duWho(d,'h'),g2=duWho(d,'g');
-      $('duelB').innerHTML=`<div class="duVs"><div><img class="duAv" src="${AIMG(h.a)}" alt=""><b>${esc(cleanName(h.n,h.m))}</b></div><span>VS</span><div><img class="duAv" src="${AIMG(g2.a)}" alt=""><b>${esc(cleanName(g2.n,g2.m))}</b></div></div><div class="duCd">${n}</div>`;tone([523])}return}
+  // s go / end
+  const imIn=D.me==='h'||(d.g&&d.g.uid===FB.uid);if(!imIn){if(D.view!=='taken'){D.view='taken';duelMsg('מישהו אחר כבר הצטרף להזמנה הזו 🙈')}return}
+  const on=d.on||{},both=on.h&&on.g;
+  if(!d.t0){if(!on[D.me])duelPres(true);
+    if(both){if(!D.t0w&&D.me==='h'){D.t0w=1;R.set(ref(`duels/${D.id}/t0`),R.serverTimestamp()).catch(()=>{})}}
+    else if(D.view!=='back'){duelMsg(`<div class="duSpin">⏳</div>מחכים ש${esc(duWho(d[D.op]).n)} ${D.me==='g'?(d.h.m?'יחזור':'תחזור'):(d.g&&d.g.m?'יחזור':'תחזור')} למשחק…<small>המשחק יתחיל ברגע ששניכם כאן</small>`,'<button class="ghost" id="duX">יציאה</button>');D.view='back'}return}
+  if(!D.start)D.start=d.t0-svOff+3500;   // the same moment on both phones (server clock)
+  const now=Date.now();
+  if(now<D.start){const n=Math.ceil((D.start-now)/1000);if(D.view!=='cd'+n){D.view='cd'+n;const h=duWho(d.h),g2=duWho(d.g);
+      $('duelB').innerHTML=`<div class="duVs"><div><img class="duAv" src="${AIMG(h.a)}" alt=""><b>${esc(h.n)}</b></div><span>VS</span><div><img class="duAv" src="${AIMG(g2.a)}" alt=""><b>${esc(g2.n)}</b></div></div><div class="duCd">${n}</div>`;tone([523])}return}
+  if(D.done)return;
   if(D.qi<0){D.qi=0;duelShow()}
-  if(D.done)return;const i=D.qi,r=duelRes(i);
-  if(r==null){const el=now-D.shown,mine=(d['a'+D.me]||{})[i];$('duBar')&&($('duBar').style.width=Math.max(0,100-el/H2HT*100)+'%');
-    if(el>H2HT&&!mine&&!D.ans[i]){D.ans[i]=1;duelSend(i,false)}
-    if(el>H2HT+6000&&!(d['a'+D.op]||{})[i])duelReveal(i,'-');return}
+  // the other player left: after 15 s away the game ends as a technical win
+  if(on[D.op]===false){D.offSince=D.offSince||now;if(now-D.offSince>15000){duelEnd(true);return}if($('duF')&&D.rev<D.qi)$('duF').textContent=`📶 ${duWho(d[D.op]).n} ${d[D.op].m?'התנתק':'התנתקה'}… מחכים רגע`}else D.offSince=0;
+  const i=D.qi,r=duelRes(i);
+  if(r==null){const el=now-D.shown;$('duBar')&&($('duBar').style.width=Math.max(0,100-el/H2HT*100)+'%');
+    if(el>H2HT&&!D.ans[i]){D.ans[i]=1;duelAns(i,false);for(const x of $('duelB').querySelectorAll('.duO button'))x.disabled=true;$('duF').textContent='⏰ נגמר הזמן'}
+    if(el>H2HT+5000)duelReveal(i,'-');   // safety net: never get stuck on a question
+    return}
   duelReveal(i,r)}
-function duelShow(){const D=DU,d=D.d,q=d.q[D.qi],me=duWho(d,D.me),op=duWho(d,D.op);D.shown=Date.now();D.view='q'+D.qi;
-  $('duelB').innerHTML=`<div class="duTop"><div class="duP me"><img src="${AIMG(me.a)}" alt=""><b>${esc(cleanName(me.n,me.m))}</b><span id="duS0">${duelScore(D.me)}</span></div><div class="duN">${D.qi+1}/${H2HQ}</div><div class="duP"><img src="${AIMG(op.a)}" alt=""><b>${esc(cleanName(op.n,op.m))}</b><span id="duS1">${duelScore(D.op)}</span></div></div>
+function duelShow(){const D=DU,d=D.d,q=d.q[D.qi],me=duWho(d[D.me]),op=duWho(d[D.op]);D.shown=Date.now();D.view='q'+D.qi;
+  $('duelB').innerHTML=`<div class="duTop"><div class="duP me"><img src="${AIMG(me.a)}" alt=""><b>${esc(me.n)}</b><span id="duS0">${duelScore(D.me)}</span></div><div class="duN">${D.qi+1}/${H2HQ}</div><div class="duP"><img src="${AIMG(op.a)}" alt=""><b>${esc(op.n)}</b><span id="duS1">${duelScore(D.op)}</span></div></div>
     <i class="duBarW"><u id="duBar"></u></i><div class="duQ" dir="ltr">${esc(q.x)} = ?</div><div class="duO">${q.c.map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><div class="duF" id="duF"></div>`}
-function duelSend(i,k){const {F}=FB;F.updateDoc(DU.ref,{[`a${DU.me}.${i}`]:{k,t:F.serverTimestamp()}}).catch(e=>console.warn(e))}
+function duelAns(i,ok){const {R,ref}=FB,D=DU;
+  if(ok)R.runTransaction(ref(`duels/${D.id}/w/${i}`),c=>c==null?D.me:undefined,{applyLocally:false}).catch(()=>{});
+  else R.set(ref(`duels/${D.id}/x/${D.me}/${i}`),true).catch(()=>{})}
 $('duelB').addEventListener('click',e=>{const D=DU,b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ga!=null){for(const x of $('duelB').querySelectorAll('[data-ga]'))x.setAttribute('aria-pressed',x===b);return}
   if(b.id==='duX'){duelStop();return}
-  if(b.id==='duCancel'){if(D&&D.d&&D.d.s==='wait')FB.F.updateDoc(D.ref,{s:'x'}).catch(()=>{});duelStop();return}
-  if(b.id==='duWa'){window.open('https://wa.me/?text='+encodeURIComponent(waText()+duelUrl(D.id)),'_blank');return}
-  if(b.id==='duCp'){navigator.clipboard&&navigator.clipboard.writeText(duelUrl(D.id)).then(()=>toast('הקישור הועתק 📋')).catch(()=>{});return}
-  if(b.id==='duJoin'){const {F,uid}=FB;b.disabled=true;D.tw=Date.now();
-    F.updateDoc(D.ref,{s:'go',g:st.pid||'',gu:uid,gn:cleanName(st.name,st.male),ga:st.av|0,gm:!!st.male,gr:true,t0:F.serverTimestamp()}).catch(e=>{console.warn(e);duelMsg('ההזמנה כבר לא בתוקף. אפשר לבקש מהחבר לשלוח חדשה 🙏')});return}
-  if(b.id==='duAgain'){const d=D.d;duelStop();h2hLvPick=d.lv|0||2;h2hOpPick=[...(d.ops||'+').split('')].filter(o=>ALLOPS.includes(o));h2hDraw();$('h2hMsg').textContent='';$('h2hOv').classList.add('on');return}
+  if(b.id==='duCancel'){if(D&&D.d&&D.d.s==='wait')FB.R.set(FB.ref(`duels/${D.id}/s`),'x').catch(()=>{});duelStop();return}
+  if(b.id==='duCp'){const t=duelUrl(D.id);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('הקישור הועתק 📋')).catch(()=>prompt('העתיקו את הקישור:',t));return}
+  if(b.id==='duJoin'){if(!st.name){const n=($('duGN').value||'').trim(),a=+(($('duelB').querySelector('[data-ga][aria-pressed=true]')||{}).dataset||{}).ga||0;if(!n){$('duGN').focus();toast('כותבים שם קודם 🙂');return}
+      try{localStorage.setItem('zmGuest',JSON.stringify({n:n.slice(0,14),a}))}catch(e){}}
+    const {R,ref,uid}=FB;b.disabled=true;b.textContent='מצטרפים…';
+    R.update(ref('duels/'+D.id),{g:{...me0(),uid},s:'go'}).then(()=>duelPres(true)).catch(e=>{console.warn(e);duelMsg('ההזמנה כבר לא בתוקף. אפשר לבקש מהחבר לשלוח חדשה 🙏')});return}
+  if(b.id==='duAgain'){const d=D.d;duelStop();if(!st.name){toast('כדי להזמין חברים צריך שחקן משלך 🙂');return}h2hLvPick=d.lv|0||2;h2hOpPick=[...(d.ops||'+')].filter(o=>ALLOPS.includes(o));h2hDraw();$('h2hMsg').textContent='';$('h2hOv').classList.add('on');return}
   if(b.dataset.v!=null&&D&&D.view==='q'+D.qi&&!D.ans[D.qi]&&D.rev<D.qi){const q=D.d.q[D.qi],ok=+b.dataset.v===q.r;D.ans[D.qi]=1;b.classList.add(ok?'ok':'no');
     for(const x of $('duelB').querySelectorAll('.duO button'))x.disabled=true;
-    if(ok){sfx('pop')||tone([660,880]);$('duF').textContent='⚡ שולח…'}else{sfx('wrong')||tone([220]);haptic(40);$('duF').textContent='אופס! ננעלת לתרגיל הזה 🔒'}duelSend(D.qi,ok)}});
+    if(ok){tone([660,880]);$('duF').textContent='⚡'}else{tone([220]);haptic(40);$('duF').textContent='אופס! ננעלת לתרגיל הזה 🔒'}duelAns(D.qi,ok)}});
+$('duelB').addEventListener('keydown',e=>{if(e.target.id==='duGN'&&e.key==='Enter')$('duJoin')&&$('duJoin').click()});
 function duelReveal(i,r){const D=DU;if(D.rev>=i)return;D.rev=i;D.res[i]=r;const q=D.d.q[i];
   for(const x of $('duelB').querySelectorAll('.duO button')){x.disabled=true;if(+x.dataset.v===q.r)x.classList.add('ok')}
   $('duS0')&&($('duS0').textContent=duelScore(D.me));$('duS1')&&($('duS1').textContent=duelScore(D.op));
-  const opn=duWho(D.d,D.op);$('duF').innerHTML=r===D.me?'🎉 נקודה לך!':r===D.op?`⚡ ${esc(cleanName(opn.n,opn.m))} ${opn.m?'היה':'הייתה'} ${opn.m?'מהיר':'מהירה'} יותר`:`אף אחד לא קיבל נקודה. התשובה: ${q.r}`;
+  const op=duWho(D.d[D.op]);$('duF').innerHTML=r===D.me?'🎉 נקודה לך!':r===D.op?`⚡ ${esc(op.n)} ${op.m?'היה מהיר':'הייתה מהירה'} יותר`:`אף אחד לא קיבל נקודה. התשובה: ${q.r}`;
   if(r===D.me){tone([523,659,784]);haptic(25)}
-  setTimeout(()=>{if(DU!==D)return;if(i+1>=H2HQ)duelEnd();else{D.qi=i+1;duelShow()}},1500)}
-function duelEnd(){const D=DU;D.done=true;clearInterval(D.tmr);const a=duelScore(D.me),b=duelScore(D.op),opn=duWho(D.d,D.op),win=a>b,tie=a===b;
-  const t=todayKey(),H=st.h2h&&st.h2h.d===t?st.h2h:(st.h2h={d:t,w:0});let c;
-  if(win){c=H.w<H2HCAP?H2HWIN:0;H.w++}else c=tie?H2HTIE:H2HLOSE;st.coins=(st.coins||0)+c;st.h2hN=(st.h2hN||0)+1;if(win)st.h2hW=(st.h2hW||0)+1;save();badge();
-  if(D.me==='h'&&D.d.s==='go')FB.F.updateDoc(D.ref,{s:'end'}).catch(()=>{});
-  $('duelB').innerHTML=`<div class="duMsg"><div class="duBig">${win?'🏆':tie?'🤝':'💪'}</div><b>${win?g('ניצחת!','ניצחת!'):tie?'תיקו!':`${esc(cleanName(opn.n,opn.m))} ${opn.m?'ניצח':'ניצחה'} הפעם`}</b>
-    <div class="duRes">${a} : ${b}</div><small>${c?`+${c} 🪙`:`הגעת היום ל-${H2HCAP} ניצחונות עם מטבעות. מחר אפשר לזכות שוב!`}</small></div>
-    <button class="big-btn" id="duAgain">משחק חוזר ⚔️</button><button class="ghost" id="duX">סגירה</button>`;
-  if(win)party('ניצחון! ⚔️');else if(c)coinPop(`+${c} 🪙`)}
-/* arriving from an invite link */
+  setTimeout(()=>{if(DU!==D||D.done)return;if(i+1>=H2HQ)duelEnd();else{D.qi=i+1;duelShow()}},1300)}
+function duelEnd(forfeit){const D=DU;if(D.done)return;D.done=true;clearInterval(D.tmr);let a=duelScore(D.me),b=duelScore(D.op);const op=duWho(D.d[D.op]),win=forfeit||a>b,tie=!forfeit&&a===b;
+  let c=0;if(st.name){const t=todayKey(),H=st.h2h&&st.h2h.d===t?st.h2h:(st.h2h={d:t,w:0});if(win){c=H.w<H2HCAP?H2HWIN:0;H.w++}else c=tie?H2HTIE:H2HLOSE;st.coins=(st.coins||0)+c;st.h2hN=(st.h2hN||0)+1;if(win)st.h2hW=(st.h2hW||0)+1;save();badge()}
+  if(D.me==='h'&&D.d.s==='go')FB.R.set(FB.ref(`duels/${D.id}/s`),'end').catch(()=>{});
+  $('duelB').innerHTML=`<div class="duMsg"><div class="duBig">${win?'🏆':tie?'🤝':'💪'}</div><b>${forfeit?`${esc(op.n)} ${op.m?'יצא':'יצאה'} מהמשחק, אז ${g('ניצחת','ניצחת')}!`:win?g('ניצחת!','ניצחת!'):tie?'תיקו!':`${esc(op.n)} ${op.m?'ניצח':'ניצחה'} הפעם`}</b>
+    <div class="duRes">${a} : ${b}</div><small>${!st.name?'כדי לצבור מטבעות צריך שחקן משלך ב-ZooMath 🙂':c?`+${c} 🪙`:`הגעת היום ל-${H2HCAP} ניצחונות עם מטבעות. מחר אפשר לזכות שוב!`}</small></div>
+    ${st.name?'<button class="big-btn" id="duAgain">משחק חוזר ⚔️</button>':''}<button class="ghost" id="duX">סגירה</button>`;
+  duelPres(false);if(win)party('ניצחון! ⚔️');else if(c)coinPop(`+${c} 🪙`)}
+/* arriving from an invite link — works for an existing player (map) and for a browser with no player yet (setup screen) */
 let duelQ=null;try{const u=new URL(location.href);duelQ=u.searchParams.get('duel');if(duelQ){u.searchParams.delete('duel');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
-setInterval(()=>{if(!duelQ||!st||!st.name||screen!=='mapui'||document.querySelector('.ov.on'))return;const id=duelQ.replace(/[^\w-]/g,'').slice(0,40);duelQ=null;
-  $('duelOv').classList.add('on');duelMsg('טוען את ההזמנה… ⚔️','');
-  fbInit().then(async({F,db,uid})=>{const s=await F.getDoc(F.doc(db,'duels',id));const d=s.exists()&&s.data();
-    if(!d){duelMsg('ההזמנה לא נמצאה 🤔');return}
-    if(d.hu===uid){duelOpen(id,'h');return}
-    if(d.gu===uid){duelOpen(id,'g');return}
-    if(d.s!=='wait'||Date.now()-(d.t?d.t.toMillis():0)>30*60e3){duelMsg('ההזמנה הזו כבר לא בתוקף. אפשר לבקש מהחבר או מהחברה לשלוח חדשה 🙏');return}
-    duelOpen(id,'g')}).catch(e=>{console.warn(e);duelMsg('צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶')})},800);
+setInterval(()=>{if(!duelQ||!st||(screen!=='mapui'&&screen!=='setup'&&screen!=='lvl')||document.querySelector('.ov.on'))return;const id=duelQ.replace(/[^\w-]/g,'').slice(0,40);duelQ=null;duelArrive(id)},300);
 $('h2hBtn').addEventListener('click',openH2h);
 /* boot */
 function boot(){if(st.name&&st.av>=0&&st.male!=null){if(!st.diff)openLevel(true);else openMap()}else openSetup()}

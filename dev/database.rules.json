@@ -1,0 +1,80 @@
+{
+  "rules": {
+    "players": {
+      ".read": "auth != null",
+      ".indexOn": ["pts", "ds", "ws"],
+      "$pid": {
+        ".write": "auth != null && newData.exists() && newData.parent().parent().child('own').child($pid).child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['n','av','m','xl','t','pts','dn','dp','wn','wp','ds','ws']) && $pid.length >= 12 && $pid.length <= 24 && newData.child('t').val() === now && newData.child('pts').isNumber() && newData.child('dn').isNumber() && newData.child('dp').isNumber() && newData.child('wn').isNumber() && newData.child('wp').isNumber() && newData.child('wn').val() * 7 === newData.child('dn').val() + 4 - (newData.child('dn').val() + 4) % 7 && newData.child('dn').val() <= now / 86400000 + 1 && newData.child('ds').val() === newData.child('dn').val() * 1000000 + newData.child('dp').val() && newData.child('ws').val() === newData.child('wn').val() * 1000000 + newData.child('wp').val() && ((!data.exists() && newData.child('pts').val() === 0 && newData.child('dp').val() === 0 && newData.child('wp').val() === 0 && newData.child('dn').val() >= now / 86400000 - 1) || (data.exists() && now > data.child('t').val() + 10000 && newData.child('pts').val() >= data.child('pts').val() && newData.child('pts').val() - data.child('pts').val() <= 4000 && newData.child('pts').val() - data.child('pts').val() <= (now - data.child('t').val()) / 50 + 600 && newData.child('dn').val() >= data.child('dn').val() && ((newData.child('dn').val() === data.child('dn').val() && newData.child('dp').val() === data.child('dp').val() + newData.child('pts').val() - data.child('pts').val()) || (newData.child('dn').val() > data.child('dn').val() && newData.child('dp').val() === newData.child('pts').val() - data.child('pts').val())) && ((newData.child('wn').val() === data.child('wn').val() && newData.child('wp').val() === data.child('wp').val() + newData.child('pts').val() - data.child('pts').val()) || (newData.child('wn').val() > data.child('wn').val() && newData.child('wp').val() === newData.child('pts').val() - data.child('pts').val()))))",
+        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" },
+        "av": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 11" },
+        "m": { ".validate": "newData.isBoolean()" },
+        "xl": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100" },
+        "$other": { ".validate": "$other.matches(/^(t|pts|dn|dp|wn|wp|ds|ws)$/)" }
+      }
+    },
+    "own": {
+      "$pid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === true && (!root.child('own').child($pid).exists() || (root.child('claims').child($uid).child($pid).exists() && root.child('claims').child($uid).child($pid).val() === root.child('sec').child($pid).val()))"
+        }
+      }
+    },
+    "sec": {
+      "$pid": {
+        ".write": "auth != null && !data.exists() && newData.parent().parent().child('own').child($pid).child(auth.uid).val() === true",
+        ".validate": "newData.isString() && newData.val().length >= 12 && newData.val().length <= 32"
+      }
+    },
+    "claims": {
+      "$uid": {
+        "$pid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val() === root.child('sec').child($pid).val()"
+        }
+      }
+    },
+    "codes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('t').val() < now - 3600000)",
+        ".validate": "$code.length === 5 && newData.child('id').isString() && newData.child('t').val() === now"
+      }
+    },
+    "duels": {
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.child('h').child('uid').val() === auth.uid && newData.child('s').val() === 'wait' && newData.child('t').val() === now",
+        "s": {
+          ".write": "auth != null && data.exists() && ((auth.uid === data.parent().child('h').child('uid').val() && ((data.val() === 'wait' && newData.val() === 'x') || (data.val() === 'go' && newData.val() === 'end'))) || (data.val() === 'wait' && newData.val() === 'go' && newData.parent().child('g').child('uid').val() === auth.uid && auth.uid !== data.parent().child('h').child('uid').val() && now < data.parent().child('t').val() + 1800000))"
+        },
+        "g": {
+          ".write": "auth != null && !data.exists() && data.parent().child('s').val() === 'wait' && newData.child('uid').val() === auth.uid",
+          ".validate": "newData.child('n').isString() && newData.child('n').val().length <= 16"
+        },
+        "t0": {
+          ".write": "auth != null && !data.exists() && newData.val() === now && (auth.uid === data.parent().child('h').child('uid').val() || auth.uid === data.parent().child('g').child('uid').val())"
+        },
+        "w": {
+          "$i": {
+            ".write": "auth != null && !data.exists() && ((newData.val() === 'h' && auth.uid === root.child('duels').child($id).child('h').child('uid').val()) || (newData.val() === 'g' && auth.uid === root.child('duels').child($id).child('g').child('uid').val()))"
+          }
+        },
+        "x": {
+          "$side": {
+            "$i": {
+              ".write": "auth != null && !data.exists() && auth.uid === root.child('duels').child($id).child($side).child('uid').val()"
+            }
+          }
+        },
+        "on": {
+          "$side": {
+            ".write": "auth != null && auth.uid === newData.parent().parent().child($side).child('uid').val()",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    }
+  }
+}
