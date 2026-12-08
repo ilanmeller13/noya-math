@@ -2158,7 +2158,7 @@ function openLb(){lbTab=lbTab||'day';lbTabs();$('lbOv').classList.add('on');lbWo
 function lbTabs(){for(const b of $('lbT').children)b.setAttribute('aria-pressed',b.dataset.t===lbTab)}
 $('lbT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===lbTab)return;lbTab=b.dataset.t;lbTabs();lbWorld(lbTab)});
 $('lbClose').addEventListener('click',()=>$('lbOv').classList.remove('on'));
-function lbRow(r,i,me,unit,rank){return `<div class="fam${me?' me':''}"><span class="fm">${rank||['🥇','🥈','🥉'][i]||i+1}</span><img src="${AIMG(Math.max(0,Math.min(11,r.av|0)))}" alt=""><span class="fn"><b>${esc(cleanName(r.n,r.m))}${me?' (אני)':''}</b><small>רמה ${r.xl|0}</small></span><span class="fp">${(r.v|0).toLocaleString('he-IL')}<small>${unit}</small></span></div>`}
+function lbRow(r,i,me,unit,rank){return `<div class="fam${me?' me':''}"><span class="fm">${rank||['🥇','🥈','🥉'][i]||i+1}</span><img src="${AIMG(Math.max(0,Math.min(11,r.av|0)))}" alt=""><span class="fn"><b>${esc(cleanName(r.n,r.m))}${me?' (אני)':''}</b><small>${ttl(Math.max(1,r.xl|0),{male:!!r.m})}</small></span><span class="fp">${(r.v|0).toLocaleString('he-IL')}<small>${unit}</small></span></div>`}
 function lbMine(kind){const L=st.lb&&st.lb.s,dn=ilDay(),wn=ilWeek(dn),p=(st.lb&&st.lb.p)||0;if(!L)return p;return (kind==='all'?L.pts:kind==='day'?(L.dn===dn?L.dp:0):(L.wn===wn?L.wp:0))+p}
 function lbDraw(kind,rows,rank){const unit=kind==='day'?'היום':kind==='week'?'השבוע':'נקודות',mine=lbMine(kind);
   rows=rows.map(r=>r.id===st.pid?{...r,v:Math.max(r.v,mine)}:r).sort((a,b)=>b.v-a.v);

@@ -134,6 +134,9 @@
   - **Spinning:** the finger that opened the window keeps spinning it until lifted (`pressMove` → `rotTo`). After that, the user can drag inside the window; it auto-spins until touched.
   - **Tap:** still does the trick. The in-place spin (`.r3v`/`.spinning`) is gone.
 
+- **v51:** leaderboard rows show the rank title (`ttl(xl,{male})`, e.g. "אגדת הספארי") instead of "רמה N".
+  - **Testing tip:** test the tables offline. Abort the `gstatic`/`firebase` routes in Playwright and seed `zmLbCache`, or a test player ends up in the real table.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
