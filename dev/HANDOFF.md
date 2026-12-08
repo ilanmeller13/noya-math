@@ -72,6 +72,14 @@
 
 - **v45, station animals:** on the exercise screen every animal that came in can be tapped (`.an` gets `pointer-events:auto`). It then plays the same reaction as on the map and in the collection (`drawReact`, `reactGo`: sound, the `an_r_*` animation and emojis) on a canvas laid over it. The animals sit below the keypad, so they don't get in the way of answering.
 
+- **v46, collection and album:** every animal you own in the collection, and every card you own in all four album pages, can be touched.
+  - **Short tap: the trick.** Prize animals (in the collection, and `p_*` cards in the album) play their reaction (`prizeTrick` → `drawReact`/`reactGo`). Every other album card plays a CSS trick picked from a hash of its id (`cardTrick`: hop/spin/wiggle/pulse/flip), with a sound and an emoji burst.
+  - **Long press (380 ms) then drag: spin in place.** The animal spins under the finger until it is let go (`pressStart`/`spinStart`/`pressMove`/`pressEnd`). If the finger moves more than 10 px before 380 ms, the press is cancelled so the list can scroll.
+    - All 14 prize animals have a real 3D turntable (`img/rot_<key>.webp`, 24 frames of 256 px, `ROT3D`), shown in an `<i class="r3v">` over the card.
+    - The other cards get a pretend rotation (`rotateY`) that springs back on release.
+  - The separate 3D window (`#rotOv`, `open3d`) and the "3D" button are gone.
+  - The 10 new turntables were made with Meshy image-to-3d (30 credits each, 300 in total) from the `p_*` images, then rendered with `shoot.py`.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

@@ -204,12 +204,10 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .coll img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto}
 .coll .no img{filter:brightness(0);opacity:.18}
 .coll b{display:block;font-size:15px}
-.coll .r3d{position:absolute;top:4px;left:4px;z-index:3;border:0;border-radius:10px;padding:2px 7px;font:700 11px "Varela Round",sans-serif;background:linear-gradient(#4dabf7,#1c7ed6);color:#fff;box-shadow:0 2px 0 #1864ab;cursor:pointer}
-#rotOv{z-index:31}
-#rotOv .box{background:radial-gradient(circle at 50% 40%,#d0f4ff,#4dabf7 70%,#1971c2)}
-#rotOv h2{color:#fff;text-shadow:0 2px 0 #1864ab}#rotOv p{color:#e7f5ff;font-weight:700;margin:6px 0 12px}
-#rotV{width:260px;height:260px;margin:0 auto;background-repeat:no-repeat;background-size:6240px 260px;touch-action:none;cursor:grab;filter:drop-shadow(0 10px 12px #0005)}
-#rotV:active{cursor:grabbing}
+.coll div,.acard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.coll img,.acard img{-webkit-user-drag:none;pointer-events:none}
+.r3v{display:block;position:absolute;pointer-events:none;background-repeat:no-repeat;z-index:4;filter:drop-shadow(0 6px 6px #0005)}
+.spinning{z-index:5;transform:scale(1.12);box-shadow:0 8px 22px #0004!important;transition:transform .15s}
+.trkE{position:absolute;pointer-events:none;font-size:20px;z-index:6;animation:trkE .9s ease-out forwards}@keyframes trkE{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .links button{border:0;background:#e9f6ff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:44px}
 .xf textarea{width:100%;min-height:76px;font:14px/1.4 monospace;direction:ltr;border:2px solid #cfe9d8;border-radius:14px;padding:8px;user-select:text;-webkit-user-select:text;resize:none;color:var(--ink)}
@@ -466,7 +464,6 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><div class="links"><button id="whlClose">סגירה</button></div></div></div>
 <div class="ov" id="famOv"><div class="box"><h2>🏆 טבלת המשפחה</h2><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
 
-<div class="ov" id="rotOv"><div class="box"><h2 id="rotN"></h2><div id="rotV" role="img"></div><p>גוררים עם האצבע כדי לסובב 👆</p><div class="links"><button id="rotX">סגירה</button></div></div></div>
 <div class="ov" id="collOv"><div class="box">
   <h2>האוסף של <span id="cName"></span></h2>
   <p id="cSum"></p>
@@ -1237,7 +1234,7 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 /* collection */
 function openColl(){
   $('cName').textContent=st.name;$('cSum').innerHTML=coinify(`🪙 ${st.coins||0} מטבעות · ${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:''));
-  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}">${(s||b)&&ROT3D.includes(p[0])?'<button class="r3d" aria-label="לסובב בתלת מימד">3D 🔄</button>':''}<img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
+  $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
   $('cMem').innerHTML=(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
@@ -1773,7 +1770,7 @@ const ALB=[{n:'חיות הפרס',c:PRIZES.map(p=>'p_'+p[0])},{n:'תינוקות
 const ALLC=ALB.flatMap(p=>p.c),RAR=['','רגיל','נוצץ ✨','זהב 👑'];
 function cardName(id){if(id.startsWith('p_'))return (PRIZES.find(p=>'p_'+p[0]===id)||[])[1]||'';if(/^m\d$/.test(id))return MBN[+id[1]];if(/^a\d+$/.test(id))return AVN[+id.slice(1)];
   return {pz_parrot:'תוכי',run_bunny:'ארנב קופץ',pz_monkey:'קוף',bear1:'דוב'}[id]||ANM[id]||''}
-function cardHtml(id,r,big){return `<div class="acard r${r}${big?' big':''}"><img src="${IMG(id)}" alt=""><b>${cardName(id)}</b></div>`}
+function cardHtml(id,r,big){return `<div class="acard r${r}${big?' big':''}" data-id="${id}"><img src="${IMG(id)}" alt=""><b>${cardName(id)}</b></div>`}
 function dropCard(pool,forceR){st.alb=st.alb||{};const P=pool||ALLC,miss=P.filter(c=>!st.alb[c]),id=miss.length&&Math.random()<.6?choose(miss):choose(P);
   const r=forceR||(Math.random()<.06?3:Math.random()<.3?2:1),had=st.alb[id];let extra='';
   if(!had)st.alb[id]=[1,r];else{had[0]++;if(r>had[1]){had[1]=r;extra=' · שדרוג!'}else{st.coins=(st.coins||0)+5;extra=' · כפול: +5 🪙'}}
@@ -1930,16 +1927,7 @@ function drawReact(c,i,el,x,y,w,h){const k=PRIZES[i][0],R=RX[i],D=1150;if(el>D||
   for(let j=0;j<3;j++){const ang=-Math.PI/2+(j-1)*.75;c.fillText(R.e,x+Math.cos(ang)*w*.55*u,y-h*.65+Math.sin(ang)*h*.45*u)}c.globalAlpha=1;return true}
 function reactGo(key,i){RXT[key]=performance.now();if(!sfx('a_'+PRIZES[i][0]))tone(RX[i].snd);haptic(30)}
 /* 3D turntable: Meshy models rendered to 24-frame sprite strips (img/rot_*.webp); drag to spin */
-const ROT3D=['dolphin','turtle','octo','seahorse'],ROTN=24;let R3=null;
-function open3d(i){const k=PRIZES[i][0],v=$('rotV');$('rotN').textContent=PRIZES[i][1];v.setAttribute('aria-label',PRIZES[i][1]+' בתלת מימד');v.style.backgroundImage=`url(${IMG('rot_'+k)})`;
-  R3={f:0,drag:null,auto:true,last:performance.now()};$('rotOv').classList.add('on');if(!sfx('a_'+k))tone([660]);haptic(20);
-  (function spin(t){if(!R3||!$('rotOv').classList.contains('on'))return;if(R3.auto){R3.f=(R3.f+(t-R3.last)/90)%ROTN}R3.last=t;
-    const W=v.clientWidth;v.style.backgroundSize=`${W*ROTN}px ${W}px`;v.style.backgroundPosition=`${-Math.floor(R3.f)*W}px 0`;requestAnimationFrame(spin)})(performance.now())}
-$('rotV').addEventListener('pointerdown',e=>{if(!R3)return;R3.auto=false;R3.drag=[e.clientX,R3.f];$('rotV').setPointerCapture(e.pointerId)});
-$('rotV').addEventListener('pointermove',e=>{if(!R3||!R3.drag)return;const nf=R3.drag[1]-(e.clientX-R3.drag[0])/12;const was=Math.floor(R3.f);R3.f=((nf%ROTN)+ROTN)%ROTN;if(Math.floor(R3.f)!==was&&Math.floor(R3.f)%6===0)haptic(5)});
-const rotEnd=()=>{if(R3)R3.drag=null};$('rotV').addEventListener('pointerup',rotEnd);$('rotV').addEventListener('pointercancel',rotEnd);
-$('rotX').addEventListener('click',()=>{$('rotOv').classList.remove('on');R3=null});
-$('rotOv').addEventListener('click',e=>{if(e.target.id==='rotOv'){$('rotOv').classList.remove('on');R3=null}});
+const ROT3D=['dolphin','turtle','octo','seahorse','bunny','capy','cat','dog','fox','koala','panda','penguin','tiger','uni'],ROTN=24;
 /* station screen: tap an animal that came in and it plays its reaction (same as on the map and in the collection) */
 let anN=0;
 $('scene').addEventListener('pointerdown',e=>{const t=e.target.closest('.an');if(!t||t.querySelector('canvas'))return;e.preventDefault();
@@ -1947,9 +1935,40 @@ $('scene').addEventListener('pointerdown',e=>{const t=e.target.closest('.an');if
   c.width=cw*d;c.height=ch*d;c.style.width=cw+'px';c.style.height=ch+'px';t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo(key,i);
   (function fr(){const el=performance.now()-RXT[key];x.clearRect(0,0,cw,ch);if(t.isConnected&&drawReact(x,i,el,cw/2,ch,w,h))requestAnimationFrame(fr);else{c.remove();img.style.visibility='';delete RXT[key]}})()});
 function bigTap(x,y){const m=MK.find(m=>m.t==='big'&&m.hit&&Math.hypot(x-m.hit[0],y-m.hit[1])<m.hit[2]);if(!m)return false;reactGo('b'+m.i,m.bk);return true}
-$('coll').addEventListener('click',e=>{const r3=e.target.closest('.r3d');if(r3){open3d(+r3.parentNode.dataset.i);return}const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no')||t.querySelector('canvas'))return;const i=+t.dataset.i,img=t.querySelector('img'),c=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);
-  c.className='rxc';c.width=130*d;c.height=120*d;t.appendChild(c);img.style.visibility='hidden';const x=c.getContext('2d');x.scale(d,d);reactGo('c'+i,i);
-  (function fr(){const el=performance.now()-RXT['c'+i];x.clearRect(0,0,130,120);if(drawReact(x,i,el,65,104,80,80))requestAnimationFrame(fr);else{c.remove();img.style.visibility=''}})()});
+/* collection + album: tap an animal → its trick; press and hold → spin it with the finger until it is let go */
+function prizeTrick(t,i){if(t.querySelector('canvas.rxc'))return;const img=t.querySelector('img'),r=img.getBoundingClientRect(),tr=t.getBoundingClientRect(),iw=r.width,ih=r.height,cw=iw*1.7,ch=ih*1.6,d=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas'),key='c'+(anN++);
+  c.className='rxc';c.width=cw*d;c.height=ch*d;Object.assign(c.style,{width:cw+'px',height:ch+'px',left:(r.left-tr.left+iw/2)+'px',top:(r.bottom-tr.top-ch)+'px',marginLeft:-cw/2+'px'});t.appendChild(c);img.style.visibility='hidden';
+  const x=c.getContext('2d');x.scale(d,d);reactGo(key,i);
+  (function fr(){const el=performance.now()-RXT[key];x.clearRect(0,0,cw,ch);if(t.isConnected&&drawReact(x,i,el,cw/2,ch,iw*1.05,ih*1.05))requestAnimationFrame(fr);else{c.remove();img.style.visibility='';delete RXT[key]}})()}
+const TRK=[['hop','✨'],['spin','⭐'],['wiggle','💖'],['pulse','🎉'],['flip','🌟']];
+function cardTrick(t,id){const img=t.querySelector('img');if(img.dataset.trk)return;let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;const [k,em]=TRK[h%TRK.length];img.dataset.trk=1;
+  const K={hop:[{transform:'none'},{transform:'translateY(-30%) scale(.95,1.08)'},{transform:'translateY(0) scale(1.1,.9)'},{transform:'translateY(-12%)'},{transform:'none'}],
+    spin:[{transform:'none'},{transform:'rotate(360deg) scale(1.1)'}],wiggle:[{transform:'none'},{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'rotate(-9deg)'},{transform:'rotate(6deg)'},{transform:'none'}],
+    pulse:[{transform:'none'},{transform:'scale(1.22)'},{transform:'scale(.92)'},{transform:'scale(1.08)'},{transform:'none'}],flip:[{transform:'perspective(400px) rotateY(0)'},{transform:'perspective(400px) rotateY(360deg)'}]};
+  img.style.pointerEvents='none';img.animate(K[k],{duration:RM?10:800,easing:'ease-in-out'}).onfinish=()=>delete img.dataset.trk;
+  if(!sfx(['boing','pop','bubble','whoosh','tada'][h%5],.6))tone([523,659,784]);haptic(25);
+  for(let j=0;j<3;j++){const e=document.createElement('span');e.className='trkE';e.textContent=em;e.style.left=(t.clientWidth/2-10)+'px';e.style.top=(t.clientHeight*.3)+'px';e.style.setProperty('--dx',((j-1)*34)+'px');e.style.setProperty('--dy',(-40-(j%2)*16)+'px');t.appendChild(e);setTimeout(()=>e.remove(),950)}}
+let PR=null;
+function pressStart(e,t,info){if(PR||e.button>0)return;PR={t,info,x:e.clientX,y:e.clientY,long:false,id:e.pointerId,tm:setTimeout(()=>spinStart(),380)}}
+function spinStart(){const P=PR;if(!P)return;P.long=true;const {t,info}=P,img=t.querySelector('img');try{t.setPointerCapture(P.id)}catch(e){}t.classList.add('spinning');haptic(30);
+  P.a=0;P.x0=P.x;
+  if(info.k&&ROT3D.includes(info.k)){const r=img.getBoundingClientRect(),tr=t.getBoundingClientRect(),S=Math.max(r.width,r.height)*1.15,v=document.createElement('i');v.className='r3v';
+    Object.assign(v.style,{width:S+'px',height:S+'px',left:(r.left-tr.left+r.width/2-S/2)+'px',top:(r.top-tr.top+r.height/2-S/2)+'px',backgroundImage:`url(${IMG('rot_'+info.k)})`,backgroundSize:`${S*ROTN}px ${S}px`});
+    t.appendChild(v);img.style.visibility='hidden';P.v=v;P.S=S}
+  else{img.style.transition='none'}
+  spinDraw()}
+function spinDraw(){const P=PR;if(!P||!P.long)return;if(P.v){const f=((Math.round(-P.a/15)%ROTN)+ROTN)%ROTN;P.v.style.backgroundPosition=`${-f*P.S}px 0`}else P.t.querySelector('img').style.transform=`perspective(420px) rotateY(${P.a}deg)`}
+function pressMove(e){const P=PR;if(!P||e.pointerId!==P.id)return;if(!P.long){if(Math.hypot(e.clientX-P.x,e.clientY-P.y)>10){clearTimeout(P.tm);PR=null}return}
+  e.preventDefault();const na=(e.clientX-P.x0)*1.6;if(Math.floor(na/45)!==Math.floor(P.a/45))haptic(6);P.a=na;spinDraw()}
+function pressEnd(e){const P=PR;if(!P||(e&&e.pointerId!==P.id))return;clearTimeout(P.tm);PR=null;const {t,info}=P,img=t.querySelector('img');
+  if(!P.long){if(e&&e.type==='pointerup')info.tap();return}
+  t.classList.remove('spinning');if(P.v){P.v.remove();img.style.visibility=''}else{img.style.transition='transform .35s ease-out';img.style.transform='';setTimeout(()=>img.style.transition='',400)}}
+for(const ev of ['pointermove'])document.addEventListener(ev,pressMove,{passive:false});
+document.addEventListener('pointerup',pressEnd);document.addEventListener('pointercancel',pressEnd);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.coll,.albg'))e.preventDefault()});
+$('coll').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no'))return;const i=+t.dataset.i;pressStart(e,t,{k:PRIZES[i][0],tap:()=>prizeTrick(t,i)})});
+$('albG').addEventListener('pointerdown',e=>{const t=e.target.closest('.acard');if(!t||t.classList.contains('miss'))return;const id=t.dataset.id||'',pi=id.startsWith('p_')?PRIZES.findIndex(p=>'p_'+p[0]===id):-1;
+  pressStart(e,t,{k:pi>=0?PRIZES[pi][0]:null,tap:()=>pi>=0?prizeTrick(t,pi):cardTrick(t,id)})});
 
 /* ---------- sound, music & haptics ---------- */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iOS: keep playing even when the ring/silent switch is on silent
