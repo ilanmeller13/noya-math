@@ -88,6 +88,27 @@
     - The diploma overlay (`#dipOv`) is z-index 34, so it opens above the collection.
     - The 14 prize animals on the diploma are drawn in two rows; in one row they ran off the page.
 
+- **v48, online (Firebase project `zoomath-1273b`, Spark plan, in Ilan's Google account):**
+  - **Setup:** Anonymous Auth, Firestore in `me-west1` (Tel Aviv), web app "ZooMath web". `ilanmeller13.github.io` is an authorized domain. Analytics and Gemini are off.
+  - **Rules:** kept in `dev/firestore.rules`, published from the console Rules tab. The editor is CodeMirror 6, so it can be filled with `cmView.view.dispatch`.
+  - **SDK:** loaded on demand from gstatic (`fbInit`, v13.4.0). `sw.js` now leaves every cross-origin request alone except gstatic.
+  - **Player identity:**
+    - `st.pid` is one public row per game profile. `st.pk` is a secret whose sha256 is stored as `kh`.
+    - Both travel inside the NOYA- transfer code (`pi`/`pk`). A new phone proves the secret in `claims/{uid}` and is then added to the row's owners `o`.
+  - **Leaderboards (`players/{pid}`):**
+    - Points = XP × difficulty: `LBM` 1/1.5/2/2.5, collected in `addXp`→`lbAdd`, then pushed by `lbSync` about every 20 s and when the app is hidden.
+    - Everyone starts at 0 when the leaderboard launched.
+    - Days and weeks are by Israel time, weeks start Sunday (`ilDay`, `ilWeek`). `ds = day*1e6 + dayPts` and `ws = week*1e6 + weekPts`, so a single-field `orderBy` gives the day and week tables without composite indexes. My rank comes from `getCountFromServer`.
+    - The rules only let points go up, at most 4000 per write and at most 20×seconds + 600 since the last write, with one write per 10 s.
+  - **The 🏆 panel** now has tabs: משפחה (the local profiles, as before) / היום / השבוע / כל הזמנים (top 50, plus my own row if I'm not in it). Names go through `cleanName`, a small word filter.
+  - **Head-to-head (`duels/{id}`):** the "⚔️ ראש בראש" map button.
+    - The host picks a level and operations, and the invite opens `wa.me` with `GAME_URL?duel=<id>`, which is valid for 30 minutes.
+    - The guest joins (`s:'go'`, `t0` = server time). Both phones count down to `t0 + 3.8 s`, corrected for each phone's clock offset.
+    - 10 questions with 4 choices and 15 s each. Each side adds `ah.i`/`ag.i` = `{k, t: serverTimestamp}`. A question goes to the earliest correct answer, counting only answers the server has stamped, so both phones agree. A wrong answer locks that player out of the question.
+    - Coins: 40 for a win (only the first 5 wins a day pay), 10 for a loss, 20 each for a tie.
+  - **Tests:** a live Playwright test against the real project, with two browser contexts, passed. Both sides agreed on every question, and transfer and claim worked, including a wrong secret being refused.
+  - The artifact copy probably can't reach Firebase, because it runs on Claude's sandbox origin. There the panels show "צריך חיבור לאינטרנט".
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
