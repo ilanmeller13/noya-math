@@ -164,6 +164,8 @@
   - **Not translated:** the `MALE`/`FEM` name lists used to guess gender, and `BADW`.
   - **Checks:** a Playwright scan of the setup, map, play, level, collection, leaderboard, shop, missions, Hanukkah, album, head-to-head and memory screens found no Hebrew left in English mode. Hebrew mode looks unchanged.
 
+- **v55:** in English, head-to-head is called **"Math Duel"** (⚔️ Math Duel, "Challenge a friend to a Math Duel", invite text, code hints). The Hebrew name stays ראש בראש.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
