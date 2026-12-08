@@ -146,6 +146,13 @@
     - The section headers show live counts (`accRank`/`accAn`/`accAch`). The 👥 `cFamB` card was removed from `cMem`.
   - The version label now reads 52.
 
+- **v53, layout fixes after the v52 menu look:**
+  - The frame is thinner (7 px) and the side padding is back to 14 px. `max-height` is `min(90vh, 90dvh)`.
+  - The ribbon style applies only to a title at the top of a panel (`h2:first-child` or `.xbtn+h2`), with a smaller clamp font so it stays on one line. Titles under a hero image are plain blue text.
+  - The wheel and egg panels are back to frameless (on a blurred background).
+  - The Hanukkah candles got space under the ribbon.
+  - All 21 panels were measured at 360×700: nothing spills sideways.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
