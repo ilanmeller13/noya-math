@@ -128,6 +128,12 @@
     - A question is won by a transaction on `w/i` (first correct). Wrong answers and timeouts set `x/side/i`. Timeout is 12 s, with a safety reveal at 17 s. An opponent away for more than 15 s means a technical win.
   - **Live test:** a question resolves in about 0.2 s on both phones, the table opens in 0.3–0.5 s, and code join and link-guest both worked.
 
+- **v50:** a long press on any animal in the collection or the album now opens it big in the `#rotOv` window (back from v45, now generic: `open3d(info, src, x0)`).
+  - **Prize animals:** spin as their real 3D turntable.
+  - **Other cards:** turn as a card (`#rotI`, `rotateY`).
+  - **Spinning:** the finger that opened the window keeps spinning it until lifted (`pressMove` → `rotTo`). After that, the user can drag inside the window; it auto-spins until touched.
+  - **Tap:** still does the trick. The in-place spin (`.r3v`/`.spinning`) is gone.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

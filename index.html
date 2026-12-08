@@ -207,8 +207,11 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .coll div,.acard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.coll img,.acard img{-webkit-user-drag:none;pointer-events:none}
 #dipOv{z-index:34}
 .acard .rxc{position:absolute;pointer-events:none;z-index:3}
-.r3v{display:block;position:absolute;pointer-events:none;background-repeat:no-repeat;z-index:4;filter:drop-shadow(0 6px 6px #0005)}
-.spinning{z-index:5;transform:scale(1.12);box-shadow:0 8px 22px #0004!important;transition:transform .15s}
+#rotOv{z-index:31}
+#rotOv .box{background:radial-gradient(circle at 50% 40%,#d0f4ff,#4dabf7 70%,#1971c2)}
+#rotOv h2{color:#fff;text-shadow:0 2px 0 #1864ab}#rotOv p{color:#e7f5ff;font-weight:700;margin:6px 0 12px}
+#rotV,#rotI{display:block;width:260px;height:260px;margin:0 auto;touch-action:none;cursor:grab;filter:drop-shadow(0 10px 12px #0005);-webkit-user-drag:none;user-select:none}
+#rotV{background-repeat:no-repeat}#rotI{object-fit:contain}#rotV[hidden],#rotI[hidden]{display:none}
 .trkE{position:absolute;pointer-events:none;font-size:20px;z-index:6;animation:trkE .9s ease-out forwards}@keyframes trkE{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .links button{border:0;background:#e9f6ff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:44px}
@@ -488,6 +491,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="whlOv"><div class="box"><h2>🎡 גלגל המזל</h2><div class="whlw"><canvas id="whlC" width="600" height="600"></canvas></div><p id="whlP"></p><div class="links"><button id="whlClose">סגירה</button></div></div></div>
 <div class="ov" id="lbOv"><div class="box"><h2>🏆 טבלת השיאים</h2><div class="lbT" id="lbT" role="tablist"><button data-t="day" aria-pressed="true">היום</button><button data-t="week" aria-pressed="false">השבוע</button><button data-t="all" aria-pressed="false">כל הזמנים</button></div><p id="lbP" style="font-size:14px"></p><div id="lbL"></div><div class="links"><button id="lbClose">סגירה</button></div></div></div>
 <div class="ov" id="famOv"><div class="box"><h2>👥 השחקנים בטלפון הזה</h2><p id="famP" style="font-size:14px"></p><div id="famL"></div><div class="links"><button id="famAdd">＋ שחקן חדש במכשיר</button><button id="famClose">סגירה</button></div></div></div>
+<div class="ov" id="rotOv"><div class="box"><h2 id="rotN"></h2><div id="rotV" role="img"></div><img id="rotI" alt="" hidden draggable="false"><p>גוררים עם האצבע כדי לסובב 👆</p><div class="links"><button id="rotX">סגירה</button></div></div></div>
 <div class="ov" id="h2hOv"><div class="box"><h2>⚔️ ראש בראש</h2><p style="font-size:14px">קרב חשבון מול חבר או חברה, כל אחד בטלפון שלו: 10 תרגילים לשניכם באותו זמן. מי שעונה נכון ראשון מקבל נקודה, ומי שטועה ננעל לאותו תרגיל. המנצח מקבל 40 🪙</p>
 <div class="secT">רמת הקושי</div><div class="lv" id="h2hLv" role="group" aria-label="רמת הקושי"></div><div class="secT">אילו תרגילים?</div><div class="ops" id="h2hOps" role="group" aria-label="סוגי תרגילים"></div>
 <button class="big-btn" id="h2hInv">הזמן חבר/ה לראש בראש</button><p class="h2hMsg" id="h2hMsg"></p><div class="secT">קיבלת קוד הזמנה?</div><div class="h2hJ"><input id="h2hCode" inputmode="numeric" maxlength="5" placeholder="5 ספרות" dir="ltr" autocomplete="off"><button id="h2hJoin">הצטרפות</button></div><div class="links"><button id="h2hClose">סגירה</button></div></div></div>
@@ -1979,25 +1983,31 @@ function cardTrick(t,id){const img=t.querySelector('img');if(img.dataset.trk)ret
   for(let j=0;j<3;j++){const e=document.createElement('span');e.className='trkE';e.textContent=em;e.style.left=(t.clientWidth/2-10)+'px';e.style.top=(t.clientHeight*.3)+'px';e.style.setProperty('--dx',((j-1)*34)+'px');e.style.setProperty('--dy',(-40-(j%2)*16)+'px');t.appendChild(e);setTimeout(()=>e.remove(),950)}}
 let PR=null;
 function pressStart(e,t,info){if(PR||e.button>0)return;PR={t,info,x:e.clientX,y:e.clientY,long:false,id:e.pointerId,tm:setTimeout(()=>spinStart(),380)}}
-function spinStart(){const P=PR;if(!P)return;P.long=true;const {t,info}=P,img=t.querySelector('img');try{t.setPointerCapture(P.id)}catch(e){}t.classList.add('spinning');haptic(30);
-  P.a=0;P.x0=P.x;
-  if(info.k&&ROT3D.includes(info.k)){const r=img.getBoundingClientRect(),tr=t.getBoundingClientRect(),S=Math.max(r.width,r.height)*1.15,v=document.createElement('i');v.className='r3v';
-    Object.assign(v.style,{width:S+'px',height:S+'px',left:(r.left-tr.left+r.width/2-S/2)+'px',top:(r.top-tr.top+r.height/2-S/2)+'px',backgroundImage:`url(${IMG('rot_'+info.k)})`,backgroundSize:`${S*ROTN}px ${S}px`});
-    t.appendChild(v);img.style.visibility='hidden';P.v=v;P.S=S}
-  else{img.style.transition='none'}
-  spinDraw()}
-function spinDraw(){const P=PR;if(!P||!P.long)return;if(P.v){const f=((Math.round(-P.a/15)%ROTN)+ROTN)%ROTN;P.v.style.backgroundPosition=`${-f*P.S}px 0`}else P.t.querySelector('img').style.transform=`perspective(420px) rotateY(${P.a}deg)`}
+/* long press → the animal opens big in a window and spins with the finger (real 3D turntable for the prize animals, a turning card for the rest) */
+let R3=null;
+function spinStart(){const P=PR;if(!P)return;P.long=true;const {t,info}=P,img=t.querySelector('img');haptic(30);open3d(info,img.src,P.x)}
+function open3d(info,src,x0){const k=info.k&&ROT3D.includes(info.k)?info.k:null,v=$('rotV'),im=$('rotI');$('rotN').textContent=info.name||'';
+  v.hidden=!k;im.hidden=!!k;(k?v:im).setAttribute('aria-label',(info.name||'')+' מסתובב');if(k)v.style.backgroundImage=`url(${IMG('rot_'+k)})`;else im.src=src;
+  R3={k,f:0,drag:x0!=null?[x0,0]:null,auto:x0==null,last:performance.now()};$('rotOv').classList.add('on');if(k&&!sfx('a_'+k))tone([660]);haptic(20);
+  (function spin(t){if(!R3||!$('rotOv').classList.contains('on'))return;if(R3.auto)R3.f=(R3.f+(t-R3.last)/90)%ROTN;R3.last=t;
+    if(R3.k){const W=v.clientWidth;v.style.backgroundSize=`${W*ROTN}px ${W}px`;v.style.backgroundPosition=`${-Math.floor(R3.f)*W}px 0`}
+    else im.style.transform=`perspective(700px) rotateY(${-R3.f*15}deg)`;requestAnimationFrame(spin)})(performance.now())}
+function rotTo(cx){if(!R3||!R3.drag)return;const nf=R3.drag[1]-(cx-R3.drag[0])/12,was=Math.floor(R3.f);R3.f=((nf%ROTN)+ROTN)%ROTN;if(Math.floor(R3.f)!==was&&Math.floor(R3.f)%6===0)haptic(5)}
 function pressMove(e){const P=PR;if(!P||e.pointerId!==P.id)return;if(!P.long){if(Math.hypot(e.clientX-P.x,e.clientY-P.y)>10){clearTimeout(P.tm);PR=null}return}
-  e.preventDefault();const na=(e.clientX-P.x0)*1.6;if(Math.floor(na/45)!==Math.floor(P.a/45))haptic(6);P.a=na;spinDraw()}
-function pressEnd(e){const P=PR;if(!P||(e&&e.pointerId!==P.id))return;clearTimeout(P.tm);PR=null;const {t,info}=P,img=t.querySelector('img');
-  if(!P.long){if(e&&e.type==='pointerup')info.tap();return}
-  t.classList.remove('spinning');if(P.v){P.v.remove();img.style.visibility=''}else{img.style.transition='transform .35s ease-out';img.style.transform='';setTimeout(()=>img.style.transition='',400)}}
+  e.preventDefault();rotTo(e.clientX)}   // the finger that opened the window keeps spinning the animal until it is lifted
+function pressEnd(e){const P=PR;if(!P||(e&&e.pointerId!==P.id))return;clearTimeout(P.tm);PR=null;
+  if(!P.long){if(e&&e.type==='pointerup')P.info.tap();return}
+  if(R3)R3.drag=null}
+for(const id of ['rotV','rotI']){const el=$(id);el.addEventListener('pointerdown',e=>{if(!R3)return;R3.auto=false;R3.drag=[e.clientX,R3.f];el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(R3&&R3.drag)rotTo(e.clientX)});const end=()=>{if(R3)R3.drag=null};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+$('rotX').addEventListener('click',()=>{$('rotOv').classList.remove('on');R3=null});
+$('rotOv').addEventListener('click',e=>{if(e.target.id==='rotOv'){$('rotOv').classList.remove('on');R3=null}});
 for(const ev of ['pointermove'])document.addEventListener(ev,pressMove,{passive:false});
 document.addEventListener('pointerup',pressEnd);document.addEventListener('pointercancel',pressEnd);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.coll,.albg'))e.preventDefault()});
-$('coll').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no'))return;const i=+t.dataset.i;pressStart(e,t,{k:PRIZES[i][0],tap:()=>prizeTrick(t,i)})});
+$('coll').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-i]');if(!t||t.classList.contains('no'))return;const i=+t.dataset.i;pressStart(e,t,{k:PRIZES[i][0],name:PRIZES[i][1],tap:()=>prizeTrick(t,i)})});
 $('albG').addEventListener('pointerdown',e=>{const t=e.target.closest('.acard');if(!t||t.classList.contains('miss'))return;const id=t.dataset.id||'',pi=id.startsWith('p_')?PRIZES.findIndex(p=>'p_'+p[0]===id):-1;
-  pressStart(e,t,{k:pi>=0?PRIZES[pi][0]:null,tap:()=>pi>=0?prizeTrick(t,pi):cardTrick(t,id)})});
+  pressStart(e,t,{k:pi>=0?PRIZES[pi][0]:null,name:cardName(id),tap:()=>pi>=0?prizeTrick(t,pi):cardTrick(t,id)})});
 
 /* ---------- sound, music & haptics ---------- */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // iOS: keep playing even when the ring/silent switch is on silent
