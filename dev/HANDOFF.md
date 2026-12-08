@@ -166,6 +166,8 @@
 
 - **v55:** in English, head-to-head is called **"Math Duel"** (⚔️ Math Duel, "Challenge a friend to a Math Duel", invite text, code hints). The Hebrew name stays ראש בראש.
 
+- **v56: secret code `ZOO-OPEN-SESAME-2026`** (any letter case). Paste it in collection → ⚙️ → 📲 העברת התקדמות → "קוד ממכשיר אחר" → טעינת הקוד. It toggles `st.allZ`, which makes `openZ()` show all 5 worlds on the map with no clouds. It does not change stations or progress. Enter it again to hide the worlds.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

@@ -556,7 +556,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 55 · 8.12</div>
+  <div class="sync" id="ver">גרסה 56 · 8.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -661,7 +661,7 @@ PATHS.forEach((pts,k)=>{
 // full path (monotonic upward) for walking
 const GP=[];PATHS.forEach((pts,k)=>pts.forEach(p=>{if((k===0||p[1]<=95)&&(k===NZ-1||p[1]>=5))GP.push(toW(k,p))}));
 const zoneOf=i=>Math.min(NZ-1,Math.floor((Math.max(1,i)-1)/PERZ));
-const openZ=()=>st&&st.level>LEVELS?NZ:zoneOf(Math.min(st?st.level:1,LEVELS))+1;   // worlds shown on the map; the rest are clouds
+const openZ=()=>st&&(st.level>LEVELS||st.allZ)?NZ:zoneOf(Math.min(st?st.level:1,LEVELS))+1;   // worlds shown on the map; the rest are clouds
 const CLG=.62;   // world-units (map widths) between the clouds of locked worlds
 const cloudY=j=>(tileTop(openZ()-1)-.03*AR-(j-openZ())*CLG);   // cloud of locked world j (map-width units)
 const mapTop=()=>(cloudY(NZ)-.45)*W;   // a last cloud ("?") always sits above the top world
@@ -2162,6 +2162,7 @@ $('cXfer').addEventListener('click',()=>{$('collOv').classList.remove('on');$('x
 $('xCopy').addEventListener('click',async()=>{const t=$('xCode');try{await navigator.clipboard.writeText(t.value);$('xMsg').textContent=(EN?"Code copied ✓":'הקוד הועתק ✓')}catch(e){t.focus();t.select();$('xMsg').textContent=(EN?"Select the code and copy it":'מסמנים את הקוד ומעתיקים')}});
 $('xClose').addEventListener('click',()=>$('xferOv').classList.remove('on'));
 $('xLoad').addEventListener('click',()=>{const v=$('xIn').value.trim();if(!v){$('xMsg').textContent=(EN?"Paste a code first":'קודם מדביקים קוד');return}
+  if(/^ZOO-OPEN-SESAME-2026$/i.test(v)){st.allZ=!st.allZ;save();$('xIn').value='';$('xMsg').textContent=st.allZ?(EN?"🗝️ Secret code! All the worlds are open on the map":'🗝️ קוד סודי! כל העולמות פתוחים במפה'):(EN?"🔒 The worlds are hidden again":'🔒 העולמות מוסתרים שוב');tone(st.allZ?[523,659,784,1047]:[440,330]);if(st.allZ)party('🗝️');return}   // secret code (repeat to turn off)
   if(!xArmed){xArmed=true;$('xLoad').textContent=(EN?"Sure? This will replace the progress here":'בטוח? זה יחליף את ההתקדמות כאן');return}
   if(importCode(v)){$('xferOv').classList.remove('on');boot()}else{xArmed=false;$('xLoad').textContent=(EN?"Load the code":'טעינת הקוד');$('xMsg').textContent=(EN?"The code isn't valid. Check that all of it was copied":'הקוד לא תקין. בודקים שהועתק כולו')}});
 
