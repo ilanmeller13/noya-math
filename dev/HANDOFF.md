@@ -137,6 +137,15 @@
 - **v51:** leaderboard rows show the rank title (`ttl(xl,{male})`, e.g. "אגדת הספארי") instead of "רמה N".
   - **Testing tip:** test the tables offline. Abort the `gstatic`/`firebase` routes in Playwright and seed `zmLbCache`, or a test player ends up in the real table.
 
+- **v52: menu redesign**, after a reference image of a casual mobile game "Settings" panel that Ilan sent.
+  - **All menu panels (`.ov .box`):** a thick blue frame on a light inside, a ribbon title (`.box>h2` with diamond ends), and a round red ✕ (`.xbtn`). Inside panels, `.big-btn` is glossy green and `.links button`/`.ghost` are glossy blue (CSS block "menus v52" at the end of the style).
+  - **Collection menu (opened from the name badge), grouped:**
+    - At the top: summary, then round green toggles for music, sounds, vibration and narrator (a red ✖ when off), then orange quick buttons for shop and album, then share.
+    - Then an accordion `#cAcc`, one section open at a time: ⭐ הדרגה שלי (`#cRank`), 🦁 החיות שלי (`#coll`), 🎁 משחקי פרס ומלכים (`#cMem`), 🏅 הישגים (`#cAch`), and ⚙️ שחקן והגדרות.
+    - The settings section holds edit, level, players on this phone (`cFam`), transfer, and new game (red).
+    - The section headers show live counts (`accRank`/`accAn`/`accAch`). The 👥 `cFamB` card was removed from `cMem`.
+  - The version label now reads 52.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

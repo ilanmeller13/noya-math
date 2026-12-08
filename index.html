@@ -37,6 +37,39 @@ h1,h2{line-height:1.1;margin:0;text-wrap:balance}
 .screen{display:none}.screen.on{display:block}
 :root.boy{--pink:#3d7bff;--pinkD:#1f4fc0;--pinkL:#e3edff;--pinkXL:#f0f5ff;--pinkB:#b8cff5;--pinkG1:#6fa0ff;--pinkG2:#2459d6;--glow:#3d7bff66}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== menus v52: chunky blue game panels with a ribbon title ===== */
+.ov .box{background:#eaf3ff;border:9px solid #3f74d4;outline:3px solid #22489a;outline-offset:-1px;box-shadow:inset 0 0 0 3px #22489a,inset 0 5px 0 3px #c9defb,0 9px 0 #1c3c80,0 24px 50px #0009;border-radius:30px;padding:12px 12px 18px}
+.ov .box>h2{position:relative;margin:2px 26px 12px;padding:7px 30px 9px;border-radius:16px;background:linear-gradient(#69a2f2,#3f74d4 55%,#3566c4);border:3px solid #22489a;box-shadow:inset 0 3px 0 #9cc4fa,0 5px 0 #1c3c80;
+  color:#fff;font:700 25px/1.15 Fredoka,"Varela Round",sans-serif;text-shadow:0 2px 0 #1a3570,2px 0 0 #1a3570,-2px 0 0 #1a3570,0 -2px 0 #1a3570}
+.ov .box>h2::before,.ov .box>h2::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;background:linear-gradient(135deg,#e3f0ff,#8fb8f0);border:2px solid #22489a;transform:rotate(45deg);border-radius:3px}
+.ov .box>h2::before{right:10px}.ov .box>h2::after{left:10px}
+.ov .xbtn{width:44px;height:44px;margin:-6px 0 0 -4px;background:radial-gradient(circle at 50% 35%,#ff6b6b,#e03131 60%,#c92a2a);border:3px solid #fff;color:#fff;font:900 22px/38px sans-serif;box-shadow:0 0 0 3px #a51d1d,0 4px 0 2px #861818;text-shadow:0 2px 0 #861818}
+.ov .big-btn{background:linear-gradient(#86e04a,#4cb81a 55%,#3fa513);border:3px solid #2a7a0c;box-shadow:inset 0 4px 0 #b4f27a,0 5px 0 #23660a;border-radius:20px;text-shadow:0 2px 0 #23660a,2px 0 0 #23660a,-2px 0 0 #23660a,0 -1px 0 #23660a;font-family:Fredoka,"Varela Round",sans-serif}
+.ov .big-btn:active{transform:translateY(3px);box-shadow:inset 0 4px 0 #b4f27a,0 2px 0 #23660a}
+.ov .links button,.ov .ghost{background:linear-gradient(#6aa6ff,#3f74d4);border:3px solid #22489a;color:#fff;font:700 15px "Varela Round",sans-serif;box-shadow:inset 0 3px 0 #9cc4fa,0 4px 0 #1c3c80;text-shadow:0 1px 0 #1a3570,1px 0 0 #1a3570,-1px 0 0 #1a3570;border-radius:16px}
+.ov .links button:active,.ov .ghost:active{transform:translateY(2px);box-shadow:inset 0 3px 0 #9cc4fa,0 2px 0 #1c3c80}
+/* collection menu */
+#collOv #cSum{font-weight:700;color:#22489a;margin-bottom:8px}
+#collOv .sset{background:#d6e6fc;border:3px solid #b3cdf3;border-radius:22px;padding:10px 6px;gap:4px}
+#collOv .sset button{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;box-shadow:none;text-decoration:none;color:#22489a;font:700 13px "Varela Round",sans-serif;min-height:0;padding:0}
+#collOv .sset button i{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-style:normal;font-size:26px;background:radial-gradient(circle at 50% 35%,#86e04a,#3fa513 70%);border:3px solid #fff;box-shadow:0 0 0 3px #2a7a0c,0 4px 0 2px #23660a}
+#collOv .sset button[aria-pressed=false] i{filter:grayscale(.85) brightness(.95)}
+#collOv .sset button[aria-pressed=false] i::after{content:"✖";position:absolute;bottom:-2px;right:-4px;font-size:15px;color:#fff;background:#e03131;border-radius:50%;width:22px;height:22px;line-height:22px;border:2px solid #fff}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}
+.qa button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:18px;border:3px solid #b35c00;background:linear-gradient(#ffd43b,#fab005 55%,#f59f00);color:#fff;font:700 18px Fredoka,"Varela Round",sans-serif;text-shadow:0 2px 0 #b35c00,1px 0 0 #b35c00,-1px 0 0 #b35c00;box-shadow:inset 0 3px 0 #ffec99,0 4px 0 #a14f00;cursor:pointer}
+.qa button i{font-style:normal;font-size:22px;text-shadow:none}.qa button:active{transform:translateY(2px)}
+#collOv .cshare{border:3px solid #128c4a;box-shadow:inset 0 3px 0 #7ff0a8,0 4px 0 #0e7a3e;border-radius:18px;text-shadow:0 1px 0 #0e7a3e}
+.acc{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.accH{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:6px 12px;border-radius:20px;border:3px solid #22489a;background:linear-gradient(#6aa6ff,#3f74d4);box-shadow:inset 0 3px 0 #9cc4fa,0 5px 0 #1c3c80;color:#fff;cursor:pointer;text-align:start}
+.accH i{font-style:normal;font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:#ffffff33;border-radius:14px;flex:none}
+.accH span{flex:1;min-width:0}.accH b{display:block;font:700 19px Fredoka,"Varela Round",sans-serif;text-shadow:0 2px 0 #1a3570,1px 0 0 #1a3570,-1px 0 0 #1a3570}.accH small{display:block;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accH u{text-decoration:none;font-size:20px;transition:transform .2s}.accH[aria-expanded=true]{background:linear-gradient(#86e04a,#3fa513);border-color:#2a7a0c;box-shadow:inset 0 3px 0 #b4f27a,0 5px 0 #23660a}.accH[aria-expanded=true] b{text-shadow:0 2px 0 #23660a,1px 0 0 #23660a,-1px 0 0 #23660a}.accH[aria-expanded=true] u{transform:rotate(180deg)}
+.accH:active{transform:translateY(2px)}
+.accB{background:#fff;border:3px solid #b3cdf3;border-radius:20px;padding:10px 8px;margin:-2px 4px 2px;animation:accIn .22s ease-out}@keyframes accIn{from{opacity:0;transform:translateY(-6px)}}
+#cAch .secT{display:none}
+.setL{display:flex;flex-direction:column;gap:8px}.setL button{min-height:50px;border-radius:16px;border:3px solid #22489a;background:linear-gradient(#6aa6ff,#3f74d4);color:#fff;font:700 17px "Varela Round",sans-serif;text-shadow:0 1px 0 #1a3570;box-shadow:inset 0 3px 0 #9cc4fa,0 4px 0 #1c3c80;cursor:pointer}
+.setL button.danger{border-color:#a51d1d;background:linear-gradient(#ff8787,#e03131);box-shadow:inset 0 3px 0 #ffc9c9,0 4px 0 #861818;text-shadow:0 1px 0 #861818}
 </style>
 </head>
 <body>
@@ -500,16 +533,21 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 <div class="ov" id="collOv"><div class="box">
   <h2>האוסף של <span id="cName"></span></h2>
   <p id="cSum"></p>
-  <div id="cRank"></div>
-  <div class="sset"><button id="sMus">🎵 מוזיקה</button><button id="sSnd">🔊 צלילים</button><button id="sVib">📳 רטט</button><button id="sNar">🗣️ קריין</button></div>
+  <div class="sset"><button id="sMus"><i>🎵</i><span>מוזיקה</span></button><button id="sSnd"><i>🔊</i><span>צלילים</span></button><button id="sVib"><i>📳</i><span>רטט</span></button><button id="sNar"><i>🗣️</i><span>קריין</span></button></div>
+  <div class="qa"><button id="cShop"><i>🛍️</i>חנות</button><button id="cAlb"><i>📒</i>אלבום</button></div>
   <button class="cshare" id="cShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> שתף עם חבר</button>
-  <div id="cMem"></div>
-  <div class="coll" id="coll"></div>
-  <div id="cAch"></div>
-  <div class="links"><button id="cClose">סגירה</button><button id="cEdit">שינוי שם ודמות</button><button id="cShop">🛍️ חנות</button><button id="cAlb">📒 אלבום</button><button id="cFam">🏆 משפחה</button><button id="cLvl">רמה ותרגילים</button><button id="cXfer">העברת התקדמות</button><button id="cReset">משחק חדש</button></div>
+  <div class="acc" id="cAcc">
+    <section><button class="accH" aria-expanded="false"><i>⭐</i><span><b>הדרגה שלי</b><small id="accRank"></small></span><u>▾</u></button><div class="accB" hidden><div id="cRank"></div></div></section>
+    <section><button class="accH" aria-expanded="false"><i>🦁</i><span><b>החיות שלי</b><small id="accAn"></small></span><u>▾</u></button><div class="accB" hidden><div class="coll" id="coll"></div></div></section>
+    <section><button class="accH" aria-expanded="false"><i>🎁</i><span><b>משחקי פרס ומלכים</b><small>משחקים שזכית בהם בדרך</small></span><u>▾</u></button><div class="accB" hidden><div id="cMem"></div></div></section>
+    <section><button class="accH" aria-expanded="false"><i>🏅</i><span><b>הישגים</b><small id="accAch"></small></span><u>▾</u></button><div class="accB" hidden><div id="cAch"></div></div></section>
+    <section><button class="accH" aria-expanded="false"><i>⚙️</i><span><b>שחקן והגדרות</b><small>שם, דמות, רמה, שחקנים בטלפון</small></span><u>▾</u></button><div class="accB" hidden><div class="setL">
+      <button id="cEdit">✏️ שינוי שם ודמות</button><button id="cLvl">🎯 רמה ותרגילים</button><button id="cFam">👥 השחקנים בטלפון הזה</button><button id="cXfer">📲 העברת התקדמות</button><button id="cReset" class="danger">🆕 משחק חדש</button></div></div></section>
+  </div>
+  <div class="links"><button id="cClose">סגירה</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 35 · 7.12</div>
+  <div class="sync" id="ver">גרסה 52 · 8.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -1269,14 +1307,19 @@ $('back').addEventListener('click',()=>{if(!busy)openMap()});
 function openColl(){
   $('cName').textContent=st.name;$('cSum').innerHTML=coinify(`🪙 ${st.coins||0} מטבעות · ${st.ok} חיות קטנות · ${st.big} חיות גדולות`+(st.diff?` · רמה: ${LV[st.diff-1].n}`:''));
   $('coll').innerHTML=PRIZES.map((p,i)=>{const [s,b]=st.coll[i];return `<div class="${s||b?'':'no'}" data-i="${i}"><img src="${PIMG(i)}" alt=""><b>${p[1]}</b>קטנות: ${s} · גדולות: ${b}</div>`}).join('');
-  $('cMem').innerHTML=`<button class="memb" id="cFamB"><span class="mini" style="display:grid;place-items:center;font-size:30px">👥</span><span>השחקנים בטלפון הזה<small>החלפת שחקן או הוספת שחקן חדש</small></span></button>`+(st.level>LEVELS?`<button class="memb" id="cDipB"><span class="mini" style="display:grid;place-items:center;font-size:30px">🏆</span><span>תעודת האלוף שלי<small>${g('סיימת','סיימת')} את כל ${LEVELS} התחנות · אפשר לשתף ולשמור</small></span></button>`:'')+(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
+  $('cMem').innerHTML=(st.level>LEVELS?`<button class="memb" id="cDipB"><span class="mini" style="display:grid;place-items:center;font-size:30px">🏆</span><span>תעודת האלוף שלי<small>${g('סיימת','סיימת')} את כל ${LEVELS} התחנות · אפשר לשתף ולשמור</small></span></button>`:'')+(st.mem?`<button class="memb" id="cMemB"><span class="mini"><i></i><i></i><i></i><i></i></span><span>משחק הזיכרון<small>הפרס שלך מתחנה 2 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">פרס מיוחד מחכה בסוף תחנה 2: משחק זיכרון!</div>`)
     +(st.runner?`<button class="memb" id="cRunB"><span class="mini run"></span><span>מרדף אחרי הארנב<small>הפרס שלך מתחנה 4 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.chase?'הארנב מחכה ביער הבוצי! תופסים אותו מהמפה':'פרס מחכה בסוף תחנה 4: מרדף אחרי הארנב!'}</div>`)
     +(st.escape?`<button class="memb" id="cEscB"><span class="mini run" style="background-image:url(img/bear1.webp);background-color:#f3dfb4"></span><span>בריחה מהדובים<small>הפרס שלך מתחנה 10 · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.bearsP?'הדובים מחכים בשביל! בורחים מהם מהמפה':'פרס מחכה בסוף תחנה 10: בריחה מהדובים!'}</div>`)
     +(st.seek?`<button class="memb" id="cSeekB"><span class="mini seek"></span><span>איפה השומר?<small>הפרס שלך מהשער לסוואנה · משחקים כמה שרוצים</small></span></button>`:`<div class="meml">${st.gateP?'השער לסוואנה נעול! מחפשים את השומר מהמפה':'פרס מחכה בסוף תחנה 15: איפה השומר?'}</div>`)+pzCollHtml();
-  $('cRank').innerHTML=rankHtml();sndUi();$('cMem').innerHTML+=bossHtml();$('cAch').innerHTML=achHtml();$('collOv').classList.add('on');
+  $('cRank').innerHTML=rankHtml();sndUi();$('cMem').innerHTML+=bossHtml();$('cAch').innerHTML=achHtml();
+  const xl=xpLv(st.xp||0),A=st.ach||{};$('accRank').textContent=`${ttl(xl)} · רמה ${xl}`;$('accAn').textContent=`${st.coll.filter(c=>c[0]||c[1]).length} מתוך ${PRIZES.length} חיות`;$('accAch').textContent=`${ACH.filter(x=>A[x[0]]).length} מתוך ${ACH.length}`;
+  $('collOv').classList.add('on');
 }
 $('badge').addEventListener('click',openColl);
-$('cMem').addEventListener('click',e=>{if(e.target.closest('#cFamB')){$('collOv').classList.remove('on');openFam();return}if(e.target.closest('#cDipB')){showDiploma();return}const z=e.target.closest('[data-pz]');if(z){$('collOv').classList.remove('on');openMemLevel('pz:'+z.dataset.pz);return}const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
+$('cAcc').addEventListener('click',e=>{const h=e.target.closest('.accH');if(!h)return;const open=h.getAttribute('aria-expanded')!=='true';
+  for(const x of $('cAcc').querySelectorAll('.accH')){const on=x===h&&open;x.setAttribute('aria-expanded',on);x.nextElementSibling.hidden=!on}
+  tone([open?587:440]);if(open)setTimeout(()=>h.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),30)});
+$('cMem').addEventListener('click',e=>{if(e.target.closest('#cDipB')){showDiploma();return}const z=e.target.closest('[data-pz]');if(z){$('collOv').classList.remove('on');openMemLevel('pz:'+z.dataset.pz);return}const m=e.target.closest('#cMemB'),r=e.target.closest('#cRunB'),b=e.target.closest('#cEscB'),k=e.target.closest('#cSeekB');if(!m&&!r&&!b&&!k)return;$('collOv').classList.remove('on');openMemLevel(k?'seek':b?'bear':r?'run':'mem')});
 $('cShop').addEventListener('click',()=>{$('collOv').classList.remove('on');openShop()});
 $('cAlb').addEventListener('click',()=>{$('collOv').classList.remove('on');openAlb()});
 $('cFam').addEventListener('click',()=>{$('collOv').classList.remove('on');openFam()});
