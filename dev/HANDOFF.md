@@ -153,6 +153,17 @@
   - The Hanukkah candles got space under the ribbon.
   - All 21 panels were measured at 360×700: nothing spills sideways.
 
+- **v54: English.** Collection → ⚙️ שחקן והגדרות → 🌐 עברית / English. The choice is in `localStorage.zmLang`, and switching reloads the page.
+  - **`EN`** is a constant at the top of the script.
+  - **Code texts:** every Hebrew string or template piece in the code is now written as `(EN?"English":'עברית')`, and template pieces as `${EN?"…":"…"}`. This was done mechanically with acorn; the tools are in the work dir, not the repo. **Any new UI text must be added the same way, in both languages.**
+  - **Static page texts:** swapped at start-up from the `HE2EN` dictionary (text nodes plus `aria-label`, `placeholder`, `alt`, `title`).
+    - Its Hebrew keys must stay identical to the HTML text, so if you change Hebrew text in the HTML, update `HE2EN` too.
+    - `"גרסה …"` becomes "Version …" automatically.
+  - **Layout:** in English the page is `dir=ltr` and the ✕ sits at the right.
+  - **Narrator:** off and hidden in English, because the voice clips are Hebrew. English clips would need ElevenLabs credits, so ask Ilan first.
+  - **Not translated:** the `MALE`/`FEM` name lists used to guess gender, and `BADW`.
+  - **Checks:** a Playwright scan of the setup, map, play, level, collection, leaderboard, shop, missions, Hanukkah, album, head-to-head and memory screens found no Hebrew left in English mode. Hebrew mode looks unchanged.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)
