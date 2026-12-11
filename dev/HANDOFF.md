@@ -172,6 +172,15 @@
   - It is display-only: `||st.allZ` in `openColl`, the `PZ` list and `bossHtml`, so no progress data changes and station gates still happen normally.
   - Entering the code again turns it all back off.
 
+- **v58: "עוד סיבוב" / "Another round"** at the end of a head-to-head round.
+  - **How it starts:** each player taps it, which writes `duels/<id>/x/<side>/ag = true`. That reuses the existing `x` rule, so no rules change was needed.
+  - **The next round:** when both flags are set, both phones open `duels/<base>_<n+1>`. The host creates it with the same `h`, `lv`, `ops` and code and fresh questions; the guest auto-joins (`D.auto`, no invite screen).
+  - **Series score:** kept in `D.ser` ({me, op, n}) and shown as "סיבוב N · בסדרה a : b".
+  - **Status lines:** "X רוצה עוד סיבוב! 🔥", "מחכים ש-X ילחץ…", and "X יצא/ה מהמשחק" (the button is disabled when the other player's `on` is false).
+  - **Presence:** stays on after a round ends and is cleared only when the duel screen is closed.
+  - **Coins:** paid per round, as before.
+  - **Testing:** in the test copy, `lbSync` is stubbed so test players don't enter the real leaderboard.
+
 ## Open ideas (not approved; ask first)
 - The narrator only reads the main station exercises, not the mini-games. (Ilan: on hold.)
 - 3D for the land animals too (another ~30 credits each). (Ilan: on hold.)

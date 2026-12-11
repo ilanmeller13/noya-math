@@ -507,6 +507,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
 .duQ{font:700 clamp(40px,12vw,56px) Fredoka,sans-serif;text-align:center;margin:10px 0}
 .duO{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duO button{font:700 30px Fredoka,sans-serif;padding:16px 4px;border-radius:18px;border:3px solid var(--pinkB);background:#fff;color:var(--ink);cursor:pointer}
 .duO button.ok{background:#d3f9d8;border-color:#2f9e44}.duO button.no{background:#ffe3e3;border-color:#e03131}.duO button:disabled{cursor:default}
+.duSer{font:700 15px 'Varela Round',sans-serif;color:#22489a;margin-top:2px}.duAgS{min-height:20px;margin:6px 0 0;font-size:14px;font-weight:700;color:#e8590c;text-align:center}
 .duF{min-height:26px;text-align:center;font-size:16px}.duBig{font-size:72px}.duRes{font:700 48px Fredoka,sans-serif;direction:ltr}
 .fam .fp{font:700 22px Fredoka,sans-serif;text-align:center}.fam .fp small{display:block;font:12px "Varela Round",sans-serif;opacity:.7}
 .rank{background:linear-gradient(135deg,#f3f0ff,#fff0f6);border-radius:20px;padding:12px;margin:6px 0 10px;text-align:start}
@@ -556,7 +557,7 @@ label.nm{display:block;font-size:18px;margin-bottom:6px}
   <div class="links"><button id="cClose">סגירה</button></div>
   <div class="sync" id="sync">שומר התקדמות…</div>
     <div class="credit">© 2026 אילן מלר. כל הזכויות שמורות.<span class="madeby">נוצרה ע״י <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#14213D"/><polygon points="26.0,94.0 40.0,94.0 38.0,26.0 30.0,26.0" fill="#FFB020"/><polygon points="80.0,26.0 94.0,26.0 90.0,94.0 82.0,94.0" fill="#FFB020"/><polygon points="40.0,26.0 54.0,26.0 61.3,45.0 47.3,45.0" fill="#FFB020"/><polygon points="49.4,50.5 63.4,50.5 70.6,69.5 56.6,69.5" fill="#FFB020"/><polygon points="58.7,75.0 72.7,75.0 80.0,94.0 66.0,94.0" fill="#FFB020"/></svg> <b>נמרי</b></span></div>
-  <div class="sync" id="ver">גרסה 57 · 8.12</div>
+  <div class="sync" id="ver">גרסה 58 · 11.12</div>
 </div></div>
 
 <div class="ov" id="xferOv"><div class="box xf">
@@ -2279,21 +2280,25 @@ function duelArrive(id){$('duelOv').classList.add('on');duelMsg((EN?"Loading the
     if(d.g&&d.g.uid===uid){duelOpen(id,'g');return}
     if(d.s!=='wait'||svNow()-d.t>30*60e3){duelMsg(d.s==='x'?(EN?"The invite was canceled 🙏":'ההזמנה בוטלה 🙏'):(EN?"This invite has expired. Ask your friend to send a new one 🙏":'ההזמנה הזו כבר לא בתוקף. אפשר לבקש מהחבר או מהחברה לשלוח חדשה 🙏'));return}
     duelOpen(id,'g')}).catch(e=>{console.warn(e);duelMsg((EN?"You need an internet connection to play Math Duel 📶":'צריך חיבור לאינטרנט כדי לשחק ראש בראש 📶'))})}
-function duelOpen(id,me){if(DU)duelStop(true);const {R,ref}=FB;
-  const D=DU={id,me,op:me==='h'?'g':'h',d:null,qi:-1,start:0,shown:0,rev:-1,done:false,res:[],ans:{},view:'',offSince:0};
+function duelOpen(id,me,ser,auto){if(DU)duelStop(true);const {R,ref}=FB;
+  const D=DU={id,me,op:me==='h'?'g':'h',d:null,qi:-1,start:0,shown:0,rev:-1,done:false,res:[],ans:{},view:'',offSince:0,ser:ser||{me:0,op:0,n:1},auto:!!auto};
   D.un=R.onValue(ref('duels/'+id),s=>{if(DU!==D)return;D.d=s.val();duelTick()},e=>{console.warn(e);duelMsg((EN?"No connection. Checking the internet 📶":'אין חיבור. בודקים את האינטרנט 📶'))});
   D.tmr=setInterval(duelTick,100);$('duelOv').classList.add('on');duelPres(true)}
 function duelPres(on){const D=DU;if(!D||!FB)return;const {R,ref}=FB,r=ref(`duels/${D.id}/on/${D.me}`);
   if(D.me==='g'&&!(D.d&&D.d.g&&D.d.g.uid===FB.uid))return;   // the guest is "present" only after joining
   R.set(r,on).catch(()=>{});if(on&&!D.disc){D.disc=1;R.onDisconnect(r).set(false).catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>{if(DU&&!DU.done)duelPres(document.visibilityState==='visible')});
-function duelStop(keep){const D=DU;if(!D)return;try{D.un&&D.un()}catch(e){}clearInterval(D.tmr);if(FB&&!D.done)duelPres(false);DU=null;if(!keep)$('duelOv').classList.remove('on')}
+function duelStop(keep){const D=DU;if(!D)return;try{D.un&&D.un()}catch(e){}clearInterval(D.tmr);if(FB)duelPres(false);DU=null;if(!keep)$('duelOv').classList.remove('on')}
 function duelMsg(h,btns){$('duelB').innerHTML=`<div class="duMsg">${h}</div>${btns!=null?btns:(EN?"<button class=\"ghost\" id=\"duX\">Close</button>":'<button class="ghost" id="duX">סגירה</button>')}`}
 const duWho=p=>({n:cleanName(p&&p.n,p&&p.m),a:(p&&p.a)|0,m:!!(p&&p.m)});
 /* who won question i: the first correct answer wins it (a transaction on w/i); both wrong = nobody */
 function duelRes(i){const d=DU.d,w=d.w&&d.w[i];if(w)return w;const x=d.x||{},a=x.h&&x.h[i],b=x.g&&x.g[i];if(a&&b)return '-';return null}
 function duelScore(k){let n=0;for(let i=0;i<=DU.rev;i++)if(DU.res[i]===k)n++;return n}
 function duelTick(){const D=DU;if(!D)return;const d=D.d;if(!d){if(D.view!=='load'){D.view='load';duelMsg((EN?"Loading… ⚔️":'טוען… ⚔️'),'')}return}const {R,ref}=FB;
+  if(D.done){duelAgainTick();return}
+  if(D.auto&&d.s==='wait'){   // "another round": the same two players go straight into the new round, no code needed
+    if(D.me==='g'&&!D.aj){D.aj=1;R.update(ref('duels/'+D.id),{g:{...me0(),uid:FB.uid},s:'go'}).then(()=>duelPres(true)).catch(e=>{console.warn(e);D.aj=0})}
+    if(D.view!=='nr'){D.view='nr';duelMsg(`<div class="duSpin">🔄</div>${EN?"Starting round ":"מתחיל סיבוב "}${D.ser.n}…`,'')}return}
   if(d.s==='x'){if(D.view!=='x'){duelMsg(D.me==='h'?(EN?"You canceled the invite":'ביטלת את ההזמנה'):`${esc(duWho(d.h).n)} ${d.h.m?(EN?"canceled":'ביטל'):(EN?"canceled":'ביטלה')}${EN?" the invite":" את ההזמנה"}`);D.view='x'}return}
   if(d.s==='wait'){
     if(D.me==='h'){if(D.view!=='wait'){D.view='wait';$('duelB').innerHTML=`${EN?"<div class=\"duMsg\"><div class=\"duSpin\">⚔️</div>Waiting for your friend…<div class=\"duCode\" dir=\"ltr\">":"<div class=\"duMsg\"><div class=\"duSpin\">⚔️</div>מחכים לחבר או לחברה…<div class=\"duCode\" dir=\"ltr\">"}${d.code}${EN?"</div><small>This is the invite code. Send the link on WhatsApp, or say the code and your friend types it in ⚔️ Math Duel. The invite is valid for 30 minutes</small></div>\n      <a class=\"big-btn duWa\" id=\"duWa\" href=\"https://wa.me/?text=":"</div><small>זה קוד ההזמנה. שולחים את הקישור בוואטסאפ, או אומרים את הקוד והחבר מקליד אותו ב־⚔️ ראש בראש. ההזמנה בתוקף 30 דקות</small></div>\n      <a class=\"big-btn duWa\" id=\"duWa\" href=\"https://wa.me/?text="}${encodeURIComponent(waText({id:D.id,code:d.code}))}${EN?"\" target=\"_blank\" rel=\"noopener\">Send on WhatsApp 💬</a><button class=\"ghost\" id=\"duCp\">Copy the link</button><button class=\"ghost\" id=\"duCancel\">Cancel the invite</button>":"\" target=\"_blank\" rel=\"noopener\">שליחה בוואטסאפ 💬</a><button class=\"ghost\" id=\"duCp\">העתקת הקישור</button><button class=\"ghost\" id=\"duCancel\">ביטול ההזמנה</button>"}`}}
@@ -2334,7 +2339,7 @@ $('duelB').addEventListener('click',e=>{const D=DU,b=e.target.closest('button');
       try{localStorage.setItem('zmGuest',JSON.stringify({n:n.slice(0,14),a}))}catch(e){}}
     const {R,ref,uid}=FB;b.disabled=true;b.textContent=(EN?"Joining…":'מצטרפים…');
     R.update(ref('duels/'+D.id),{g:{...me0(),uid},s:'go'}).then(()=>duelPres(true)).catch(e=>{console.warn(e);duelMsg((EN?"This invite has expired. Ask your friend to send a new one 🙏":'ההזמנה כבר לא בתוקף. אפשר לבקש מהחבר לשלוח חדשה 🙏'))});return}
-  if(b.id==='duAgain'){const d=D.d;duelStop();if(!st.name){toast((EN?"To invite friends you need your own player 🙂":'כדי להזמין חברים צריך שחקן משלך 🙂'));return}h2hLvPick=d.lv|0||2;h2hOpPick=[...(d.ops||'+')].filter(o=>ALLOPS.includes(o));h2hDraw();$('h2hMsg').textContent='';$('h2hOv').classList.add('on');return}
+  if(b.id==='duAgain'){if(!D||!D.done)return;b.disabled=true;FB.R.set(FB.ref(`duels/${D.id}/x/${D.me}/ag`),true).then(()=>duelAgainTick()).catch(e=>{console.warn(e);b.disabled=false});return}
   if(b.dataset.v!=null&&D&&D.view==='q'+D.qi&&!D.ans[D.qi]&&D.rev<D.qi){const q=D.d.q[D.qi],ok=+b.dataset.v===q.r;D.ans[D.qi]=1;b.classList.add(ok?'ok':'no');
     for(const x of $('duelB').querySelectorAll('.duO button'))x.disabled=true;
     if(ok){tone([660,880]);$('duF').textContent='⚡'}else{tone([220]);haptic(40);$('duF').textContent=(EN?"Oops! You're locked out of this one 🔒":'אופס! ננעלת לתרגיל הזה 🔒')}duelAns(D.qi,ok)}});
@@ -2346,12 +2351,22 @@ function duelReveal(i,r){const D=DU;if(D.rev>=i)return;D.rev=i;D.res[i]=r;const 
   if(r===D.me){tone([523,659,784]);haptic(25)}
   setTimeout(()=>{if(DU!==D||D.done)return;if(i+1>=H2HQ)duelEnd();else{D.qi=i+1;duelShow()}},1300)}
 function duelEnd(forfeit){const D=DU;if(D.done)return;D.done=true;clearInterval(D.tmr);let a=duelScore(D.me),b=duelScore(D.op);const op=duWho(D.d[D.op]),win=forfeit||a>b,tie=!forfeit&&a===b;
+  if(win)D.ser.me++;else if(!tie)D.ser.op++;
   let c=0;if(st.name){const t=todayKey(),H=st.h2h&&st.h2h.d===t?st.h2h:(st.h2h={d:t,w:0});if(win){c=H.w<H2HCAP?H2HWIN:0;H.w++}else c=tie?H2HTIE:H2HLOSE;st.coins=(st.coins||0)+c;st.h2hN=(st.h2hN||0)+1;if(win)st.h2hW=(st.h2hW||0)+1;save();badge()}
   if(D.me==='h'&&D.d.s==='go')FB.R.set(FB.ref(`duels/${D.id}/s`),'end').catch(()=>{});
   $('duelB').innerHTML=`<div class="duMsg"><div class="duBig">${win?'🏆':tie?'🤝':'💪'}</div><b>${forfeit?`${esc(op.n)} ${op.m?(EN?"left":'יצא'):(EN?"left":'יצאה')}${EN?" the game, so ":" מהמשחק, אז "}${g((EN?"You won":'ניצחת'),(EN?"You won":'ניצחת'))}!`:win?g((EN?"You won!":'ניצחת!'),(EN?"You won!":'ניצחת!')):tie?(EN?"It's a tie!":'תיקו!'):`${esc(op.n)} ${op.m?(EN?"won":'ניצח'):(EN?"won":'ניצחה')}${EN?" this time":" הפעם"}`}</b>
-    <div class="duRes">${a} : ${b}</div><small>${!st.name?(EN?"To collect coins you need your own player in ZooMath 🙂":'כדי לצבור מטבעות צריך שחקן משלך ב-ZooMath 🙂'):c?`+${c} 🪙`:`${EN?"You reached ":"הגעת היום ל-"}${H2HCAP}${EN?" coin wins today. You can win again tomorrow!":" ניצחונות עם מטבעות. מחר אפשר לזכות שוב!"}`}</small></div>
-    ${st.name?(EN?"<button class=\"big-btn\" id=\"duAgain\">Rematch ⚔️</button>":'<button class="big-btn" id="duAgain">משחק חוזר ⚔️</button>'):''}${EN?"<button class=\"ghost\" id=\"duX\">Close</button>":"<button class=\"ghost\" id=\"duX\">סגירה</button>"}`;
-  duelPres(false);if(win)party((EN?"Victory! ⚔️":'ניצחון! ⚔️'));else if(c)coinPop(`+${c} 🪙`)}
+    <div class="duRes">${a} : ${b}</div>${D.ser.n>1||D.ser.me+D.ser.op>0?`<div class="duSer">${EN?"Round ":"סיבוב "}${D.ser.n} · ${EN?"Series ":"בסדרה "}<span dir="ltr">${D.ser.me} : ${D.ser.op}</span></div>`:''}<small>${!st.name?(EN?"To collect coins you need your own player in ZooMath 🙂":'כדי לצבור מטבעות צריך שחקן משלך ב-ZooMath 🙂'):c?`+${c} 🪙`:`${EN?"You reached ":"הגעת היום ל-"}${H2HCAP}${EN?" coin wins today. You can win again tomorrow!":" ניצחונות עם מטבעות. מחר אפשר לזכות שוב!"}`}</small></div>
+    ${forfeit?'':(EN?"<button class=\"big-btn\" id=\"duAgain\">Another round 🔄</button><p class=\"duAgS\" id=\"duAgainS\"></p>":'<button class="big-btn" id="duAgain">עוד סיבוב 🔄</button><p class="duAgS" id="duAgainS"></p>')}${EN?"<button class=\"ghost\" id=\"duX\">Close</button>":"<button class=\"ghost\" id=\"duX\">סגירה</button>"}`;
+  if(win)party((EN?"Victory! ⚔️":'ניצחון! ⚔️'));else if(c)coinPop(`+${c} 🪙`);duelAgainTick()}
+/* "another round": both players tap it; the host then makes a new round with the same level, exercises and code, and both phones move into it */
+function duelAgainTick(){const D=DU;if(!D||!D.done||!FB)return;const d=D.d||{},{R,ref}=FB,x=d.x||{},ag={h:!!(x.h&&x.h.ag),g:!!(x.g&&x.g.ag)},on=d.on||{},op=duWho(d[D.op]);
+  if(ag.h&&ag.g&&!D.nx){D.nx=1;const nid=D.id.replace(/_\d+$/,'')+'_'+(D.ser.n+1),ops=[...(d.ops||'+')].filter(o=>ALLOPS.includes(o));   // the next round's id follows from this one's, so both phones know it
+    if(D.me==='h')R.set(ref('duels/'+nid),{h:d.h,lv:d.lv,ops:d.ops||'+',q:h2hQs(d.lv|0||2,ops.length?ops:['+']),code:d.code||'',s:'wait',t:R.serverTimestamp()}).catch(e=>console.warn(e));
+    duelOpen(nid,D.me,{...D.ser,n:D.ser.n+1},true);return}
+  const el=$('duAgainS'),b=$('duAgain');if(!el||!b)return;
+  if(on[D.op]===false){el.textContent=`${op.n} ${op.m?(EN?"left the game":'יצא מהמשחק'):(EN?"left the game":'יצאה מהמשחק')}`;b.disabled=true;return}
+  if(ag[D.me]){b.disabled=true;b.textContent=(EN?"Waiting… ⏳":'מחכים… ⏳');el.textContent=ag[D.op]?(EN?"Starting!":'מתחילים!'):`${EN?"Waiting for ":"מחכים ש"}${op.n}${EN?" to tap Another round":(op.m?" ילחץ על עוד סיבוב":" תלחץ על עוד סיבוב")}`}
+  else if(ag[D.op])el.textContent=`${op.n} ${op.m?(EN?"wants another round! 🔥":'רוצה עוד סיבוב! 🔥'):(EN?"wants another round! 🔥":'רוצה עוד סיבוב! 🔥')}`}
 /* arriving from an invite link — works for an existing player (map) and for a browser with no player yet (setup screen) */
 let duelQ=null;try{const u=new URL(location.href);duelQ=u.searchParams.get('duel');if(duelQ){u.searchParams.delete('duel');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 setInterval(()=>{if(!duelQ||!st||(screen!=='mapui'&&screen!=='setup'&&screen!=='lvl')||document.querySelector('.ov.on'))return;const id=duelQ.replace(/[^\w-]/g,'').slice(0,40);duelQ=null;duelArrive(id)},300);
